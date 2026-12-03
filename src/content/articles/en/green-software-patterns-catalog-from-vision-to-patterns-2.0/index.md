@@ -27,7 +27,7 @@ In this article, we share what’s new and how this version builds on the commun
 
 ## Foundation to Scale 
 
-_“We are dedicated to creating guidelines that help everyone in the software lifecycle—from architects to operators—minimize the environmental impact of their work. Our project focuses on developing practical patterns that integrate sustainability into every phase of software development and deployment.”—Franziska Warncke and Liya Mathew, Green Software Patterns Project Chairs_
+> _“We are dedicated to creating guidelines that help everyone in the software lifecycle—from architects to operators—minimize the environmental impact of their work. Our project focuses on developing practical patterns that integrate sustainability into every phase of software development and deployment.”—Franziska Warncke and Liya Mathew, Green Software Patterns Project Chairs_
 
 The design workshop prioritised building a strong foundation for growth over evaluating individual patterns.
 
