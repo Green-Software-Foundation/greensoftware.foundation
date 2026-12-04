@@ -13,7 +13,7 @@ interface Props {
   ctaText?: string;
   /** CTA button link */
   ctaHref?: string;
-  /** Illustration image source (shown on the left) */
+  /** Illustration image source (shown on the left by default) */
   imageSrc?: string;
   /** Image alt text */
   imageAlt?: string;
@@ -21,6 +21,8 @@ interface Props {
   bgClass?: string;
   /** Visual variant: "light" (default, green card) or "dark" (dark teal card with white text) */
   variant?: "light" | "dark";
+  /** Swap sides on desktop: content left, image right (keeps section alternation) */
+  reversed?: boolean;
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   imageAlt = "",
   bgClass = "bg-accent-lightest-2",
   variant = "light",
+  reversed = false,
 } = Astro.props;
 
 const isDark = variant === "dark";
@@ -55,11 +58,11 @@ const hasAccentSyntax = headingParts.some(p => p.accent);
       ]}
     >
       {imageSrc && (
-        <div class="hidden lg:flex lg:justify-center">
+        <div class:list={["hidden lg:flex lg:justify-center", reversed && "lg:order-2"]}>
           <Image src={imageSrc} alt={imageAlt} class="object-cover" sizes="(min-width: 1024px) 50vw, 0px" />
         </div>
       )}
-      <div>
+      <div class:list={[reversed && "lg:order-1"]}>
         <h2 class:list={["mb-3 text-2xl font-bold md:mb-4 md:text-3xl lg:text-4xl", isDark && "text-white"]}>
           {hasAccentSyntax
             ? headingParts.map(part =>

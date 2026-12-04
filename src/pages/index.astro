@@ -151,6 +151,17 @@ const featuredArticles = allArticles
     ]}
   />
 
+  <!-- Government engagement — CTACard banner linking to /government/ -->
+  <CTACard
+    heading="Governments & *GSF standards*"
+    body="Governments, public sector organizations and international institutions are referencing, exploring and applying GSF standards to advance digital sustainability — across policy and industry guidance, research, capacity building, measurement and pilot programs around the world"
+    ctaText="Explore government activity"
+    ctaHref="/government/"
+    imageSrc="/assets/government-hero.svg"
+    imageAlt="A globe connected to a government building, a university, a policy document and a certification rosette"
+    reversed
+  />
+
   <!-- Section 6: Pilots to Implementation -->
   <TabbedSection
     badge="PILOTS TO IMPLEMENTATION"
@@ -244,10 +255,12 @@ const featuredArticles = allArticles
   <!-- Section 12: Where To Go Next -->
   <ResourceCards
     heading="Where to *go next*"
+    columns={4}
     cards={[
       { icon: "/assets/shape-icon-1-new.svg", title: "Leading sustainability strategy?", description: "See our impact, explore membership, governance & leadership", ctaText: "Explore membership", ctaHref: "/membership/" },
       { icon: "/assets/shape-icon-2.svg", title: "Implementing in your engineering team?", description: "Education journey, standards & tools, Green Software Patterns", ctaText: "Start the journey", ctaHref: "/education/" },
       { icon: "/assets/shape-icon-3.svg", title: "Want to contribute?", description: "Member playbook, working groups, community", ctaText: "Get involved", ctaHref: "/community/" },
+      { icon: "/assets/shape-icon-4.svg", title: "Working in government or policy?", description: "How governments reference and apply GSF standards worldwide", ctaText: "Explore government activity", ctaHref: "/government/" },
     ]}
   />
 
