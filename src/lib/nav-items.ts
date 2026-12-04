@@ -190,6 +190,12 @@ export const navItems = [
               "Research papers, policy responses, and project reports",
           },
           {
+            href: "/government/",
+            label: "Government",
+            description:
+              "How governments reference and apply GSF standards",
+          },
+          {
             href: "https://stateof.greensoftware.foundation",
             label: "State of Green Software",
             /* iconSrc: pi("state-of-green-software"), icon: "bar-chart", */ external: true,

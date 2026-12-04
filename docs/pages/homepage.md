@@ -16,10 +16,11 @@ The primary entry point to the site. Leads with the "silicon to screen" definiti
 | 2 | LogoMarquee | white | Member logos |
 | — | SplitCards | cream | Problem statement + GSF Chair quote |
 | 4–8 | TabbedSection ×5 | cream | Member challenge stories |
+| — | CTACard | cream | "Governments & GSF standards" — government banner in the same rounded-box style as "Discuss your challenges with us" (light variant, green box), but `reversed`; placed after the SCI story (between sections 5 and 6, once standards are covered), linking to `/government/` |
 | 9 | CTACard | — | "Discuss your challenges with us" |
 | 10 | CommunityReach | — | Reach stats + world map |
 | 11 | FeatureGrid | — | "What we do" — four functions |
-| 12 | ResourceCards | — | "Where to go next" — routes by role |
+| 12 | ResourceCards | — | "Where to go next" — four routes by role (`columns={4}`) |
 | 13 | ArticleCarousel | — | Featured content (conditional) |
 | 14 | CTABanner | — | Final CTA |
 
@@ -65,9 +66,10 @@ The SplitCards attribution photo (`/assets/team/gadhu-sundaram.jpeg`) is a Notio
 - **Membership proposition** — TextWithImage, `reversed`: the "solving alone / solving together" message with its CTA to `/membership/`. It cannot be a second Hero, because Hero renders `<h1>` and the page already has one. Its heading sits one step below the hero at every breakpoint (`text-2xl md:text-3xl lg:text-4xl` against the hero's `text-3xl md:text-4xl lg:text-5xl`) — that is the intended hierarchy, and it matches every other section heading on the site
 - **SplitCards** — problem statement and the GSF Chair quote (quote text and attribution are hardcoded)
 - **Five TabbedSections** — each with a badge, quoted heading, illustration, CTA to a story page, and challenge/solution/impact tab copy
+- **Government banner** — CTACard after the SCI story (between the Measurement & Targets and Pilots to Implementation sections, so it follows the standards coverage), same component and box styling as the "Discuss your challenges with us" card but `reversed` (content left, image right): the SCI story above it has its image on the left, so the flip keeps the page's alternating image-side rhythm. (`reversed` was added to CTACard for this — it swaps sides on desktop only.): "Governments & GSF standards", conservative "referencing, exploring and applying" wording (American spelling: organizations, programs), CTA "Explore government activity" → `/government/`, illustration `government-hero.svg` (shared with the government page). Added Dec 2026
 - **CommunityReach** — five hardcoded stats (course completions, LinkedIn, meetup, podcast, newsletter) plus the world map
 - **FeatureGrid "What we do"** — Standards, Policy & Research, Education, Community
-- **ResourceCards "Where to go next"** — three role-based routes
+- **ResourceCards "Where to go next"** — four role-based routes: membership (`/membership/`), education (`/education/`), community (`/community/`) and government (`/government/`, added Dec 2026 with `shape-icon-4.svg` and `columns={4}` so the cards stay on one row at `lg`)
 - **CTACard / CTABanner** — both point at `/membership/`
 
 Note the page uses American spelling (`organizations`, `standardized`, `minimize`) while the rest of the site is predominantly British (`organisations`, `optimise`). Keep new homepage copy American for internal consistency.
