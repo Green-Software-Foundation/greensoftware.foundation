@@ -141,6 +141,8 @@ collections:
         hint: >
           Categorise articles with tags such as "policy", "research", "standards",
           "community". Used to surface articles on topic pages like Policy & Research.
+          Add "learning" to show an article in the "Keep learning" carousel on the
+          Education page (guides, explainers and reading for continued education).
 
       - label: Authors
         name: authors
@@ -308,6 +310,13 @@ collections:
         widget: text
         i18n: true
         hint: "Concise summary shown in listings and search results."
+
+      - label: Main Image
+        name: mainImage
+        widget: image
+        required: false
+        i18n: duplicate
+        hint: "Optional cover image for the research paper listing card."
 
       - label: Jurisdiction
         name: jurisdiction

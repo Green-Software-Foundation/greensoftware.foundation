@@ -29,7 +29,7 @@ The index page has these sections in order:
 
 All assembly data comes from `src/data/assemblies.json`, fetched from the Notion Assemblies database. See [Notion doc](../notion.md) for database properties.
 
-The fetch script also extracts the Notion page body content: anything below a "Details" heading is converted to HTML and stored in the `detailsHtml` field.
+The fetch script also extracts the Notion page body content: anything below a "Details" heading is converted to HTML and stored in the `detailsHtml` field. Supported block types are paragraphs, headings, bulleted/numbered lists, to-dos, dividers, and images. Images embedded in the page body are downloaded and rehosted to `public/assets/assembly-images/` (Notion's own file URLs expire after about an hour, so they can't be linked to directly) — see [Notion doc](../notion.md) for details. Unsupported block types (video, embed, callout, table, etc.) are silently dropped.
 
 ## Status Values and Visibility
 
@@ -40,9 +40,9 @@ Assembly status is a Notion "status" type property (not "select"). The exact val
 | `Apply now` | Yes | "Upcoming assemblies" | Yes — full application form |
 | `Register interest` | Yes | "Upcoming assemblies" | Yes — interest registration form |
 | `Upcoming` | Yes | "Upcoming assemblies" | Yes — interest registration form |
-| `In Progress` | Yes | "Upcoming assemblies" | No |
+| `In Progress` | Yes | "Upcoming assemblies" | Yes — waitlist form (badge still reads "In Progress") |
+| `Pending` | Yes | "Upcoming assemblies", badged "Waitlist" | Yes — framed as joining a waitlist (used once the application deadline has passed but the assembly still wants to capture interest) |
 | `Done` | Yes | "Completed assemblies" | No — shows report link if available |
-| `Pending` | **Hidden** | Not shown | — |
 | `Backlog` | **Hidden** | Not shown | — |
 
 ### Sort order (in assemblies.json)
@@ -51,13 +51,16 @@ The fetch script sorts assemblies by status priority: Apply now (0) → Register
 
 ### Index page filtering
 
-- **Visible:** all assemblies except `Backlog` and `Pending`
-- **Active section:** statuses `Apply now`, `Register interest`, `Upcoming`, `In Progress`
+- **Visible:** all assemblies except `Backlog`
+- **Active section:** statuses `Apply now`, `Register interest`, `Upcoming`, `In Progress`, `Pending`, sorted alphabetically by name (overriding the status-priority order in `assemblies.json`)
 - **Completed section:** status `Done`, sorted by end date (most recent first)
+- Seat counts are not shown on the index cards (only on the detail page's metadata grid)
 
 ### Detail page routing
 
-Only visible assemblies (not `Backlog` or `Pending`) generate detail pages.
+Only visible assemblies (not `Backlog`) generate detail pages.
+
+The URL slug comes from the Notion `slug` property if it is set, otherwise it is generated from the assembly name (lowercased, non-alphanumerics replaced with hyphens). Either way the value is passed through the same slugify step. To rename an assembly without breaking its URL, fill in `slug` with the current URL slug before changing the name.
 
 ## Visibility Badges
 
@@ -79,7 +82,17 @@ Inline `<section>` using native `<details>`/`<summary>` HTML for zero-JS accordi
 
 ## Application Form
 
-The form appears on **detail pages** (not the index) when `status` is `Apply now`, `Register interest`, or `Upcoming`.
+The form appears on **detail pages** (not the index) when `status` is `Apply now`, `Register interest`, `Upcoming`, `In Progress`, or `Pending`.
+
+### Waitlist framing (`Pending` and `In Progress` statuses)
+
+When `status` is `Pending` or `In Progress`, the same form is shown but reframed as joining a waitlist rather than applying — used when an assembly's application deadline has passed but it's still worth capturing interest (e.g. for a future run, or in case a seat opens up):
+
+- Status badge reads "Waitlist" instead of the raw "Pending" value (for `In Progress` the badge keeps reading "In Progress")
+- Hero CTA and submit button read "Join the waitlist"
+- Form heading/copy explain that applications have closed but people can still join the waitlist
+- Success state reads "You're on the waitlist"
+- On the index page, the "Apply by" deadline line reads "Applications closed [date]" instead
 
 ### Form fields
 
@@ -148,6 +161,8 @@ If the assembly has a `workingGroup` relation (resolved from Notion PWCIs), a "G
 | Change | Where |
 |--------|-------|
 | Create new assembly | Add to Notion Assemblies DB |
+| Rename an assembly (keep URL) | Set `slug` in Notion to the current URL slug, then change `Workshop` |
+| Change an assembly's URL | Change `slug` in Notion, and add a redirect from the old URL in `netlify.toml` |
 | Open/close applications | Change `Status` in Notion |
 | Add details content | Add content directly to the Notion page body |
 | Set report URL | Set `Report` URL field in Notion |

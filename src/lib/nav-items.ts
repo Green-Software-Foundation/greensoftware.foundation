@@ -47,7 +47,7 @@ export const navItems = [
             href: "/standards/soft/",
             label: "SOFT",
             description:
-              "Framework for organisational transformation" /* iconSrc: pi("soft"), icon: "workflow" */,
+              "Framework for organizational transformation" /* iconSrc: pi("soft"), icon: "workflow" */,
           },
           {
             href: "/standards/rtc/",
@@ -56,10 +56,16 @@ export const navItems = [
               "Real-time energy and carbon for cloud providers" /* iconSrc: pi("real-time-cloud"), icon: "bar-chart" */,
           },
           {
-            href: "/standards/see/",
-            label: "SEE",
+            href: "/standards/sei/",
+            label: "SEI",
             description:
-              "Software Energy Efficiency" /* iconSrc: pi("see"), icon: "zap" */,
+              "Software Energy Intensity" /* iconSrc: pi("see"), icon: "zap" */,
+          },
+          {
+            href: "/standards/swi/",
+            label: "SWI",
+            description:
+              "Software Water Intensity" /* iconSrc: pi("swi"), icon: "droplets" */,
           },
         ],
       },
@@ -67,16 +73,22 @@ export const navItems = [
         title: "Hardware",
         links: [
           {
+            href: "/standards/silo/",
+            label: "SILO",
+            description:
+              "Real-time interoperability layer for data center sustainability" /* iconSrc: pi("silo"), icon: "layers" */,
+          },
+          {
             href: "/standards/wdpc/",
             label: "WDPC",
             description:
-              "Data centre power and cooling efficiency" /* iconSrc: pi("wdpc"), icon: "cloud" */,
+              "Data center power and cooling efficiency" /* iconSrc: pi("wdpc"), icon: "cloud" */,
           },
           {
             href: "/standards/open19/",
             label: "Open19",
             description:
-              "Open standard for data centre rack hardware" /* iconSrc: pi("open19"), icon: "server" */,
+              "Open standard for data center rack hardware" /* iconSrc: pi("open19"), icon: "server" */,
           },
         ],
       },
@@ -100,32 +112,70 @@ export const navItems = [
     ],
   },
   {
-    label: "Adoption",
+    label: "Education",
     sections: [
       {
-        title: "Education",
-        headerLink: {
-          href: "/education/",
-          label: "About our education programme →",
-        },
+        title: "Learn",
         links: [
           {
-            href: "https://learn.greensoftware.foundation",
-            label: "Courses",
+            href: "/education/",
+            label: "Introduction to GSF Education programme",
+            description: "Free courses, professional certification, and patterns",
+          },
+          {
+            href: "https://academy.greensoftware.foundation",
+            label: "Green Software & AI Academy",
+            description: "Role-based training and certification",
+            external: true,
+          },
+          {
+            href: "https://grnsft.org/mov-plat-gsp",
+            label: "Green Software Practitioner",
+            description: "Free foundational course on building greener software",
             /* iconSrc: pi("gs-practitioner"), icon: "graduation-cap", */ external: true,
           },
           {
-            href: "https://patterns.greensoftware.foundation",
-            label: "Patterns",
-            /* iconSrc: pi("gs-patterns"), icon: "book-open", */ external: true,
+            href: "https://grnsft.org/sci-fundamentals-course",
+            label: "SCI Fundamentals",
+            description: "Learn to calculate Software Carbon Intensity scores",
+            external: true,
           },
           {
-            href: "https://github.com/Green-Software-Foundation/awesome-green-software",
-            label: "Resource Catalogue",
-            /* iconSrc: pi("awesome-gs"), icon: "trophy", */ external: true,
+            href: "https://grnsft.org/sci-ai-fundamentals-course",
+            label: "SCI for AI Fundamentals",
+            description: "Measure the carbon footprint of AI systems",
+            external: true,
           },
         ],
       },
+      {
+        title: "Resources",
+        links: [
+          {
+            href: "https://awesome.greensoftware.foundation/",
+            label: "Awesome Green Software",
+            description: "Curated tools, articles, and open-source projects",
+            external: true,
+          },
+          {
+            href: "https://patterns.greensoftware.foundation",
+            label: "Green Software Patterns",
+            description: "Peer-reviewed techniques for reducing software emissions",
+            /* iconSrc: pi("gs-patterns"), icon: "book-open", */ external: true,
+          },
+          {
+            href: "https://policy-radar.greensoftware.foundation",
+            label: "Policy Radar",
+            description: "Track emerging legislation and regulatory trends",
+            /* iconSrc: pi("policy-radar"), icon: "radar", */ external: true,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Adoption",
+    sections: [
       {
         title: "Policy & Research",
         headerLink: {
@@ -140,10 +190,10 @@ export const navItems = [
               "Research papers, policy responses, and project reports",
           },
           {
-            href: "https://policy-radar.greensoftware.foundation",
-            label: "Policy Radar",
-            description: "Track emerging legislation and regulatory trends",
-            /* iconSrc: pi("policy-radar"), icon: "radar", */ external: true,
+            href: "/government/",
+            label: "Government",
+            description:
+              "How governments reference and apply GSF standards",
           },
           {
             href: "https://stateof.greensoftware.foundation",
@@ -153,11 +203,11 @@ export const navItems = [
         ],
       },
       {
-        title: "Tools",
+        title: "Tooling",
         links: [
           {
-            href: "https://github.com/Green-Software-Foundation/carbon-aware-sdk",
-            label: "Carbon Aware SDK",
+            href: "https://grnsft.org/labs",
+            label: "Labs",
             description: "SDK for building carbon-aware applications",
             /* iconSrc: pi("carbon-aware-sdk"), icon: "cloud", */ external: true,
           },
@@ -173,6 +223,12 @@ export const navItems = [
             description: "Measure the carbon footprint of your software",
             /* iconSrc: pi("if"), icon: "workflow", */ external: true,
           },
+          {
+            href: "/tools/sci-for-opentelemetry/",
+            label: "SCI for OpenTelemetry",
+            description: "Semantic conventions and instrumentation for SCI in OpenTelemetry",
+            /* iconSrc: pi("sci-for-opentelemetry"), icon: "activity", */
+          },
         ],
       },
     ],
@@ -181,7 +237,7 @@ export const navItems = [
     label: "Community",
     footerLink: {
       href: "/community/",
-      label: "About our community programme →",
+      label: "About our community program →",
     },
     sections: [
       {
@@ -205,48 +261,56 @@ export const navItems = [
         title: "Connect",
         links: [
           {
+            href: "https://champions.greensoftware.foundation",
+            label: "Champions Program",
+            description: "Advocate for green software in your organization",
+            /* iconSrc: pi("green-software-champions"), icon: "trophy", */ external: true,
+          },    
+          {
+            href: "https://grnsft.org/meetup",
+            label: "Meetup Community",
+            description: "Local meetup groups in 17 countries",
+            /* iconSrc: pi("movement-platform"), icon: "users", */ external: true,
+          },          
+          {
             href: "https://movement.greensoftware.foundation",
             label: "Movement Platform",
+            description: "Learn, discuss, and connect with practitioners",
             /* iconSrc: pi("movement-platform"), icon: "users", */ external: true,
           },
           {
             href: "/newsletter/",
-            label: "Newsletter" /* icon: "newspaper", */,
-          },
-          {
-            href: "https://badges.greensoftware.foundation",
-            label: "Badges",
-            /* icon: "badge", */ external: true,
-          },
-          {
-            href: "https://champions.greensoftware.foundation",
-            label: "Champions Programme",
-            /* iconSrc: pi("green-software-champions"), icon: "trophy", */ external: true,
-          },
+            label: "Newsletter",
+            description: "Green software insights and community updates",
+            /* icon: "newspaper", */
+          }
         ],
       },
       {
         title: "Events",
         links: [
           {
-            href: "https://summit.greensoftware.foundation",
-            label: "Summit",
-            /* icon: "calendar", */ external: true,
-          },
-          {
             href: "https://hack.greensoftware.foundation/",
             label: "Carbon Hack",
+            description: "Our flagship green software hackathon",
             /* icon: "zap", */ external: true,
-          },
+          },          
+          {
+            href: "https://summit.greensoftware.foundation",
+            label: "Summit",
+            description: "Annual in-person events for the community",
+            /* icon: "calendar", */ external: true,
+          }
         ],
       },
     ],
   },
+  { href: "/articles/", label: "Articles" },
   {
     label: "About",
     sections: [
       {
-        title: "Organisation",
+        title: "Organization",
         links: [
           { href: "/about/", label: "About" /* icon: "building-2" */ },
           {
@@ -288,7 +352,6 @@ export const navItems = [
             href: "/stories/",
             label: "Member Stories" /* icon: "book-open" */,
           },
-          { href: "/articles/", label: "Articles" /* icon: "newspaper" */ },
           { href: "/press/", label: "Press & Media" /* icon: "mic" */ },
         ],
       },

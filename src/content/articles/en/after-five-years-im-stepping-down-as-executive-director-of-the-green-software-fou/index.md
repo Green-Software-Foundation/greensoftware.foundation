@@ -46,7 +46,7 @@ I'm proud that the working groups never lost sight of that. And I'm proud of the
 
 ## What We Built
 
-From the SCI, we grew: [SCI for AI](https://sci-for-ai.greensoftware.foundation/), [SCI for Web](https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-web-(sci-for-web)/), certification programs, tooling like [the Impact Framework](https://if.greensoftware.foundation/), and now [Carmen](https://directory.greensoftware.foundation/projects/carbon-measurement-engine-(carmen)/).
+From the SCI, we grew: [SCI for AI](https://sci-for-ai.greensoftware.foundation/), [SCI for Web](https://directory.greensoftware.foundation/projects/sci-web/), certification programs, tooling like [the Impact Framework](https://if.greensoftware.foundation/), and now [Carmen](https://directory.greensoftware.foundation/projects/carmen/).
 
 I remember our first hackathon. Everyone was nervous. We pulled it off, and it was a huge success. It showed us the impact we were having externally.
 
@@ -62,9 +62,9 @@ Our [global meetup program](https://www.meetup.com/pro/gsf/) now has over 12,000
 
 That's how I started in this space myself, meeting other people at meetups around London to talk about digital sustainability. I connected with like-minded people who cared about the same things, and that changed everything for me. I wanted to help other people find that same connection. It all starts by finding your people.
 
-The [merger with The Sustainable and Scalable Infrastructure Alliance (SSIA)](https://greensoftware.foundation/articles/sustainable-and-scalable-infrastructure-alliance-joins-the-green-software-foundat) and the formation of the [Hardware Standards Working Group](https://directory.greensoftware.foundation/working-groups/hardware-standards-working-group/) broadened our horizons. Software is the driver, but you can't think about software's environmental impact without thinking about hardware. They're synergistic. The [Workload Dynamic Power and Cooling (WDPC)](https://wdpc.greensoftware.foundation/) project came out of that group immediately, action-oriented, problem-focused. Exactly what we're about.
+The [merger with The Sustainable and Scalable Infrastructure Alliance (SSIA)](https://greensoftware.foundation/articles/sustainable-and-scalable-infrastructure-alliance-joins-the-green-software-foundat) and the formation of the [Hardware Standards Working Group](https://directory.greensoftware.foundation/working-groups/hardware-wg/) broadened our horizons. Software is the driver, but you can't think about software's environmental impact without thinking about hardware. They're synergistic. The [Workload Dynamic Power and Cooling (WDPC)](https://wdpc.greensoftware.foundation/) project came out of that group immediately, action-oriented, problem-focused. Exactly what we're about.
 
-The [Policy Working Group](https://directory.greensoftware.foundation/working-groups/policy-working-group/) has been quietly doing essential work, building a clear mandate and engaging with policymakers. Standards matter, but for standards to be adopted at scale, you need policy engagement. That's exactly what this group has been driving.
+The [Policy Working Group](https://directory.greensoftware.foundation/working-groups/policy-wg/) has been quietly doing essential work, building a clear mandate and engaging with policymakers. Standards matter, but for standards to be adopted at scale, you need policy engagement. That's exactly what this group has been driving.
 
 And recently, the explorations into AI-facilitated consensus building. I know that might raise alarm bells. But it's not AI making decisions. It's AI helping people listen to each other. Surfacing where the agreements and disagreements are. Bringing people on a journey faster. We piloted it with SCI for AI, used it properly with SCI for Web, and it's now rolling out across all our specs. That might be one of the most important things we've done.
 
@@ -94,13 +94,13 @@ The current team is the best I've ever worked with. It took a long time to get h
 
 Thank you to the steering members, past and present. I used to see them as people I had to report to. Then one day, I had a vision: I was at the front, and they were all standing behind me, saying, "We believe in you. We trust you. That's why we put you in front." Ever since then, I've seen them as people who supported me. I'm proud of all of them.
 
-Thank you especially to all the chairs and project leads who volunteered their time and worked through difficult topics over the years.
+Thank you especially to all the chairs and project chairs who volunteered their time and worked through difficult topics over the years.
 
 And to the broader community: thank you for being supportive in a complicated space. This is not a black-and-white issue. If anyone tells you it is, they're wrong.
 
 ## What's Next for the Foundation
 
-The new leader will be announced once they've worked through the processes on their side. As you'd expect for a senior position, there's a lot to sort out before they can go public. But trust me, it's worth the wait. I'm very, very excited to leave the Foundation in their capable hands. You need different types of people for different phases of an organisation. I was needed to help birth and grow this. They're the right person to scale its impact into the future.
+The new leader will be announced once they've worked through the processes on their side. As you'd expect for a senior position, there's a lot to sort out before they can go public. But trust me, it's worth the wait. I'm very, very excited to leave the Foundation in their capable hands. You need different types of people for different phases of an organization. I was needed to help birth and grow this. They're the right person to scale its impact into the future.
 
 In the meantime, Todd Moore (SVP Community Operations at the Linux Foundation) will act as interim ED. The team is fully capable and running everything. Gadhu and John remain as chairs. The roadmap is set. Nothing else changes.
 

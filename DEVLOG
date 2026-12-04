@@ -1,5 +1,183 @@
 # Development Log — GSF Website
 
+## 2026-11-25 - Education: Licensing Email, "Keep learning" Articles, Nav Cleanup
+
+- `/education/` In-House Licensing card: button "Email Jamie to discuss →" (`mailto:jamie@greensoftware.foundation` with subject "In-house licensing enquiry"). All four organisation cards now have a button.
+- `/education/` bottom carousel renamed "Keep learning: articles and blog posts" with new intro copy, and now driven by a new `learning` tag instead of `education` (which pulled in profiles, news and older posts). Eight articles carry the tag: Academy launch, SCI for AI Bootcamp, SCI for AI and the EU AI Act, Built to Measure, Measuring for Reporting vs. Action, Patterns Catalog: The Next Chapter, the serverless measurement guide, and the green software reading list. Editors can add or remove the tag in the CMS (hint added to the Tags field). `docs/pages/education.md` and `docs/components/article-carousels.md` updated.
+- `src/lib/nav-items.ts`: removed "Further Courses" from the Education menu; the Movement Platform stays reachable from the Community menu and the Education page.
+
+## 2026-11-25 - Nav: Education Intro Link Moved to the Top
+
+- `src/lib/nav-items.ts`: removed the Education menu's bottom "About our education program →" button (`footerLink`). `/education/` is now the first link in the Learn column, labelled "Introduction to GSF Education programme", with the description "Free courses, professional certification, and patterns". Other links unchanged.
+
+## 2026-11-25 - Education: Page Rethought Around Three Routes
+
+- `src/pages/education/index.astro` restructured so the Academy is the centrepiece rather than an add-on:
+  - Hero names the three routes with three jump buttons (Start free, Explore the Academy, Explore patterns).
+  - New "Three ways to learn" row (cards, Academy as the dark featured card) replaces the two-card learning pathway.
+  - Foundation courses shrunk to one compact panel of four course cards plus the Movement Platform button. The four long tabbed course sections and the separate Movement Platform card are gone from this page.
+  - The Academy is now one large dark panel: eyebrow, heading, intro, headline numbers (14 courses, 5 tracks, ISO), the five audience cards, a quote from the launch announcement, and closing buttons (Academy site, membership). The separate pilot CTACard was folded into it.
+  - Patterns panel unchanged. The duplicate Patterns card was removed from Learning resources.
+  - Removed the now-unused TextBlock, TabbedSection and CTACard imports.
+- `src/components/feature-grid.astro`: new optional `variant="panel"` (dark panel with white cards) with `eyebrow`, `stats`, `quote`, `ctaSecondaryText` / `ctaSecondaryHref`. Existing variants and pages are unchanged.
+- `docs/pages/education.md` updated.
+
+## 2026-11-25 - Education: Audience Cards, Unified Patterns Panel, Org Buttons; Community Nav Descriptions
+
+- `src/components/feature-grid.astro`: new optional props, defaults unchanged so other pages are unaffected: `linkStyle` (`"button"` renders each card's link as a primary button pinned to the bottom of the card), section-level `ctaText` / `ctaHref` / `ctaLeadIn` (button under the grid inside the same container), and per-feature `badge` and `descriptionHtml`.
+- `/education/` Academy section: cards retitled by audience ("Courses for people who lead and manage", "...who design systems", "...who build and measure", "...who work with data and models", "...who run systems"), with the Academy track name as a pill, a who-it's-for line, linked course names and a button each. Course names and links follow the Academy site; this adds Building a Green AI Agent (Build and measure), which makes the fourteen courses the launch article describes, so the intro says "Fourteen courses across five tracks" again. The Academy site has no per-track URLs, so the buttons go to its home page.
+- `/education/` patterns: the separate "Find a pattern you can apply today" CTACard is gone. The patterns section is now one bordered panel with the catalog button inside it (section-level CTA), so it reads as one section.
+- `/education/` organisations: links render as buttons. Cohort-Based Training now links to the SCI for AI Bootcamp article and mentions the first cohort. In-House Licensing has no link yet.
+- `src/lib/nav-items.ts`: Community menu now has a one-line description under every link (Champions Program, Meetup Community, Movement Platform, Newsletter, Carbon Hack, Summit), matching the podcasts. Labels, links and order unchanged.
+- `docs/pages/education.md` updated.
+
+## 2026-11-25 - Education: Green Software Patterns Section
+
+- `src/pages/education/index.astro`: new `#patterns` FeatureGrid after the Academy pilot card, explaining what a pattern is (structure: problem, solution, SCI impact, assumptions, considerations, references), how to use them (by role or lifecycle stage, apply and measure), why they help (expert-reviewed, measured impact), and how to propose one.
+- Hero button "Browse patterns" renamed "Explore patterns" and now jumps to `#patterns` instead of leaving the site; the section links on to the catalog.
+- Follow-up: the catalog link was easy to miss inside the first card, so it moved to its own light CTACard ("Find a pattern you can apply today", button "Browse the patterns catalog →") straight after the four cards.
+- `docs/pages/education.md` updated.
+
+## 2026-11-25 - Education: Foundation Courses and Academy Tracks
+
+- `src/pages/education/index.astro` restructured around two levels of learning:
+  - New "Your learning pathway" FeatureGrid under the hero: 1. Foundation courses (free, Movement Platform), 2. Professional certification (Academy), with jump links to `#foundation-courses` and `#academy`.
+  - The Movement Platform courses are now called **foundation courses** (not "basic"); the intro names Practitioner + SCI Fundamentals as the recommended starting point for the Academy.
+  - New Academy section after the Movement Platform CTA: a 5-column FeatureGrid of the five tracks (Lead and manage, Design, Build and measure, Data and models, Run) with their courses, from the Academy launch article.
+  - The dark Academy pilot CTACard moved from under the hero to close the Academy section; copy rewritten (role list now shown in the tracks above).
+  - Removed the outdated "More courses coming soon" block (the AI and advanced courses it promised now exist).
+  - Page meta description updated.
+- `docs/pages/education.md` updated to match.
+
+## 2026-11-25 - Education: SCI Fundamentals Card; Practitioner Figure 145,000+
+
+- `src/pages/education/index.astro`: added an SCI Fundamentals TabbedSection between Green Software Practitioner and SCI for AI Fundamentals, linking to `https://grnsft.org/sci-fundamentals-course` (same link as the nav and `/standards/sci/`). Copy drawn from the course's badge page. The page now lists all four Movement Platform courses.
+- Green Software Practitioner completion figure updated from 130,000+ to 145,000+ on the homepage, About, Education and Membership pages, the about-gsf catalogue component, project-cards story, and the stats of the Practitioner and GSF origin member stories.
+- Dated articles and the origin story's "By 2025" timeline line keep 130,000+, since they describe the figure at the time.
+
+## 2026-10-01 - Academy Name Reverted to Green Software & AI Academy
+
+- Changed every mention of "Green AI & Software Academy" back to "Green Software & AI Academy": banner link text (`src/lib/announcement.ts`), Education menu label (`src/lib/nav-items.ts`), the Academy card heading and image alt on `/education/`, and the banner and education page docs. Earlier DEVLOG entries are left as history.
+
+## 2026-10-01 - Education Card: Green AI & Software Academy
+
+- `src/pages/education/index.astro`: the Academy CTACard heading and image alt now say "Green AI & Software Academy", matching the banner and the Education menu. `docs/pages/education.md` updated to match.
+
+## 2026-09-30 - Banner Text: Green AI & Software Academy
+
+- `src/lib/announcement.ts`: banner link text changed to "Green AI & Software Academy" (banner now reads "Join the Green AI & Software Academy pilot"), matching the Education menu label. Banner doc updated to match.
+
+## 2026-09-30 - Nav: Education Link Descriptions
+
+- `src/lib/nav-items.ts`: added one-line descriptions to the Education dropdown links (Academy, Practitioner, SCI Fundamentals, SCI for AI Fundamentals, Further Courses, Awesome Green Software, Green Software Patterns). Policy Radar already had one. Labels, links and order unchanged.
+
+## 2026-09-30 - Nav: Articles Is Now a Top-Level Link
+
+- `src/lib/nav-items.ts`: moved Articles (`/articles/`) out of About > Impact into a plain top-level link between Community and About (order: Standards, Education, Adoption, Community, Articles, About). The nav component already supports plain links on desktop and mobile, so no component change. About > Impact keeps Member Stories and Press & Media.
+
+## 2026-09-30 - Nav: Education Dropdown Links
+
+- `src/lib/nav-items.ts`, Education > Learn: added SOFT Essentials, SCI for AI Fundamentals and SCI Fundamentals (before the catch-all Courses link).
+- Education > Resources: added Awesome Green Software (`awesome.greensoftware.foundation`) and moved Policy Radar in from Adoption > Policy & Research, which now holds Publications and State of Green Software.
+
+## 2026-09-30 - Nav: Education Is Now Its Own Dropdown
+
+- `src/lib/nav-items.ts`: extracted Education from the Adoption menu into a top-level dropdown placed before Adoption (order: Standards, Education, Adoption, Community, About). Two columns: **Learn** (GSF Academy, Green Software Practitioner, Courses) and **Resources** (Patterns), with a panel-level "About our education programme →" button replacing the old per-section header link. Links and labels unchanged.
+- Adoption now contains Policy & Research and Tools only (two columns instead of three). No component change: the menu renders from data.
+
+## 2026-09-30 - Education Page: Academy Pilot Section
+
+- Added a dark `CTACard` directly under the hero on `/education/` featuring the Green Software & AI Academy pilot (fourteen role-based courses, five tracks, member-organisation pilot) with a button to `https://academy.greensoftware.foundation`. Copy is drawn from the launch announcement; quotes, course list and contacts are deliberately left to the Academy site.
+- Hold-back note: the announcement is dated October 1, 2026, so PR #105 should not reach production before then.
+
+## 2026-09-29 - Announcement Banner: Missing Spaces Around Link
+
+- Fixed: the text paragraph is `display: flex` on desktop, which turns each text run and the link into separate flex items and drops whitespace-only ones, so the spaces around the link disappeared. The text is now wrapped in one `<span>` so it lays out as normal inline text.
+
+## 2026-09-29 - Announcement Banner Uses Supplied SVG Artwork
+
+- Replaced the CSS `clip-path` ribbon with the designed SVG (`public/assets/announcement-banner.svg`, 860x46, layered shapes plus GSF Academy logo). The text was removed from the SVG and is overlaid as live HTML so the link is real, selectable and editable in `src/lib/announcement.ts`; font size scales with the artwork via `cqw`.
+- Below 640px the artwork is hidden and a simple dark pill shows the text. Removed the now-unused `logoSrc` option.
+
+## 2026-09-29 - Announcement Ribbon Moved Above the Navigation
+
+- `AnnouncementBanner` is still rendered by `Navbar`, but now immediately before `<header>` (below the non-production preview strip, if shown) instead of after it. Ribbon styling unchanged.
+
+## 2026-09-29 - Announcement Banner Restyled as Ribbon Below Navbar
+
+- `AnnouncementBanner` is now a centred ribbon tab (dark teal core, two lighter teal layers, slanted sides) rendered by `Navbar` directly below the header, instead of a full-width strip in the layout. Removed from `showcase.astro`.
+- New `Navbar` prop `showAnnouncement` (default true); the catalogue demo passes `false` so it does not appear mid-page.
+- Optional `logoSrc` in `src/lib/announcement.ts` for the GSF Academy logo (unset for now). Below 640px it collapses to a single dark pill.
+
+## 2026-09-29 - Adoption Nav: Education Column Update
+
+- `src/lib/nav-items.ts`, Adoption > Education: added "GSF Academy" (`https://academy.greensoftware.foundation`) at the top, renamed "Courses" to "Green Software Practitioner" (same `learn.greensoftware.foundation` link), and removed "Resource Catalogue".
+- Nav only: the "Awesome Green Software" card on `/education/` is unchanged.
+
+## 2026-09-29 - Site-wide Announcement Banner (Academy Pilot)
+
+**Objective**: Add a small, subtle banner at the top of every page promoting the Green Software & AI Academy pilot.
+
+### What We Built
+
+- **`AnnouncementBanner` component** (`src/components/announcement-banner.astro`), a static, non-sticky strip styled like the dark preview strip (`primary-dark` background, white text) with a light `primary-light` bottom border for separation. Rendered once in `src/layouts/showcase.astro` before `<main>`, so all pages get it from a single change.
+- **Content in `src/lib/announcement.ts`** with an `enabled` flag, so wording, link or removal never needs markup changes.
+- Excluded from search via `data-pagefind-ignore`. Deliberately not dismissible.
+- Docs: `docs/components/announcement-banner.md`, README index entry.
+
+## 2026-07-30 - Homepage: "From Silicon to Screen" Becomes the Lead Message
+
+**Objective**: Bring the "from silicon to screen" tagline and the green software definition onto the homepage from a prototype mockup, and promote it to the lead message ahead of the peer-collaboration pitch.
+
+### What We Built
+
+- **New hero** — "Sustainable technology, from *silicon to screen*" is now the page `<h1>`, with the green software definition as its body and four CTAs for the GSF's four functions: Standards (filled, `/standards/`), Policy & Research (`/policy/`), Education & Certification (`/education/`), Community & Ecosystem (`/community/`). Uses the existing `Hero` component, so it gets the `text-3xl md:text-4xl lg:text-5xl` heading and `loading="eager"` image treatment. Final copy: "Software, and the hardware it runs on, designed, built, and operated to minimize its carbon emissions, energy consumption, water usage, and waste across every layer of the technology stack, from silicon to screen" — the tagline repeats at the end of the body by design.
+- **Membership pitch demoted to section 2** — "The sustainability challenges you're solving alone? / Your peers are solving together" moved below the hero as a `reversed` `TextWithImage`, keeping its illustration and its `/membership/` CTA. It had to change component: `Hero` renders `<h1>`, and two of those on one page is an SEO and screen-reader problem.
+- **Two new optional `Hero` props** — `ctaLeadIn` renders a short bridging line between the body and the CTAs; `ctaLayout` switches the CTA container from the default `flex flex-wrap` to `grid grid-cols-2 ... xl:grid-cols-4`. Both default to today's behaviour, so the other 11 pages passing `ctas` to `Hero` are byte-identical apart from class ordering (verified across `/standards/`, `/education/`, `/community/`, `/brand/`, `/about/`, `/tools/*`, `/membership/apply/` and four standard pages).
+- **`TextWithImage` heading size fixed site-wide** — the component's `h2` was `text-2xl leading-tight md:text-3xl`, missing the `lg:text-4xl` step that all 14 other section components (card-grid, feature-grid, split-cards, text-block, team-grid, timeline, cta-card, cta-banner, resource-cards, stats-grid, project-cards, member-stories, community-reach, vertical-pipeline) already had. At ≥1024px it rendered one step smaller than every sibling section on the same page. Added the missing step; affects all 20 TextWithImage usages, at `lg` only.
+- **Illustration** — `public/assets/silicon-to-screen.webp` (411×403, transparent), the isometric layered-stack illustration. Checked against `GS-Vision-stack2.png` in the "Revisiting Green Software: From Silicon to Screen" article first — different images (that one is the labelled six-layer diagram), so no duplication.
+- **Homepage documentation** — created `docs/pages/homepage.md`. The homepage had no page doc at all despite being the most-edited page on the site; the new doc covers section order, the featured-article conditional, `resolveOrgs()` logo resolution, and an update table. Added to the README docs index.
+
+### The Journey
+
+The mockup this came from used a different design language entirely — DM Serif Display headings, a `#0d9488` teal, JetBrains Mono labels, and collapsible accordions of standard badges. None of that is the GSF design system, so only the content was taken across; the section is rendered with the existing `TextWithImage` component and existing design tokens, so it reads as part of the site rather than as an imported prototype.
+
+The section landed below the existing hero first, as a `TextWithImage`. On review it needed to lead the page instead, which turned a content addition into a restructure of the most important block on the site: promote silicon-to-screen to the `<h1>` and demote the peer-collaboration message.
+
+An intermediate version carried the mockup's four resources — Carbon, Energy, Water, Waste — as a `FeatureGrid` row under the hero, with deep links to `/standards/sci/`, `/standards/sei/` and `/standards/swi/`. It was cut on review: the four resources are already named in the hero body, and the row restated them without adding anything. The revised body copy folds the tagline into the sentence instead ("...across every layer of the technology stack, from silicon to screen"), which carries the same idea in one place.
+
+Worth recording for whenever the resources row comes back: the mockup's status pills read "SCI · ISO 21031", "SEI · Pre-Draft", "SWI · Pre-Proposal" — all lifecycle stages that live in the Notion PWCIs database, the same values `/standards/` reads from `projects.json` as `project.lifecycle`. Hardcoding them drifts the moment a stage changes in Notion. There are also no water or waste icons in `public/assets/`.
+
+The mockup also carried headline figures that conflict with the live page — "70+ member organisations", "11 standards & specs", "20+ university members" against the current CommunityReach stats. Flagged rather than applied; changing published numbers is a content decision, not a layout one.
+
+The demoted membership pitch then read visibly small next to the new hero. The instinct was to special-case the homepage, but comparing heading classes across all 24 components showed `TextWithImage` was simply the odd one out — it had never been given the `lg:text-4xl` step. Fixing the component rather than the page brought 20 pages into line with the design system instead of adding a prop to paper over the gap. The longest TextWithImage heading anywhere on the site is 51 characters ("The sustainability challenges you're solving alone?"), well within a comfortable wrap at `text-4xl` in a half-width column.
+
+The hero CTAs went through four shapes: a single "Explore our standards", then a pair adding "Read our vision" pointing at the "Revisiting Green Software: From Silicon to Screen" article, then the four functions with long labels and Standards filled, and finally four short-label outline buttons on a grid.
+
+That last round came from reviewing a screenshot, and all three problems it surfaced were about register rather than content. First, the paragraph defines what green software *is* and the buttons are *routes* — with nothing between them the visitor has no signal that the register changed, so `ctaLeadIn` now carries "Making that real takes four things" Second, the four buttons wrapped 3+1, orphaning "Community & Ecosystem" on its own row and making a deliberate set look like an afterthought; `ctaLayout="grid"` makes it 2×2 below `xl` and 4-across above, which is deterministic at every width instead of depending on label length. Third, and most subtly: Standards was filled green among three outlines, which reads as a *selected* state and promises a tab interface where clicking swaps content below. These are plain links to four pages, so all four are now `outline`. Labels were trimmed to Standards / Policy / Education / Community to fit one row — worth knowing that the "What we do" grid still uses the longer names.
+
+The vision article is no longer linked from the homepage at all — it is `featured: false`, so it does not appear in the article carousel either. And the four CTAs duplicate the destinations of the "What we do" FeatureGrid further down; intentional as top-of-page quick nav, but the two lists have to be kept in sync.
+
+### Found Along The Way
+
+`footer.astro` renders its four column labels — "Our Work", "About", "Join", "Contact" — as `<h1 class="text-xs font-bold text-accent">`. That puts four extra `<h1>` elements on **every page of the site**, styled at 12px. Not touched as part of this work, but it should become `<h2>` or a plain `<div>`; the homepage now has exactly one `<h1>` in its content and five in its markup because of it.
+
+### Technical Achievements
+
+- Zero new components and zero component modifications — `Hero` and `TextWithImage` used through existing props; net change to the page is two components and no new markup
+- Zero styling changes — `headingAccent` and the `*asterisks*` pattern supply the `text-primary` accents, no new CSS
+- Exactly one `<h1>` in page content, verified in the rendered output
+- Section comments left unrenumbered; new sections are labelled by name, matching how SplitCards was already handled
+
+### Key Learnings
+
+- **Prototype mockups are content sources, not design sources.** The useful output of an external mockup is its copy and its information hierarchy. Its fonts, colours, and bespoke components are exactly what the design system exists to override.
+- **"Add a status badge" is often a Notion question.** Lifecycle stages, member logos, and project metadata all look like markup but live in Notion. The check is always whether the value can change without a code deploy.
+- **Reordering sections is not always a reorder.** Promoting a section past the hero means changing its component, because `Hero` owns the `<h1>`. Section order and heading hierarchy are coupled on this site.
+- **A filled button among outlines is a state, not an emphasis.** It reads as "selected" and implies the surrounding controls are tabs. Use it for one primary action, never for one item in a peer set of links.
+- **`flex-wrap` is the wrong tool for a fixed set of four.** It hands the row break to whatever the label lengths happen to be, which is how a deliberate four-up ends up as an orphaned 3+1. A grid states the intended shape.
+- **The most-edited page had no page doc.** Worth auditing `docs/pages/` against `src/pages/` for other gaps.
+
 ## 2026-03-07 (cont.) - Data Layer: Schema Consolidation, Notion Roll-ups, and Smart Lookups
 
 **Objective**: Lay the foundation for a centralised data layer — consolidate fragmented JSON files, eliminate slow N+1 Notion API calls, embed project leads into `projects.json`, and make components smarter about resolving people by name.
@@ -762,3 +940,22 @@ The photo bug was more subtle. After re-fetching with fresh data, team photos we
 ### Reflections
 
 This session was a satisfying data-plumbing session. The Notion roll-up photo limitation was an excellent example of why you need to test with real data, not just check that the code looks right — the API response structure was correct but deliberately incomplete. The `logos.json` cleanup was a good reminder that derived files add maintenance surface: when the source changes, the derived file silently becomes stale.
+
+## 2026-07-01 - Assembly Page Images Fix
+
+**Objective**: Fix a bug report — images placed in an Assembly's Notion page body (e.g. the SCI for Open Telemetry assembly) weren't showing on the live detail page.
+
+### What We Found
+
+`blockToHtml()` in `scripts/fetch-notion-data.cjs`, which converts an Assembly's Notion page body into the `detailsHtml` field, only handled `paragraph`, `heading_1/2/3`, list items, `to_do`, and `divider` block types. Any `image` block fell through to the `default` case and was dropped before it ever reached `assemblies.json` — not an expired-URL or rendering bug, the image was simply never captured.
+
+### What We Built
+
+- **`image` case in `blockToHtml()`** — resolves the block's external or Notion-hosted file URL, downloads it via the existing `downloadFile()` helper (same pattern as member logos/team photos/project icons) to a new `ASSEMBLY_IMAGES_DIR`, and emits an `<img>` (wrapped in `<figure>`/`<figcaption>` when the block has a caption).
+- **`blockToHtml()` made async** — needed since the download is asynchronous; the call site now does `await Promise.all(blocks.map(blockToHtml))` instead of a plain `.map()`.
+- **`public/assets/assembly-images/`** — new gitignored output directory, created alongside the other Notion-fetched asset directories in `main()`.
+- Updated `docs/notion.md` and `docs/pages/assemblies.md` to document image support and note which block types remain unsupported (video, embed, callout, table, etc. still silently drop).
+
+### Next Steps
+
+- Re-run `npm run fetch-notion` (or `build:full`) to backfill `detailsHtml` for existing assemblies, including SCI for Open Telemetry.

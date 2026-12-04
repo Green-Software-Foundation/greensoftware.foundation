@@ -28,7 +28,7 @@ In [our December article](https://greensoftware.foundation/articles/why-the-gsf-
 
 ## What We Advocate For
 
-At its core, our submission prioritises location-based measurement, which represents the physical reality of the grid at the time of consumption, over a market-based approach that reflects what’s been purchased on paper.
+At its core, our submission prioritizes location-based measurement, which represents the physical reality of the grid at the time of consumption, over a market-based approach that reflects what’s been purchased on paper.
 
 It presents three positions. All support a central principle: carbon accounting should enable practitioners to take action that reduces emissions.
 
@@ -58,13 +58,13 @@ Several GSF projects directly support the shift to hourly carbon accounting:
 
 - [The Software Carbon Intensity (SCI) specification](https://sci.greensoftware.foundation/) is designed to work with changes in grid carbon intensity across time and locations, allowing practitioners to use hourly carbon intensity factors when calculating software emissions.
 - [The Carbon Aware SDK](https://carbon-aware-sdk.greensoftware.foundation/) enables applications to consume real-time carbon data and shift operations accordingly.
-- [The Real Time Energy & Carbon Standard](https://directory.greensoftware.foundation/projects/real-time-energy-and-carbon-standard-for-cloud-providers-(rtc)/) provides requirements for cloud providers to publish minute-by-minute metrics, creating the data infrastructure that carbon-aware operations depend on.
+- [The Real Time Energy & Carbon Standard](https://directory.greensoftware.foundation/projects/real-time-cloud/) provides requirements for cloud providers to publish minute-by-minute metrics, creating the data infrastructure that carbon-aware operations depend on.
 
 Practitioners and companies are already using these tools. Hourly granularity as a Scope 2 quality standard would ensure that the reductions they achieve are accurately reflected in carbon reporting.
 
 ## What’s next
 
-The consultation closed on January 31, 2026. Over the coming year, the GHG secretariat will analyse submissions. The second public consultation on Scope 2 will follow in 2026, with final publication of the new standard expected in 2027.
+The consultation closed on January 31, 2026. Over the coming year, the GHG secretariat will analyze submissions. The second public consultation on Scope 2 will follow in 2026, with final publication of the new standard expected in 2027.
 
 The last revision to the Scope 2 guidance was ten years ago. We don't know when the next one will come, which makes the standard finalized through this process all the more consequential—it will shape corporate carbon accounting and the investment decisions tied to it for years to come.
 
@@ -75,7 +75,7 @@ The last revision to the Scope 2 guidance was ten years ago. We don't know when 
 - Carbon-aware software architectures, where applications shift workloads based on grid conditions, serve as a competitive advantage.
 - Real-time carbon intensity data becomes essential infrastructure, making it more widely available.
 
-We also advocate for the development of an impact metric outside the Scope 2 inventory that captures the emissions reduction from carbon-aware actions, such as shifting workloads to match real-time clean energy availability. A metric like this would recognise the emissions reductions that come from running software differently.
+We also advocate for the development of an impact metric outside the Scope 2 inventory that captures the emissions reduction from carbon-aware actions, such as shifting workloads to match real-time clean energy availability. A metric like this would recognize the emissions reductions that come from running software differently.
 
 Thank you to all the members who contributed their time and technical expertise throughout this process.
 
@@ -85,7 +85,7 @@ We’ll continue engaging with the GHG Protocol in the second consultation and c
 
 ### If you’re a GSF member
 
-[Join the Policy Working Group](https://directory.greensoftware.foundation/working-groups/policy-working-group/): Contribute technical expertise to standards affecting software measurement.
+[Join the Policy Working Group](https://directory.greensoftware.foundation/working-groups/policy-wg/): Contribute technical expertise to standards affecting software measurement.
 
 ### Not a member yet
 

@@ -70,7 +70,7 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
     body="AI systems have become increasingly resource-intensive, yet there's no consistent way to measure their environmental impact. SCI for AI changes that by building on <a href='https://sci.greensoftware.foundation/' class='text-primary underline' target='_blank' rel='noopener noreferrer'>ISO/IEC 21031:2024</a> — the world's first ISO standard for software carbon measurement — to provide a consensus-based standard that makes AI's carbon footprint transparent, comparable, and actionable."
     ctas={[
       { text: "Read the Specification", variant: "primary", href: "https://github.com/Green-Software-Foundation/sci-ai/blob/dev/SPEC.md" },
-      { text: "Get Involved", variant: "outline", href: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/" },
+      { text: "Take the Course", variant: "outline", href: "https://grnsft.org/sci-ai-fundamentals-course" },
     ]}
     imageSrc="/assets/standards/sci-ai/hero-illustration.svg"
     imageAlt="SCI for AI illustration"
@@ -80,7 +80,7 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
 
   <!-- Logo Marquee -->
   <LogoMarquee
-    heading="Developed with consensus from GSF member organisations"
+    heading="Developed with consensus from GSF member organizations"
   />
 
   <!-- What is SCI for AI? -->
@@ -292,9 +292,9 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
   <!-- Take the Course -->
   <CTACard
     heading="Learn to measure AI's carbon footprint"
-    body="Take the SCI for AI course on the Movement Platform to understand how to apply the methodology to AI systems."
+    body="Take the SCI for AI Fundamentals course to understand how to apply the methodology to AI systems."
     ctaText="Take the course"
-    ctaHref="https://movement.greensoftware.foundation/spaces/23023497/page"
+    ctaHref="https://grnsft.org/sci-ai-fundamentals-course"
     imageSrc="/assets/ready.svg"
     imageAlt="SCI for AI course illustration"
   />
@@ -353,7 +353,7 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
   <!-- Get Involved -->
   <CardGrid
     heading="Get Involved"
-    body="Your expertise and experience can help refine this transformative standard"
+    body="The Software Standards Working Group meets every Thursday at 15:00 UTC. We welcome all GSF members to join the call, share their perspectives, and help shape our standards together."
     columns={4}
     align="left"
     decorSrc="/assets/standards/sci-ai/shape-decor.svg"
@@ -376,9 +376,9 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
       {
         icon: "/assets/standards/sci-ai/shape-icon-3.svg",
         title: "Visit the Directory",
-        description: "Get in touch with project leads",
+        description: "Get in touch with project chairs",
         ctaText: "Learn more",
-        ctaHref: "https://directory.greensoftware.foundation/projects/software-carbon-intensity-for-artificial-intelligence/",
+        ctaHref: "https://directory.greensoftware.foundation/projects/sci-ai/",
       },
       {
         icon: "/assets/standards/sci-ai/shape-icon-4.svg",
@@ -386,6 +386,13 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
         description: "Reach out directly to the GSF team",
         ctaText: "Get in touch",
         ctaHref: "https://greensoftware.foundation/join-us",
+      },
+      {
+        icon: "/assets/standards/sci/resource-guide-icon.svg",
+        title: "Explore Related Standards",
+        description: "See all the Software standards developed by the Working Group, including SCI, SCI for AI, SEI, and SWI",
+        ctaText: "View all Software standards",
+        ctaHref: "/standards/",
       },
     ]}
     bgClass="bg-accent-lightest-2"

@@ -42,12 +42,14 @@ type Assembly = {
 
 const assemblies = assembliesData as Assembly[];
 
-// Visible statuses: exclude Backlog and Pending
-const visible = assemblies.filter(a => a.status && a.status !== "Backlog" && a.status !== "Pending");
+// Visible statuses: exclude Backlog
+const visible = assemblies.filter(a => a.status && a.status !== "Backlog");
 
-// Split into active (open/upcoming/in-progress) and completed
-const activeStatuses = ["Apply now", "Register interest", "Upcoming", "In Progress"];
-const active = visible.filter(a => activeStatuses.includes(a.status));
+// Split into active (open/upcoming/in-progress/waitlist) and completed
+const activeStatuses = ["Apply now", "Register interest", "Upcoming", "In Progress", "Pending"];
+const active = visible
+  .filter(a => activeStatuses.includes(a.status))
+  .sort((a, b) => a.name.localeCompare(b.name));
 
 // Completed: most recent first (by endDate, then startDate)
 const completed = visible
@@ -79,9 +81,14 @@ function ctaForStatus(status: string): string {
     case "Register interest": return "Register interest →";
     case "In Progress": return "Learn more →";
     case "Upcoming": return "Learn more →";
+    case "Pending": return "Join the waitlist →";
     case "Done": return "View outcomes →";
     default: return "Learn more →";
   }
+}
+
+function badgeLabel(status: string): string {
+  return status === "Pending" ? "Waitlist" : status;
 }
 
 function badgeColor(status: string): string {
@@ -90,6 +97,7 @@ function badgeColor(status: string): string {
     case "Register interest": return "bg-accent text-primary-darkest";
     case "In Progress": return "bg-primary-light text-primary-darkest";
     case "Upcoming": return "bg-accent-lighter text-primary-dark";
+    case "Pending": return "bg-gray text-gray-darker";
     case "Done": return "bg-gray text-gray-darker";
     default: return "bg-gray-light text-gray-darker";
   }
@@ -103,7 +111,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
 }
 ---
 
-<Layout title="Assemblies | Green Software Foundation" description="Assemblies use AI-facilitated consensus to answer hard industry questions at scale, across timezones, organisations, and languages, in weeks, not years.">
+<Layout title="Assemblies | Green Software Foundation" description="Assemblies use AI-facilitated consensus to answer hard industry questions at scale, across timezones, organizations, and languages, in weeks, not years.">
   <Navbar
     logoSrc="/assets/gsf-logo-full.svg"
     logoAlt="Green Software Foundation"
@@ -119,9 +127,9 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
   <Hero
     heading="Ask a Question."
     headingAccent="Get the Industry's Answer."
-    body="Getting consensus at scale, across organisations, time zones, and languages, is one of the hardest problems in standards-making. An Assembly brings the right people together around your question and uses AI-assisted consensus to produce a validated, citable answer everyone stands behind. No six-month committee. Typically 6 weeks."
+    body="Getting consensus at scale, across organizations, time zones, and languages, is one of the hardest problems in standards-making. An Assembly brings the right people together around your question and uses AI-assisted consensus to produce a validated, citable answer everyone stands behind. No six-month committee. Typically 6 weeks."
     ctas={heroCtas}
-    imageSrc="/assets/assemblies-hero-illustration.svg"
+    imageSrc="/assets/assemblies-hero-illustration.webp"
     imageAlt="Assemblies illustration"
     bgClass="bg-accent-lightest-2"
   />
@@ -160,7 +168,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
                         </span>
                       )}
                       <span class={`inline-block rounded-full px-3 py-0.5 text-xs font-bold ${badgeColor(a.status)}`}>
-                        {a.status}
+                        {badgeLabel(a.status)}
                       </span>
                       {a.purpose && (
                         <span class="inline-block rounded-full bg-accent-lighter px-3 py-0.5 text-xs font-medium text-primary-dark">
@@ -182,10 +190,11 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
                       {a.applicationDeadline && (
                         <span class="inline-flex items-center gap-1">
                           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                          Apply by {new Date(a.applicationDeadline + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                          {a.status === "Pending"
+                            ? `Applications closed ${new Date(a.applicationDeadline + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`
+                            : `Apply by ${new Date(a.applicationDeadline + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`}
                         </span>
                       )}
-                      {a.seats && <span>{a.seats} seats</span>}
                     </div>
                   </div>
                   <span class="mt-4 inline-flex items-center text-sm font-bold text-primary group-hover:underline">
@@ -203,23 +212,23 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
   <!-- 3. What Harmony Does -->
   <FeatureGrid
     heading="Harmony: *AI-assisted consensus* built on human accountability"
-    body="At the centre of every Assembly is Harmony, GSF's AI-assisted consensus engine. Think of it as an intelligent facilitator that never sleeps, never forgets, and can hold the perspectives of hundreds of people simultaneously. The decisions it helps reach are provably fair."
+    body="At the center of every Assembly is Harmony, GSF's AI-assisted consensus engine. Think of it as an intelligent facilitator that never sleeps, never forgets, and can hold the perspectives of hundreds of people simultaneously. The decisions it helps reach are provably fair."
     columns={3}
     variant="bordered"
     bgClass="bg-white"
     features={[
       {
-        icon: "/assets/dive-icon-1.svg",
+        icon: "/assets/icon-human.svg",
         title: "Human-in-the-loop at every stage",
-        description: "AI reads, synthesises, and surfaces patterns. Humans rate candidates, validate outputs, and cast every vote. The AI is a lens, not a judge: it cannot make decisions, cast votes, or determine outcomes.",
+        description: "AI reads, synthesizes, and surfaces patterns. Humans rate candidates, validate outputs, and cast every vote. The AI is a lens, not a judge: it cannot make decisions, cast votes, or determine outcomes.",
       },
       {
-        icon: "/assets/dive-icon-2.svg",
+        icon: "/assets/icon-key.svg",
         title: "Cryptographic inclusion proofs",
         description: "Every response is hashed into a Merkle tree. After synthesis, you can receive a mathematical proof that your exact response was included. If it had been altered or excluded, the proof would not validate.",
       },
       {
-        icon: "/assets/dive-icon-3.svg",
+        icon: "/assets/icon-magnify.svg",
         title: "Full auditability",
         description: "The chain from individual submission to published output is transparent and logged. Every action (responses received, syntheses generated, votes cast) is timestamped and auditable.",
       },
@@ -231,12 +240,12 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
     heading="A structured process for getting a"
     headingAccent="hard question answered together"
     body="An Assembly is a time-boxed process for getting a group of experts to answer a hard question together. The question could be technical, strategic, or exploratory. The output is flexible: a consensus statement, white paper, set of recommendations, or foundation for a new standard. What stays consistent is the process."
-    imageSrc="/assets/assemblies-process-illustration.svg"
+    imageSrc="/assets/assemblies-process-illustration.webp"
     imageAlt="Assembly process illustration"
     bgClass="bg-accent-lightest-2"
   >
     <p class="mt-4 text-base leading-relaxed text-primary-dark">
-      At the centre of every Assembly is <strong>Harmony</strong>, GSF's AI-assisted consensus engine, designed and built by Joseph Cook, GSF Head of Research. Harmony synthesises every contribution, surfaces patterns of agreement and disagreement, and asks participants to verify its work. AI handles synthesis; humans make every decision.
+      At the center of every Assembly is <strong>Harmony</strong>, GSF's AI-assisted consensus engine, designed and built by Joseph Cook, GSF Head of Research. Harmony synthesizes every contribution, surfaces patterns of agreement and disagreement, and asks participants to verify its work. AI handles synthesis; humans make every decision.
     </p>
   </TextWithImage>
 
@@ -248,20 +257,20 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
     bgClass="bg-white"
     features={[
       {
-        icon: "/assets/shape-icon-1.svg",
+        icon: "/assets/icon-lock-closed.svg",
         title: "Private",
         description: "GSF members only. Produces the baseline for a specification or guideline. Feeds directly into Working Group development. How the SCI specification went from concept to ISO certification (ISO/IEC 21031:2024) in under 3 years.",
         featured: true,
       },
       {
-        icon: "/assets/shape-icon-2.svg",
+        icon: "/assets/icon-speaker.svg",
         title: "Public",
         description: "Open to non-GSF members by invitation from a convening member. Exploratory. Produces a white paper or consensus statement. Goes to the GSF Steering Committee to assess whether further investment is warranted.",
       },
       {
-        icon: "/assets/shape-icon-3.svg",
+        icon: "/assets/icon-lock-open.svg",
         title: "Open",
-        description: "Available by agreement with the GSF Steering Committee to established government bodies, regulatory authorities, and recognised policy institutions where open participation serves a clear public interest. Not open to all by default.",
+        description: "Available by agreement with the GSF Steering Committee to established government bodies, regulatory authorities, and recognized policy institutions where open participation serves a clear public interest. Not open to all by default.",
         linkText: "Get in touch →",
         linkHref: "/membership/enquire/",
       },
@@ -288,7 +297,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
       },
       {
         name: "DELIBERATE: Which approach works best?",
-        description: "Harmony generates candidate positions, one optimised for the least-satisfied participant (minimax), one for mean satisfaction. Participants rate each 0–10. A position isn't viable until even the lowest rating reaches at least 5/10. Rounds continue until a viable candidate emerges.",
+        description: "Harmony generates candidate positions, one optimized for the least-satisfied participant (minimax), one for mean satisfaction. Participants rate each 0–10. A position isn't viable until even the lowest rating reaches at least 5/10. Rounds continue until a viable candidate emerges.",
       },
       {
         name: "DECIDE: All aboard?",
@@ -296,7 +305,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
       },
       {
         name: "Output is published",
-        description: "The validated document (consensus statement, white paper, design document) is published and attributed to participating organisations, available for reference, citation, and action.",
+        description: "The validated document (consensus statement, white paper, design document) is published and attributed to participating organizations, available for reference, citation, and action.",
       },
     ]}
   />
@@ -309,19 +318,19 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
     bgClass="bg-white"
     features={[
       {
-        icon: "/assets/shape-icon-1.svg",
-        title: "Competing organisations, competing interests",
+        icon: "/assets/icon-speech-bubbles.svg",
+        title: "Competing organizations, competing interests",
         description: "Competitors around the same table don't freely share. The loudest voice dominates. Minority views get drowned out, and conformity pressure shapes what people say before they even speak.",
       },
       {
-        icon: "/assets/shape-icon-2.svg",
+        icon: "/assets/icon-earth-time.svg",
         title: "Time zones and language barriers",
         description: "Synchronous meetings always disadvantage someone. Real-time discussions reward fluency over insight. Participants who aren't native speakers of the meeting language are structurally sidelined.",
       },
       {
-        icon: "/assets/shape-icon-3.svg",
+        icon: "/assets/icon-calendar.svg",
         title: "Slow by design",
-        description: "Traditional multi-stakeholder processes can take years. By the time you reach consensus, the world has moved on. The process optimises for procedure, not outcomes.",
+        description: "Traditional multi-stakeholder processes can take years. By the time you reach consensus, the world has moved on. The process optimizes for procedure, not outcomes.",
       },
     ]}
   />
@@ -333,23 +342,23 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
     bgClass="bg-accent-lightest-2"
     features={[
       {
-        icon: "/assets/dive-icon-1.svg",
+        icon: "/assets/icon-logo.svg",
         title: "GSF Members",
         description: "Can participate in all Assemblies and, critically, can convene their own. Define the question, invite whoever you need, and commission a validated output the industry trusts.",
         featured: true,
       },
       {
-        icon: "/assets/dive-icon-2.svg",
+        icon: "/assets/icon-folders.svg",
         title: "Government bodies & NGOs",
         description: "Select public-interest bodies are offered access to Harmony and Public Assemblies on a case-by-case basis. The outputs shaping sustainable technology should be informed by public-interest voices.",
       },
       {
-        icon: "/assets/dive-icon-3.svg",
+        icon: "/assets/icon-leaf.svg",
         title: "Non-members",
         description: "Can be invited to participate in Public Assemblies by the convening member. Participation is by invitation only. Public Assembly outputs are published openly.",
       },
       {
-        icon: "/assets/dive-icon-4.svg",
+        icon: "/assets/icon-envelop.svg",
         title: "Internal specification Assemblies",
         description: "Assemblies that feed directly into GSF specification development are exclusively available to Steering and General members. The hard alignment work is done before formal Working Group development begins.",
       },
@@ -428,7 +437,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
           {[
             {
               q: "Does Harmony make decisions?",
-              a: "No. Harmony synthesises: it produces a summary of what the group said, identifies themes, and drafts candidate positions. It does not make decisions, cast votes, or determine outcomes. Every substantive decision is made by human participants.",
+              a: "No. Harmony synthesizes: it produces a summary of what the group said, identifies themes, and drafts candidate positions. It does not make decisions, cast votes, or determine outcomes. Every substantive decision is made by human participants.",
             },
             {
               q: "Doesn't AI remove the human connection?",
@@ -444,7 +453,7 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
             },
             {
               q: "How does the consensus model work?",
-              a: "GSF uses a three-tier model: ENDORSE (full agreement), CONSENT (agreement with possible reservations, also the default if you don't respond), and OBJECT (formal veto that halts the process until the objection is resolved). Any participant can object regardless of their organisation's size or seniority.",
+              a: "GSF uses a three-tier model: ENDORSE (full agreement), CONSENT (agreement with possible reservations, also the default if you don't respond), and OBJECT (formal veto that halts the process until the objection is resolved). Any participant can object regardless of their organization's size or seniority.",
             },
             {
               q: "What's the difference between an Assembly and a Working Group?",
@@ -456,14 +465,14 @@ function governingBody(a: Assembly): { name: string; slug: string | null } | nul
             },
             {
               q: "Can non-members participate?",
-              a: "Yes. The convening member defines the participant list. Public Assemblies are specifically designed to bring in external subject matter experts, academics, policymakers, and practitioners from non-member organisations.",
+              a: "Yes. The convening member defines the participant list. Public Assemblies are specifically designed to bring in external subject matter experts, academics, policymakers, and practitioners from non-member organizations.",
             },
             {
               q: "What about energy use and carbon?",
               a: "LLM inference for a complete assembly uses roughly 0.01–0.1 kWh. A single 1-hour video call with 10 participants uses ~0.3–1.5 kWh. Harmony also displaces travel. Token usage is tracked per assembly and available as a JSON report at conclusion, so you can calculate actual emissions rather than estimates.",
             },
             {
-              q: "Can my organisation propose an Assembly?",
+              q: "Can my organization propose an Assembly?",
               a: "Yes, if you're a GSF member. The first step is defining the question and whether it's suited to a Public Assembly (broad input, published output) or a Private Assembly (members-only, specification-track). Get in touch to start the conversation.",
             },
           ].map(({ q, a }) => (

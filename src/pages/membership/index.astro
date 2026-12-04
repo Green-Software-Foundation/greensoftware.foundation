@@ -31,7 +31,7 @@ const resolveOrgs = (names: string[]) =>
 
 <Layout
   title="Membership — Green Software Foundation"
-  description="Join the Green Software Foundation. Membership tiers for enterprises, SMEs, academic institutions, and government organisations committed to sustainable software."
+  description="Join the Green Software Foundation. Membership tiers for enterprises, SMEs, academic institutions, and government organizations committed to sustainable software."
 >
   <Navbar
     logoSrc="/assets/gsf-logo-full.svg"
@@ -53,25 +53,46 @@ const resolveOrgs = (names: string[]) =>
   />
   <!-- Custom double-height CTA below hero body — sits inside the hero bg -->
   <div class="bg-accent-lightest-2 -mt-20 pb-12 md:-mt-28 md:pb-16 lg:-mt-32">
-    <div class="container">
+    <div class="container flex flex-wrap items-end gap-4">
       <a
         href="/membership/enquire/"
         class="inline-flex items-center rounded-lg bg-primary px-8 py-3.5 text-base font-bold text-white transition-colors hover:bg-primary-dark"
       >
         Book a discussion
       </a>
+      <!-- Membership agreement links, grouped under a small label -->
+      <div>
+        <p class="mb-2 text-center text-sm font-bold text-primary-darker">Membership agreement</p>
+        <div class="flex flex-wrap gap-4">
+          <a
+            href="https://github.com/Green-Software-Foundation/charter/blob/main/GSF-5.0.1-Membership-agreement-v3.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center rounded-lg border border-primary px-8 py-3.5 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+          >
+            View on GitHub
+          </a>
+          <a
+            href="/assets/membership/gsf-membership-agreement-v3.pdf"
+            download
+            class="inline-flex items-center rounded-lg border border-primary px-8 py-3.5 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-white"
+          >
+            Download PDF
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Section 2: The Room — intro text above the logos -->
   <TextBlock
     heading="Members bring their *hardest problems* to the foundation, and together we build solutions that benefit the entire industry"
-    body="These organisations don't just use our standards — they shape them."
+    body="These organizations don't just use our standards — they shape them."
     compact
   />
 
   <LogoMarquee
-    heading="Our steering members include some of the world's most influential technology organisations"
+    heading="Our steering members include some of the world's most influential technology organizations"
     greyscale={false}
     bgClass="bg-white"
     fadeBgClass="from-white"
@@ -81,7 +102,7 @@ const resolveOrgs = (names: string[]) =>
   <TextWithImage
     heading="Bring us your"
     headingAccent="hardest problem"
-    body="Steering membership isn't a subscription — it's a partnership. You bring the challenge your organisation is facing. We put the foundation's resources, expertise, and member network behind solving it."
+    body="Steering membership isn't a subscription — it's a partnership. You bring the challenge your organization is facing. We put the foundation's resources, expertise, and member network behind solving it."
     imageSrc="/assets/dive-illustration.svg"
     imageAlt="Partnership illustration"
   />
@@ -89,7 +110,7 @@ const resolveOrgs = (names: string[]) =>
   <!-- Contact Section -->
   <section class="bg-primary-darker py-16 md:py-24">
     <div class="mx-auto max-w-4xl px-6 text-center">
-      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Is membership right for your organisation?</h2>
+      <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4">Is membership right for your organization?</h2>
       <p class="text-lg text-white/70 mb-8">
         Tell us about your challenges and we'll arrange a conversation to discuss how membership can help
       </p>
@@ -134,18 +155,18 @@ const resolveOrgs = (names: string[]) =>
   <!-- Section 4: Proof — Member Projects -->
   <ProjectCards
     heading="How members are *solving real problems*"
-    body="Every story starts the same way: an organisation brings us a problem they can't solve alone"
+    body="Every story starts the same way: an organization brings us a problem they can't solve alone"
     projects={[
       {
         title: "\u201COur engineers don\u2019t know how to build green software\u201D",
-        description: "Goldman Sachs, Avanade, and GSF members worldwide built and scaled the Green Software Practitioner course — now completed by over 130,000 engineers across the industry.",
+        description: "Goldman Sachs, Avanade, and GSF members worldwide built and scaled the Green Software Practitioner course — now completed by over 145,000 engineers across the industry.",
         orgs: resolveOrgs(["Goldman Sachs", "Avanade", "Microsoft", "Accenture", "Thoughtworks", "NTT DATA"]),
         href: "/stories/green-software-practitioner/",
         cta: "How members created the Green Software Practitioners course →",
       },
       {
         title: "\u201COur pilots work but nothing scales across the org\u201D",
-        description: "Pindy Bhullar, Sean O'Keefe, and contributors from eight GSF member organisations built SOFT — the first ratified standard for embedding green software practices across an entire organisation.",
+        description: "Pindy Bhullar, Sean O'Keefe, and contributors from eight GSF member organizations built SOFT — the first ratified standard for embedding green software practices across an entire organization.",
         orgs: resolveOrgs(["HSBC", "Microsoft", "NTT DATA", "Siemens", "UBS", "Cisco"]),
         href: "/stories/soft-framework/",
         cta: "Read how GSF members created SOFT Framework →",
@@ -159,7 +180,7 @@ const resolveOrgs = (names: string[]) =>
       },
       {
         title: "\u201CWe can\u2019t measure software carbon\u201D",
-        description: "11 organisations built the Software Carbon Intensity specification into ISO 21031:2024 — the first standardised way to measure software's carbon impact as a rate, not a total.",
+        description: "11 organizations built the Software Carbon Intensity specification into ISO 21031:2024 — the first standardized way to measure software's carbon impact as a rate, not a total.",
         orgs: resolveOrgs(["Accenture", "UBS", "Microsoft", "NTT DATA", "WattTime", "Aveva"]),
         href: "/stories/sci-measurement/",
         cta: "Read how GSF members created SCI ISO standard →",
@@ -171,8 +192,8 @@ const resolveOrgs = (names: string[]) =>
 
   <!-- Section 5: General Membership -->
   <FeatureGrid
-    heading="General membership — *access* the standards, training, and community that 130,000+ practitioners already use"
-    body="General membership is the entry point for any organisation that wants to participate in the foundation's work, contribute to projects, and build internal capability."
+    heading="General membership — *access* the standards, training, and community that 145,000+ practitioners already use"
+    body="General membership is the entry point for any organization that wants to participate in the foundation's work, contribute to projects, and build internal capability."
     columns={3}
     features={[
       {
@@ -188,7 +209,7 @@ const resolveOrgs = (names: string[]) =>
       {
         icon: "/assets/renewable-icon.svg",
         title: "Access to cohort-based training",
-        description: "Join structured learning programmes with peers.",
+        description: "Join structured learning programs with peers.",
       },
       {
         icon: "/assets/cost-icon.svg",
@@ -252,7 +273,7 @@ const resolveOrgs = (names: string[]) =>
       {
         icon: "/assets/shape-icon-4.svg",
         title: "8. Monthly reports",
-        description: "Personalised monthly reports showing where your organisation is engaging, surfacing important activities and opportunities — so you never have to worry about missing a meeting or email.",
+        description: "Personalised monthly reports showing where your organization is engaging, surfacing important activities and opportunities — so you never have to worry about missing a meeting or email.",
       },
     ]}
   />
@@ -273,7 +294,7 @@ const resolveOrgs = (names: string[]) =>
         <!-- Table 1: Already an LF member -->
         <div>
           <h3 class="mb-4 text-lg font-bold text-primary-dark md:text-xl">Already a Linux Foundation member?</h3>
-          <p class="mb-6 text-sm text-gray-darker">If your organisation is already a Linux Foundation member, you only pay the GSF fee</p>
+          <p class="mb-6 text-sm text-gray-darker">If your organization is already a Linux Foundation member, you only pay the GSF fee</p>
 
           <!-- Desktop -->
           <div class="hidden md:block overflow-hidden rounded-xl border bg-white shadow-sm">
@@ -305,8 +326,12 @@ const resolveOrgs = (names: string[]) =>
                   <td class="px-6 py-4 font-semibold">General (&lt; 100 employees)</td>
                   <td class="px-6 py-4 text-right font-bold text-primary">$5,000</td>
                 </tr>
+                <tr class="border-b bg-accent-lightest-1/50">
+                  <td class="px-6 py-4 font-semibold">General Non-Profits & Government</td>
+                  <td class="px-6 py-4 text-right font-bold text-primary">Free</td>
+                </tr>
                 <tr>
-                  <td class="px-6 py-4 font-semibold">Non-Profits, Academic & Government</td>
+                  <td class="px-6 py-4 font-semibold">Contributor - Universities</td>
                   <td class="px-6 py-4 text-right font-bold text-primary">Free</td>
                 </tr>
               </tbody>
@@ -321,7 +346,8 @@ const resolveOrgs = (names: string[]) =>
               { type: "General (< 5,000 employees)", fee: "$20,000" },
               { type: "General (< 500 employees)", fee: "$10,000" },
               { type: "General (< 100 employees)", fee: "$5,000" },
-              { type: "Non-Profits, Academic & Government", fee: "Free" },
+              { type: "General Non-Profits & Government", fee: "Free" },
+              { type: "Contributor - Universities", fee: "Free" },
             ].map((item) => (
               <div class="flex items-center justify-between rounded-lg border bg-white px-5 py-4 shadow-sm">
                 <span class="font-semibold text-primary-dark text-sm">{item.type}</span>
@@ -334,7 +360,7 @@ const resolveOrgs = (names: string[]) =>
         <!-- Table 2: Not yet an LF member -->
         <div>
           <h3 class="mb-4 text-lg font-bold text-primary-dark md:text-xl">Not yet a Linux Foundation member?</h3>
-          <p class="mb-6 text-sm text-gray-darker">If your organisation is new to the Linux Foundation, the combined fee covers both GSF and LF membership</p>
+          <p class="mb-6 text-sm text-gray-darker">If your organization is new to the Linux Foundation, the combined fee covers both GSF and LF membership</p>
 
           <!-- Desktop -->
           <div class="hidden md:block overflow-hidden rounded-xl border bg-white shadow-sm">
@@ -378,8 +404,14 @@ const resolveOrgs = (names: string[]) =>
                   <td class="px-6 py-4 text-right">$5,000</td>
                   <td class="px-6 py-4 text-right font-bold text-primary">$10,000</td>
                 </tr>
+                <tr class="border-b bg-accent-lightest-1/50">
+                  <td class="px-6 py-4 font-semibold">General Non-Profits & Government</td>
+                  <td class="px-6 py-4 text-right">$0</td>
+                  <td class="px-6 py-4 text-right">$0</td>
+                  <td class="px-6 py-4 text-right font-bold text-primary">Free</td>
+                </tr>
                 <tr>
-                  <td class="px-6 py-4 font-semibold">Non-Profits, Academic & Government</td>
+                  <td class="px-6 py-4 font-semibold">Contributor - Universities</td>
                   <td class="px-6 py-4 text-right">$0</td>
                   <td class="px-6 py-4 text-right">$0</td>
                   <td class="px-6 py-4 text-right font-bold text-primary">Free</td>
@@ -396,7 +428,8 @@ const resolveOrgs = (names: string[]) =>
               { type: "General (< 5,000)", gsf: "$20,000", lf: "$15,000", total: "$35,000" },
               { type: "General (< 500)", gsf: "$10,000", lf: "$10,000", total: "$20,000" },
               { type: "General (< 100)", gsf: "$5,000", lf: "$5,000", total: "$10,000" },
-              { type: "Non-Profits, Academic & Gov", gsf: "$0", lf: "$0", total: "Free" },
+              { type: "General Non-Profits & Government", gsf: "$0", lf: "$0", total: "Free" },
+              { type: "Contributor - Universities", gsf: "$0", lf: "$0", total: "Free" },
             ].map((item) => (
               <div class="rounded-lg border bg-white px-5 py-4 shadow-sm">
                 <p class="font-semibold text-primary-dark text-sm">{item.type}</p>

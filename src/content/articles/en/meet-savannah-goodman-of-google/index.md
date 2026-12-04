@@ -1,10 +1,18 @@
 ---
-title: "Green Software Ingrained in the Corporate Fabric - Meet Savannah Goodman of Google"
+title: Green Software Ingrained in the Corporate Fabric—Meet Savannah Goodman of Google
+teaserText: By 2030, we aim to achieve net-zero emissions across our operations and value chain. We aim to run on carbon-free energy 24/7 on every grid where we operate. In 2022, we matched 64% of our data center and office electricity use with regional carbon-free sources on an hourly basis.
+date: 2023-08-31
 published: true
-date: "2023-08-31"
-summary: "Google has systematically integrated sustainability in its corporate fabric. A great example is Cloud Carbon Footprint. Google gives its cloud customers a tool to understand their carbon emissions related to Google Cloud resources as well as guidance on how to reduce their carbon footprint."
-teaserText: "By 2030, we aim to achieve net-zero emissions across our operations and value chain. We aim to run on carbon-free energy 24/7 on every grid where we operate. In 2022, we matched 64% of our data center and office electricity use with regional carbon-free sources on an hourly basis."
-mainImage: "./main.png"
+summary: Google has systematically integrated sustainability in its corporate fabric. A great example is Cloud Carbon Footprint. Google gives its cloud customers a tool to understand their carbon emissions related to Google Cloud resources as well as guidance on how to reduce their carbon footprint.
+mainImage: ./main.png
+mainImageAlt: ''
+featured: false
+tags: []
+authors: []
+translators: []
+originBlogName: ''
+publishedOriginUrl: ''
+lang: en
 ---
 
 Behind the face of Google is a corporation deeply committed to sustainability. With the mission to organize the world’s information and make it universally accessible and useful, Google engages billions of people every day. Grounded in this mission, they provide individuals, organizations, and governments with quality information to make decisions and build tools to drive positive action for the planet. A profound legacy in research and breakthroughs in AI allow people new ways of accessing information and accelerating innovation needed to tackle climate change.
@@ -28,7 +36,7 @@ By 2030, we aim to achieve net-zero emissions across our operations and value ch
 But we also know that we can’t rely on existing energy sources, mainly wind and solar, alone to get to net zero. That’s why we’re working to commercialize next-generation technologies, like geothermal, that are ‘always-on’ and can fill critical gaps in powering the grid with clean energy around the clock. And in our day-to-day operations, carbon-intelligent computing is helping us reduce emissions by shifting moveable compute tasks across different data centers and to other times based on regional hourly carbon-free energy availability.
 
 # Where do you stand with regard to green software?
-As we work towards reaching our Net Zero goal by 2030, it's imperative to weave sustainability right into the fabric of how we design our software and infrastructure.  Energy-efficient software has always been a priority for Google, and with our leadership in AI, we have focused on driving an optimized stack for growing compute demands. A few examples to show how we have invested in sustainable software and infrastructure are:
+As we work toward reaching our Net Zero goal by 2030, it's imperative to weave sustainability right into the fabric of how we design our software and infrastructure.  Energy-efficient software has always been a priority for Google, and with our leadership in AI, we have focused on driving an optimized stack for growing compute demands. A few examples to show how we have invested in sustainable software and infrastructure are:
 
 - To support the next generation of fundamental advances in AI, the purpose-built TPU (Tensor Processing Unit) reduced our physical infrastructure footprint in 2016 with its industry leading efficiency. And we are continuing to improve - for example, TPUv4 is twice as efficient as TPUv3. 
 - Cloud Carbon Footprint launched in 2021 to show customers their carbon emissions across Google Cloud assets, including an assistant to guide the customers on reducing their carbon footprint.
@@ -54,7 +62,7 @@ Due to business pressure on companies to have more efficient and lower-cost infr
 
 A secondary challenge is technical debt in the customer landscape. Making an impact will therefore take time. Suppose customers move from an infrastructure mindset to a platform mindset. In that case, they no longer need to manage the underlying aspects, and the hyper-scalers can focus on making their platforms more sustainable.
 
-Another challenge is that even once companies are made aware of the emissions through carbon reporting tools, there’s a lack of consistency amongst methodologies and metrics. This makes comparing alternative solutions for selecting the least carbon-intensive options difficult. 
+Another challenge is that even once companies are made aware of the emissions through carbon reporting tools, there’s a lack of consistency among methodologies and metrics. This makes comparing alternative solutions for selecting the least carbon-intensive options difficult. 
 
 # Is Google working on any other sustainability initiatives?
 Some other data and software climate solutions we are working on include:

@@ -48,15 +48,18 @@ The site has three layers of documentation: **system docs** (how the data pipeli
 - [Logo marquee](docs/components/logo-marquee.md) — data source, sort order, how to add/hide logos
 - [Article carousels](docs/components/article-carousels.md) — tags reference, featured flag, 3-article minimum
 - [People & teams](docs/components/people.md) — people.json structure, TeamGrid, photo resolution
+- [Announcement banner](docs/components/announcement-banner.md) — site-wide top strip, content config, how to hide it
 
 ### Pages
 
+- [Homepage](docs/pages/homepage.md) — section order, featured articles, org logo resolution
 - [Articles](docs/pages/articles.md) — article listing, detail pages, frontmatter, translations, draft mode
 - [Research & White Papers](docs/pages/research.md) — whitepapers, consultation responses, working groups
 - [Standards](docs/pages/standards.md) — individual standard pages (SCI, RTC, etc.)
 - [Press & Media](docs/pages/press.md) — member counts, leadership, timeline, press mentions
 - [Governance](docs/pages/governance.md) — steering committee, staff, chairs/leads, org leads
 - [Policy & Research](docs/pages/policy.md) — engagement, partnerships, research papers
+- [Government](docs/pages/government.md) — documented government references and engagements, source rules
 - [Community](docs/pages/community.md) — podcasts, meetups, events
 - [Education](docs/pages/education.md) — courses, learning resources
 - [Membership](docs/pages/membership.md) — logo marquee, fee tables, member stories

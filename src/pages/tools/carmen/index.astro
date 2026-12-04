@@ -37,11 +37,7 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
     cta: "Read more →",
   }));
 
-// Change 8: Switch secondary CTA from webinar to community after April 22
-const webinarDate = new Date('2026-04-23T00:00:00Z');
-const secondaryCTA = new Date() < webinarDate
-  ? { text: "Register for Webinar", variant: "outline" as const, href: "https://zoom.us/webinar/register/WN_E2YV9ntmT7WdYQY70frx_Q#/registration" }
-  : { text: "Join the Carmen community", variant: "outline" as const, href: "https://grnsft.org/mov-plat-carmen" };
+const secondaryCTA = { text: "Watch the Webinar Recording", variant: "outline" as const, href: "https://grnsft.org/mov-plat-carmen-what" };
 ---
 
 <Layout
@@ -70,10 +66,10 @@ const secondaryCTA = new Date() < webinarDate
     ]}
     heading="Carbon"
     headingAccent="Measurement Engine"
-    subtitle="Most organisations can estimate their total carbon footprint, but can't answer the harder question: which applications are responsible? Without that visibility, you can't engage engineers on reduction or tell them where to focus. Carmen solves this."
-    body="Most organisations can estimate their total carbon footprint, but can't answer a harder question: which applications are responsible? Carmen bridges that gap, deployable across your Kubernetes clusters and cloud services, delivering per-application SCI measurements that are transparent, auditable, and reproducible without requiring any custom implementation."
+    subtitle="Most organizations can estimate their total carbon footprint, but can't answer the harder question: which applications are responsible? Without that visibility, you can't engage engineers on reduction or tell them where to focus. Carmen solves this."
+    body="Most organizations can estimate their total carbon footprint, but can't answer a harder question: which applications are responsible? Carmen bridges that gap, deployable across your Kubernetes clusters and cloud services, delivering per-application SCI measurements that are transparent, auditable, and reproducible without requiring any custom implementation."
     ctas={[
-      { text: "Try Carmen", variant: "primary", href: "https://github.com/Green-Software-Foundation/if-carmen" },
+      { text: "Try Carmen", variant: "primary", href: "https://grnsft.org/carmen-github" },
       secondaryCTA,
     ]}
     imageSrc="/assets/tools/carmen/hero-illustration.svg"
@@ -84,13 +80,13 @@ const secondaryCTA = new Date() < webinarDate
 
   <!-- Logo Marquee -->
   <LogoMarquee
-    heading="Developed with support from GSF member organisations"
+    heading="Developed with support from GSF member organizations"
   />
 
   <!-- Origin Story (moved above What is Carmen / Why it Matters) -->
   <SplitCards
     heading="From Amadeus to *Open Source*"
-    body="In 2022, Amadeus faced a measurement challenge that many large organisations were quietly struggling with: how do you measure carbon emissions across hundreds of applications at the scale of three billion flight search requests per day? Led by Florent Morel, the Amadeus engineering team built Carmen on top of Impact Framework. By late 2023, the first dashboards were live in production. In December 2025, Carmen was open-sourced under MIT. On January 31, 2026, Amadeus transferred the repository to the Green Software Foundation, making Carmen freely available to any organisation worldwide."
+    body="In 2022, Amadeus faced a measurement challenge that many large organizations were quietly struggling with: how do you measure carbon emissions across hundreds of applications at the scale of three billion flight search requests per day? Led by Florent Morel, the Amadeus engineering team built Carmen on top of Impact Framework. By late 2023, the first dashboards were live in production. In December 2025, Carmen was open-sourced under MIT. On January 31, 2026, Amadeus transferred the repository to the Green Software Foundation, making Carmen freely available to any organization worldwide."
     iconSrc="/assets/tools/carmen/lock-open-bg.svg"
     decorSrc="/assets/standards/rtc/leading-decor.svg"
     ctaText="Read the GSF announcement"
@@ -106,7 +102,7 @@ const secondaryCTA = new Date() < webinarDate
 
   <!-- Virginie Corraze quote -->
   <Testimonial
-    quote="Open-sourcing Carmen is our way of contributing back to the community and accelerating the development of practical, standardised tools for green software. As more organisations adopt and contribute to it, the engine is expected to become more accurate, more robust, and more useful."
+    quote="Open-sourcing Carmen is our way of contributing back to the community and accelerating the development of practical, standardized tools for green software. As more organizations adopt and contribute to it, the engine is expected to become more accurate, more robust, and more useful."
     author="Virginie Corraze"
     title="Head of Engineering Centers of Excellence"
     company="Amadeus"
@@ -150,7 +146,7 @@ const secondaryCTA = new Date() < webinarDate
     iconFeatures={[
       {
         icon: "/assets/tools/carmen/icon-SCI.svg",
-        description: '<span class="font-extrabold">SCI at scale without custom implementations:</span> Deploy Carmen in your environment and get standardised carbon measurements across every application without writing custom measurement code',
+        description: '<span class="font-extrabold">SCI at scale without custom implementations:</span> Deploy Carmen in your environment and get standardized carbon measurements across every application without writing custom measurement code',
       },
       {
         icon: "/assets/tools/carmen/team.svg",
@@ -199,14 +195,14 @@ const secondaryCTA = new Date() < webinarDate
         title: "Quickstart Guide",
         description: "Step-by-step instructions for integrating Carmen with Prometheus and Kube State Metrics in your cluster.",
         ctaText: "Follow the Quickstart",
-        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen#quickstart",
+        ctaHref: "https://grnsft.org/carmen-quick-start",
       },
       {
         icon: "/assets/tools/carmen/folders.svg",
         title: "GitHub Repository",
         description: "Carmen's source code, manifests, architecture documentation, and contribution guidelines.",
         ctaText: "View on GitHub",
-        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen",
+        ctaHref: "https://grnsft.org/carmen-github",
       },
       {
         icon: "/assets/tools/carmen/icon-GSF.svg",
@@ -233,8 +229,8 @@ const secondaryCTA = new Date() < webinarDate
       { date: "2022", description: "Amadeus engineering team begins building Carmen to measure emissions across hundreds of applications", completed: true, start: "2022-01-01", end: "2022-12-31" },
       { date: "Late 2023", description: "First Carmen dashboards live in production at Amadeus", completed: true, start: "2023-10-01", end: "2023-12-31" },
       { date: "December 2025", description: "Carmen open-sourced under MIT", completed: true, start: "2025-12-01", end: "2025-12-31" },
-      { date: "January 2026", description: "Repository transferred to GSF; Florent Morel and Robin Castellon continue as project leads", completed: true, start: "2026-01-01", end: "2026-01-31" },
-      { date: "April 2026", description: "Public launch webinar: Carmen available to organisations worldwide", current: true, start: "2026-04-01", end: "2026-04-30" },
+      { date: "January 2026", description: "Repository transferred to GSF; Florent Morel and Robin Castellon continue as project chairs", completed: true, start: "2026-01-01", end: "2026-01-31" },
+      { date: "April 2026", description: "Public launch webinar: Carmen available to organizations worldwide", current: true, start: "2026-04-01", end: "2026-04-30" },
     ]}
   />
 
@@ -259,8 +255,8 @@ const secondaryCTA = new Date() < webinarDate
           role: lead.roleLabel,
         }))
       : [
-          { fullName: "Florent Morel", role: "Project Lead" },
-          { fullName: "Robin Castellon", role: "Project Lead" },
+          { fullName: "Florent Morel", role: "Project Chair" },
+          { fullName: "Robin Castellon", role: "Project Chair" },
           { fullName: "Joseph Cook", role: "GSF Project Manager" },
         ]
     )}
@@ -280,7 +276,7 @@ const secondaryCTA = new Date() < webinarDate
         title: "Try Carmen",
         description: "Deploy Carmen in your Kubernetes environment using the quickstart guide",
         ctaText: "Deploy Carmen",
-        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen#quickstart",
+        ctaHref: "https://grnsft.org/carmen-quick-start",
       },
       {
         icon: "/assets/tools/carmen/speech-bubbles.svg",
@@ -294,14 +290,14 @@ const secondaryCTA = new Date() < webinarDate
         title: "Contribute",
         description: "Pick up a good first issue on GitHub and help improve Carmen for everyone",
         ctaText: "Browse Issues",
-        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen/issues",
       },
       {
         icon: "/assets/tools/carmen/human1.svg",
-        title: "21 Contributors and Growing",
-        description: "Carmen was built by a team of 21 engineers at Amadeus and is now open to organisations worldwide.",
-        ctaText: "View Contributors",
-        ctaHref: "https://github.com/Green-Software-Foundation/if-carmen/graphs/contributors",
+        title: "Join the Mailing List",
+        description: "Subscribe to the Carmen community mailing list to stay up to date with news, releases, and discussions.",
+        ctaText: "Join the Mailing List",
+        ctaHref: "https://groups.google.com/a/greensoftware.foundation/g/carmen-community",
       },
     ]}
     bgClass="bg-accent-lightest-2"
@@ -321,7 +317,7 @@ const secondaryCTA = new Date() < webinarDate
   <!-- CTA -->
   <CTABanner
     heading="Shape the tools that define sustainable software"
-    body="Your peers are already in the room where practical green software solutions get built. Join the Green Software Foundation to bring your organisation's measurement challenges into Working Groups that turn them into shared tools and shared answers."
+    body="Your peers are already in the room where practical green software solutions get built. Join the Green Software Foundation to bring your organization's measurement challenges into Working Groups that turn them into shared tools and shared answers."
     ctaText="Get a seat at the table"
     ctaHref="/membership/"
   />

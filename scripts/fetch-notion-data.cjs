@@ -74,6 +74,7 @@ const DATA_DIR = path.join(ROOT_DIR, "src", "data");
 const LOGOS_DIR = path.join(ROOT_DIR, "public", "assets", "logos");
 const PHOTOS_DIR = path.join(ROOT_DIR, "public", "assets", "team");
 const PROJECT_ICONS_DIR = path.join(ROOT_DIR, "public", "assets", "project-icons");
+const ASSEMBLY_IMAGES_DIR = path.join(ROOT_DIR, "public", "assets", "assembly-images");
 
 // Pass --force to re-download all images even if they already exist on disk
 const FORCE_DOWNLOAD = process.argv.includes("--force");
@@ -397,16 +398,17 @@ async function fetchSteeringCommittee(memberById) {
 }
 
 // ---------------------------------------------------------------------------
-// Query 4a: Chairs & Project Leads
+// Query 4a: Chairs & Project Chairs
 // ---------------------------------------------------------------------------
 
 async function fetchChairsAndLeads(memberById) {
-  console.log("\nFetching Chairs & Project Leads (from Subscriptions)...");
+  console.log("\nFetching Chairs & Project Chairs (from Subscriptions)...");
 
   const leadershipRoles = [
     "Working Group Chair",
-    "Project Lead",
-    "Project Co-Lead",
+    "Working Group Vice-Chair",
+    "Project Chair",
+    "Project Vice-Chair",
     "Committee Chair",
     "Committee Vice-Chair",
     "Committee Member",
@@ -444,8 +446,9 @@ async function fetchChairsAndLeads(memberById) {
   // Roles that qualify as named leads on a project (not "Committee Member" — too broad)
   const leadRoleLabels = {
     "Working Group Chair": "Chair",
-    "Project Lead": "Lead",
-    "Project Co-Lead": "Co-Lead",
+    "Working Group Vice-Chair": "Vice-Chair",
+    "Project Chair": "Chair",
+    "Project Vice-Chair": "Vice-Chair",
     "Committee Chair": "Chair",
     "Committee Vice-Chair": "Vice-Chair",
   };
@@ -829,9 +832,10 @@ async function fetchProjects() {
 
 /**
  * Convert a Notion block to simple HTML.
- * Supports paragraph, headings, bulleted/numbered lists, and to_do blocks.
+ * Supports paragraph, headings, bulleted/numbered lists, to_do, divider, and image blocks.
+ * Images are downloaded and rehosted to ASSEMBLY_IMAGES_DIR since Notion-hosted file URLs expire.
  */
-function blockToHtml(block) {
+async function blockToHtml(block) {
   const richTextToHtml = (rt) => {
     if (!rt || !Array.isArray(rt)) return "";
     return rt.map((t) => {
@@ -863,6 +867,18 @@ function blockToHtml(block) {
       return `<li>${richTextToHtml(block.to_do?.rich_text)}</li>`;
     case "divider":
       return "<hr />";
+    case "image": {
+      const image = block.image;
+      const url = image?.type === "external" ? image.external?.url : image?.file?.url;
+      if (!url) return "";
+      const savedName = await downloadFile(url, ASSEMBLY_IMAGES_DIR, block.id);
+      if (!savedName) return "";
+      const alt = (image.caption || []).map((t) => t.plain_text).join("")
+        .replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+      const img = `<img src="/assets/assembly-images/${savedName}" alt="${alt}" loading="lazy" />`;
+      const caption = richTextToHtml(image.caption);
+      return caption ? `<figure>${img}<figcaption>${caption}</figcaption></figure>` : img;
+    }
     default:
       return "";
   }
@@ -913,7 +929,10 @@ async function fetchAssemblies() {
     const name = titleText(p["Workshop"]) || titleText(p["Name"]);
     if (!name) continue;
 
-    const slug = slugify(name);
+    // URL slug: use the Notion "slug" property when set, so an assembly can be
+    // renamed without changing its URL. Falls back to the slugified name.
+    // The custom value is slugified too, to guard against stray spaces/capitals.
+    const slug = slugify(richText(p["slug"]?.rich_text) || name);
     // Status is a Notion "status" type, not "select"
     const status = p["Status"]?.status?.name || "";
     const stage = selectName(p["Stage"]);
@@ -969,7 +988,7 @@ async function fetchAssemblies() {
         cursor = resp.has_more ? resp.next_cursor : undefined;
       } while (cursor);
 
-      const htmlParts = blocks.map(blockToHtml);
+      const htmlParts = await Promise.all(blocks.map(blockToHtml));
       const html = wrapListItems(htmlParts, blocks);
       if (html.trim()) detailsHtml = html;
     } catch (err) {
@@ -1039,6 +1058,7 @@ async function main() {
   fs.mkdirSync(LOGOS_DIR, { recursive: true });
   fs.mkdirSync(PHOTOS_DIR, { recursive: true });
   fs.mkdirSync(PROJECT_ICONS_DIR, { recursive: true });
+  fs.mkdirSync(ASSEMBLY_IMAGES_DIR, { recursive: true });
 
   // --- Members + Volunteers (parallel) ---
   // Two independent DB fetches run concurrently:
@@ -1191,7 +1211,7 @@ async function main() {
   console.log(`General members: ${activeGeneralCount} active, ${allGeneral.length - activeGeneralCount} historical`);
   console.log(`Total members.json entries: ${allMembers.length}`);
   console.log(`Steering Committee people: ${steeringCommittee.length}`);
-  console.log(`Chairs & Project Leads: ${chairsAndLeads.length}`);
+  console.log(`Chairs & Project Chairs: ${chairsAndLeads.length}`);
   console.log(`Organisation Leads: ${orgLeads.length}`);
   console.log(`Admin Team: ${adminTeam.length}`);
   console.log(`Total people.json entries: ${peopleJson.length}`);

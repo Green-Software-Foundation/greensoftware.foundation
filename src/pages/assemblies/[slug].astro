@@ -37,7 +37,7 @@ type Assembly = {
 };
 
 export function getStaticPaths() {
-  const all = (assembliesData as Assembly[]).filter(a => a.status && a.status !== "Backlog" && a.status !== "Pending");
+  const all = (assembliesData as Assembly[]).filter(a => a.status && a.status !== "Backlog");
   return all.map((assembly) => ({
     params: { slug: assembly.slug },
     props: { assembly },
@@ -46,7 +46,8 @@ export function getStaticPaths() {
 
 const { assembly } = Astro.props as { assembly: Assembly };
 const isCompleted = assembly.status === "Done";
-const showApplicationForm = ["Apply now", "Register interest", "Upcoming"].includes(assembly.status);
+const isWaitlist = assembly.status === "Pending" || assembly.status === "In Progress";
+const showApplicationForm = ["Apply now", "Register interest", "Upcoming", "In Progress", "Pending"].includes(assembly.status);
 
 function formatDate(d: string | null): string {
   if (!d) return "—";
@@ -57,13 +58,11 @@ function formatDate(d: string | null): string {
 const meta: { label: string; value: string; href?: string }[] = [];
 if (assembly.deliverable) meta.push({ label: "Deliverable", value: assembly.deliverable });
 if (assembly.purpose) meta.push({ label: "Purpose", value: assembly.purpose });
-if (assembly.stage) meta.push({ label: "Stage", value: assembly.stage });
 if (assembly.facilitator) meta.push({ label: "Facilitator", value: assembly.facilitator });
 if (assembly.startDate) meta.push({ label: "Start Date", value: formatDate(assembly.startDate) });
-if (assembly.endDate) meta.push({ label: "End Date", value: formatDate(assembly.endDate) });
 if (assembly.applicationsOpen) meta.push({ label: "Applications Open", value: formatDate(assembly.applicationsOpen) });
 if (assembly.applicationDeadline) meta.push({ label: "Application Deadline", value: formatDate(assembly.applicationDeadline) });
-if (assembly.seats) meta.push({ label: "Seats", value: String(assembly.seats) });
+if (assembly.endDate) meta.push({ label: "End Date", value: formatDate(assembly.endDate) });
 if (assembly.averageAttendees) meta.push({ label: "Participants", value: String(assembly.averageAttendees) });
 
 // CTAs
@@ -73,6 +72,9 @@ if (assembly.status === "Apply now") {
 }
 if (assembly.status === "Register interest") {
   ctas.push({ text: "Register interest", href: "#apply", variant: "primary" });
+}
+if (isWaitlist) {
+  ctas.push({ text: "Join the waitlist", href: "#apply", variant: "primary" });
 }
 if (isCompleted && assembly.reportUrl) {
   ctas.push({ text: "Read the report", href: assembly.reportUrl, variant: "primary" });
@@ -147,9 +149,10 @@ const vis = visibilityStyle(assembly.visibility);
                 assembly.status === "Apply now" ? "bg-accent text-primary-darkest" :
                 assembly.status === "Register interest" ? "bg-accent text-primary-darkest" :
                 assembly.status === "In Progress" ? "bg-primary-light text-primary-darkest" :
+                isWaitlist ? "bg-white/15 text-white/90" :
                 "bg-accent-lighter text-primary-dark"
               }`}>
-                {assembly.status}
+                {assembly.status === "Pending" ? "Waitlist" : assembly.status}
               </span>
             )}
 
@@ -200,7 +203,7 @@ const vis = visibilityStyle(assembly.visibility);
       <section class="bg-white py-6 md:py-8">
         <div class="container">
           <div class="mx-auto max-w-3xl">
-            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {meta.map((item) => (
                 <div class="rounded-lg border px-3 py-2.5">
                   <dt class="text-[10px] font-medium uppercase tracking-wider text-gray-darker">{item.label}</dt>
@@ -243,12 +246,14 @@ const vis = visibilityStyle(assembly.visibility);
                   </svg>
                 </div>
                 <h2 class="text-2xl font-extrabold md:text-3xl">
-                  {assembly.status === "Apply now" ? "Application submitted" : "Interest registered"}
+                  {isWaitlist ? "You're on the waitlist" : assembly.status === "Apply now" ? "Application submitted" : "Interest registered"}
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-gray-darker">
-                  {assembly.status === "Apply now"
-                    ? "Thank you for applying. We'll review your application and be in touch at the email address you provided."
-                    : "Thank you for registering your interest. We'll notify you when applications open."}
+                  {isWaitlist
+                    ? "Thank you for your interest. Applications for this assembly have closed, but we've added you to the waitlist and will be in touch if a spot opens up."
+                    : assembly.status === "Apply now"
+                      ? "Thank you for applying. We'll review your application and be in touch at the email address you provided."
+                      : "Thank you for registering your interest. We'll notify you when applications open."}
                 </p>
                 <a href="/assemblies/" class="mt-6 inline-flex items-center text-sm font-bold text-primary hover:underline">
                   ← Back to all assemblies
@@ -263,12 +268,14 @@ const vis = visibilityStyle(assembly.visibility);
               {/* Form */}
               <div id="form-wrapper">
                 <h2 class="text-2xl font-extrabold md:text-3xl">
-                  {assembly.status === "Apply now" ? "Apply to this assembly" : "Register your interest"}
+                  {isWaitlist ? "Join the waitlist" : assembly.status === "Apply now" ? "Apply to this assembly" : "Register your interest"}
                 </h2>
                 <p class="mt-2 text-sm leading-relaxed text-gray-darker">
-                  {assembly.status === "Apply now"
-                    ? "Complete the form below to apply. Applications are reviewed to ensure diverse, qualified representation."
-                    : "Register your interest and we'll notify you when applications open."}
+                  {isWaitlist
+                    ? "Applications for this assembly have closed, but you can still join the waitlist. We'll be in touch if a spot opens up or when we run this assembly again."
+                    : assembly.status === "Apply now"
+                      ? "Complete the form below to apply. Applications are reviewed to ensure diverse, qualified representation."
+                      : "Register your interest and we'll notify you when applications open."}
                 </p>
 
                 <form
@@ -295,15 +302,14 @@ const vis = visibilityStyle(assembly.visibility);
                           <input type="text" id="your-name" name="your-name" required class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
                         </div>
                         <div>
-                          <label for="work-email" class="mb-1 block text-sm font-semibold text-primary-dark">Work email <span class="text-red-500">*</span></label>
+                          <label for="work-email" class="mb-1 block text-sm font-semibold text-primary-dark">Email address <span class="text-red-500">*</span></label>
                           <input type="email" id="work-email" name="work-email" required class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
-                          <p class="mt-1 text-xs text-gray-darker">We'll use this to contact you about your application.</p>
                         </div>
                       </div>
 
                       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                          <label for="organisation" class="mb-1 block text-sm font-semibold text-primary-dark">Organisation <span class="text-red-500">*</span></label>
+                          <label for="organisation" class="mb-1 block text-sm font-semibold text-primary-dark">Organization <span class="text-red-500">*</span></label>
                           <input type="text" id="organisation" name="organisation" required class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
                         </div>
                         <div>
@@ -312,53 +318,6 @@ const vis = visibilityStyle(assembly.visibility);
                         </div>
                       </div>
 
-                      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                          <label for="linkedin-url" class="mb-1 block text-sm font-semibold text-primary-dark">LinkedIn profile URL</label>
-                          <input type="url" id="linkedin-url" name="linkedin-url" placeholder="https://linkedin.com/in/..." class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
-                        </div>
-                        <div>
-                          <label for="github-username" class="mb-1 block text-sm font-semibold text-primary-dark">GitHub username</label>
-                          <input type="text" id="github-username" name="github-username" placeholder="e.g. octocat" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
-                          <p class="mt-1 text-xs text-gray-darker">Assemblies often work through GitHub, so we need this to collaborate.</p>
-                        </div>
-                      </div>
-
-                      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                        <div>
-                          <label for="sector-industry" class="mb-1 block text-sm font-semibold text-primary-dark">Sector / Industry</label>
-                          <select id="sector-industry" name="sector-industry" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                            <option value="">Select…</option>
-                            <option value="Cloud & Infrastructure">Cloud & Infrastructure</option>
-                            <option value="AI & Machine Learning">AI & Machine Learning</option>
-                            <option value="Financial Services">Financial Services</option>
-                            <option value="Energy & Utilities">Energy & Utilities</option>
-                            <option value="Government & Public Sector">Government & Public Sector</option>
-                            <option value="Healthcare">Healthcare</option>
-                            <option value="Manufacturing">Manufacturing</option>
-                            <option value="Telecommunications">Telecommunications</option>
-                            <option value="Consulting">Consulting</option>
-                            <option value="Academia & Research">Academia & Research</option>
-                            <option value="Non-profit / NGO">Non-profit / NGO</option>
-                            <option value="Other">Other</option>
-                          </select>
-                        </div>
-                        <div>
-                          <label for="timezone" class="mb-1 block text-sm font-semibold text-primary-dark">Timezone</label>
-                          <input type="text" id="timezone" name="timezone" placeholder="e.g. GMT+1, EST" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
-                        </div>
-                        <div>
-                          <label for="years-of-experience" class="mb-1 block text-sm font-semibold text-primary-dark">Years of experience</label>
-                          <select id="years-of-experience" name="years-of-experience" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary">
-                            <option value="">Select…</option>
-                            <option value="0-2">0–2 years</option>
-                            <option value="3-5">3–5 years</option>
-                            <option value="5-10">5–10 years</option>
-                            <option value="10-15">10–15 years</option>
-                            <option value="15+">15+ years</option>
-                          </select>
-                        </div>
-                      </div>
                     </div>
                   </fieldset>
 
@@ -377,11 +336,6 @@ const vis = visibilityStyle(assembly.visibility);
                       </div>
 
                       <div>
-                        <label for="previous-gsf-involvement" class="mb-1 block text-sm font-semibold text-primary-dark">Previous GSF involvement</label>
-                        <textarea id="previous-gsf-involvement" name="previous-gsf-involvement" rows={2} placeholder="Have you participated in any GSF working groups, projects, or events before?" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"></textarea>
-                      </div>
-
-                      <div>
                         <label for="how-did-you-hear" class="mb-1 block text-sm font-semibold text-primary-dark">How did you hear about this assembly?</label>
                         <input type="text" id="how-did-you-hear" name="how-did-you-hear" class="w-full rounded-lg border border-gray px-4 py-2.5 text-sm transition-colors focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary" />
                       </div>
@@ -393,13 +347,6 @@ const vis = visibilityStyle(assembly.visibility);
                     <legend class="mb-4 text-sm font-bold uppercase tracking-wider text-primary">Confirmations</legend>
                     <div class="space-y-3">
                       <label class="flex items-start gap-3">
-                        <input type="checkbox" name="confirmation" value="true" required class="mt-1 h-4 w-4 rounded border-gray text-primary focus:ring-primary" />
-                        <span class="text-sm text-primary-dark">
-                          I am able to represent my organisation in the assembly and I am able to commit to attending the majority of assembly sessions. I confirm the above is true. <span class="text-red-500">*</span>
-                        </span>
-                      </label>
-
-                      <label class="flex items-start gap-3">
                         <input type="checkbox" name="stay-informed" value="true" class="mt-1 h-4 w-4 rounded border-gray text-primary focus:ring-primary" />
                         <span class="text-sm text-primary-dark">
                           Keep me informed about future assemblies and Green Software Foundation news.
@@ -409,7 +356,7 @@ const vis = visibilityStyle(assembly.visibility);
                       <label class="flex items-start gap-3">
                         <input type="checkbox" name="privacy-consent" value="true" required class="mt-1 h-4 w-4 rounded border-gray text-primary focus:ring-primary" />
                         <span class="text-sm text-primary-dark">
-                          I agree to the <a href="/privacy/" class="text-primary underline hover:text-primary-dark">Privacy Policy</a> and <a href="/terms/" class="text-primary underline hover:text-primary-dark">Terms of Use</a>. <span class="text-red-500">*</span>
+                          I agree to the <a href="/privacy-policy/" class="text-primary underline hover:text-primary-dark">Privacy Policy</a> and <a href="/terms-of-use/" class="text-primary underline hover:text-primary-dark">Terms of Use</a>. <span class="text-red-500">*</span>
                         </span>
                       </label>
                     </div>
@@ -420,7 +367,7 @@ const vis = visibilityStyle(assembly.visibility);
                     id="submit-btn"
                     class="w-full rounded-lg bg-primary px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:opacity-50 sm:w-auto"
                   >
-                    {assembly.status === "Apply now" ? "Submit application" : "Register interest"}
+                    {isWaitlist ? "Join the waitlist" : assembly.status === "Apply now" ? "Submit application" : "Register interest"}
                   </button>
                 </form>
               </div>

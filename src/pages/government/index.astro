@@ -1,0 +1,297 @@
+---
+import Layout from "@/layouts/showcase.astro";
+import { navItems } from "@/lib/nav-items";
+
+import Navbar from "@/components/navbar.astro";
+import Breadcrumb from "@/components/breadcrumb.astro";
+import Hero from "@/components/hero.astro";
+import CardGrid from "@/components/card-grid.astro";
+import Testimonial from "@/components/testimonial.astro";
+import Timeline from "@/components/timeline.astro";
+import CTABanner from "@/components/cta-banner.astro";
+import Footer from "@/components/footer.astro";
+
+// Government page: government references, initiatives and engagement with GSF.
+// One Timeline journey per government body, ordered by when each engagement
+// began (earliest first — `order` field; the G7 is treated exactly like the
+// others, because GSF is neutral and no section gets special treatment).
+// Governments with a single milestone so far don't get a full-width timeline
+// row — they render together as a 3-column card section after the journeys,
+// and move up to a timeline once they have a second milestone.
+// Milestones use primary sources where available. GSF-confirmed participation
+// and membership are distinguished from independently documented claims.
+// All content is hardcoded. See docs/pages/government.md.
+
+const link = (href: string, text = "View source") =>
+  `<a href="${href}" class="font-semibold text-primary underline underline-offset-2">${text}</a>`;
+
+// One journey per government. `order` = rank by first engagement date;
+// items within a journey are chronological; items link to relevant primary sources where available.
+const governments = [
+  {
+    name: "European Union",
+    order: 2, // first milestone Apr 2024
+    summary: "From Commission guidance to regulator engagement on sustainable AI.",
+    items: [
+      {
+        date: "Apr 2024",
+        completed: true,
+        description: `<strong>GSF referenced in JRC guidance.</strong> The Joint Research Centre’s best practice guidelines for data centre energy efficiency reference GSF. ${link("https://e3p.jrc.ec.europa.eu/sites/default/files/2024-04/JRC136986_2024_best_practice_guidelines.pdf")}`,
+      },
+      {
+        date: "Apr 2025",
+        completed: true,
+        description: `<strong>GSF participates in BEREC’s ecodesign workshop.</strong> BEREC’s workshop summary records GSF’s presentation on software sustainability measurement, including SCI. ${link("https://www.berec.europa.eu/system/files/2025-10/BoR%20%2825%29%20130_BEREC%20Summary%20Report%20on%20external%20workshop%20on%20digital%20services%E2%80%99%20ecodesign%20for%20greener%20networks%20and%20ICTs.pdf")}`,
+      },
+      {
+        date: "Ongoing",
+        completed: true,
+        description: `<strong>SCI referenced in European research.</strong> The EXIGENCE project’s Green ICT Digest includes ISO/IEC 21031 in its overview of international standards. ${link("https://projectexigence.eu/green-ict-digest/iso/")}`,
+      },
+      {
+        date: "Dec 2026",
+        current: true,
+        description: `<strong>Contribution to BEREC’s sustainable AI research.</strong> GSF provided expert input on SCI and SCI for AI for BEREC’s planned report on Sustainable AI for Greener Digital Infrastructures. The report is awaited. ${link("https://www.berec.europa.eu/en/working-groups/sustainability", "BEREC Sustainability Working Group")}`,
+      },
+    ],
+  },
+  {
+    name: "France",
+    order: 6, // first milestone May 2026 — cards run May, June, November
+    summary: "French asset management industry guidance references SCI.",
+    items: [
+      {
+        date: "May 2026",
+        completed: true,
+        description: `<strong>SCI referenced in financial sector guidance.</strong> The French Asset Management Association (AFG), a professional body working closely with French and European financial regulators, recommends that asset management firms request a Software Carbon Intensity (SCI) score or an environmental impact report from software suppliers. ${link("https://www.afg.asso.fr/app/uploads/2026/05/Fiche-7-Choisir-des-logiciels-sobres-et-optimises_mai2026.pdf", "View AFG guidance (in French)")}`,
+      },
+    ],
+  },
+  {
+    name: "G7",
+    order: 7, // first milestone May 2026
+    summary: "SCI for AI is included in the French G7 Presidency’s overview of voluntary AI measurement initiatives.",
+    items: [
+      {
+        date: "May 2026",
+        completed: true,
+        description: `<strong>G7 ministerial declaration addresses digital sustainability.</strong> G7 digital and technology ministers meeting in Paris addressed the environmental impact of digital technologies. ${link("https://www.gov.uk/government/publications/g7-digital-and-technology-ministerial-declaration-29-may-2026/g7-digital-and-technology-ministerial-declaration-29-may-2026")}`,
+      },
+      {
+        date: "2026",
+        completed: true,
+        description: `<strong>SCI for AI included in the G7 Presidency’s measurement overview.</strong> The French G7 Presidency identifies GSF’s SCI for AI specification among voluntary initiatives for measuring, monitoring and reporting AI model energy and resource requirements. ${link("https://www.entreprises.gouv.fr/files/files/Actualites/2026/g7/overview-measurement-monitoring-energy-resource-ai-models.pdf")}`,
+      },
+    ],
+  },
+  {
+    name: "Germany",
+    order: 3, // first milestone 2025
+    summary: "German federal publications address software sustainability and reference GSF.",
+    items: [
+      {
+        date: "2025",
+        completed: true,
+        description: `<strong>GSF referenced in Blue Angel background research.</strong> A report by Germany’s Federal Environment Agency references GSF in its discussion of software sustainability initiatives. (In German.) ${link("https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/157_2025_texte.pdf")}`,
+      },
+      {
+        date: "Jun 2025",
+        completed: true,
+        description: `<strong>Blue Angel software awards.</strong> The ministry announced ecolabel awards for Nextcloud Server and the Green Metrics Tool. This is a related software sustainability initiative, not an adoption of GSF standards. (In German.) ${link("https://www.bundesumweltministerium.de/pressemitteilung/blauer-engel-fuer-ressourcen-und-energieeffiziente-cloud-software-vergeben")}`,
+      },
+    ],
+  },
+  {
+    name: "Norway",
+    order: 9, // first milestone Nov 2026
+    summary: "The Norwegian government's environmental authority becomes a member.",
+    items: [
+      {
+        date: "Nov 2026",
+        completed: true,
+        description: `<strong>The Norwegian Environment Agency joins GSF as a General member.</strong> The agency operates under Norway's Ministry of Climate and Environment, with responsibilities spanning greenhouse gas emissions reduction, nature management and pollution prevention. ${link("https://www.environmentagency.no/", "About the agency")}`,
+      },
+    ],
+  },
+  {
+    name: "Singapore",
+    order: 1, // first milestone 2023 — the first government engagement
+    summary: "A government member since 2023: co-developed developer guidelines, ran green software trials, hosted the 2024 Global Summit and published a national enterprise guide.",
+    items: [
+      {
+        date: "2023",
+        completed: true,
+        description: `<strong>First government to join GSF.</strong> Singapore became the first government to join the Foundation in 2023, as confirmed in a government ministerial speech in 2024. ${link("https://www.mddi.gov.sg/newsroom/opening-by-sms-janil-puthucheary-at-atxsummit-digital-sustainability-forum/")}`,
+      },
+      {
+        date: "Oct 2023",
+        completed: true,
+        description: `<strong>Guidelines with Microsoft.</strong> IMDA and Microsoft unveiled Sustainable Software Development Guidelines to support greener software development. ${link("https://www.edb.gov.sg/en/news-and-insights/microsoft-imda-unveil-digital-sustainability-guidelines-to-spur-green-software-development")}`,
+      },
+      {
+        date: "Oct 2024",
+        completed: true,
+        description: `<strong>GSF Global Summit Singapore edition.</strong> IMDA hosted the Singapore edition of the GSF Global Summit. ${link("https://www.imda.gov.sg/activities/activities-catalogue/gsf-global-summit-2024-sg-edition")}`,
+      },
+      {
+        date: "2024–25",
+        completed: true,
+        description: `<strong>Green software trials.</strong> IMDA explored techniques to reduce software energy use and carbon emissions through green computing trials. ${link("https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/green-computing")}`,
+      },
+      {
+        date: "Jan 2026",
+        completed: true,
+        description: `<strong>Practical guide for enterprises.</strong> IMDA published the Practical Green Software Guide for Enterprises to help businesses adopt green software practices. ${link("https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/imda-simplifies-digital-sustainability-adoption-for-businesses-with-new-practical-resources")}`,
+      },
+    ],
+  },
+  {
+    name: "Taiwan",
+    order: 5, // first milestone Nov 2025
+    summary: "MODA references SCI in its green software guidance and supports its application through a voluntary pilot programme.",
+    items: [
+      {
+        date: "Nov 2025",
+        completed: true,
+        description: `<strong>Green software assessment handbook.</strong> MODA’s reference handbook discusses green software assessment and SCI. (In Chinese.) ${link("https://greenweb.moda.gov.tw/green-software-handbook-20251121-v1.pdf")}`,
+      },
+      {
+        date: "Nov 2025",
+        completed: true,
+        description: `<strong>Proposed voluntary green software label.</strong> MODA presented the proposed framework and implementation strategy for a voluntary green software label at its 25 November 2025 showcase. (In Chinese.) ${link("https://greenweb.moda.gov.tw/news/71")}`,
+      },
+      {
+        date: "Jul 2026",
+        completed: true,
+        description: `<strong>Voluntary green software pilot expanded.</strong> MODA approved the inclusion of all applicant companies and products in the pilot’s software carbon measurement support on 30 July 2026. (In Chinese.) ${link("https://greenweb.moda.gov.tw/news/76")}`,
+      },
+      {
+        date: "Nov 2026",
+        completed: true,
+        description: `<strong>Government-led pilot and manifesto.</strong> MODA showcased the results of its first Voluntary Green Software Pilot Program on 17 November 2026, featuring nine companies and 18 software products. The programme supported software carbon measurement using SCI. MODA, TISSA and TIER also released the Green Software Manifesto, witnessed by GSF. A voluntary labelling mechanism is planned. ${link("https://moda.gov.tw/en/press/press-releases/21474")}`,
+      },
+    ],
+  },
+  {
+    name: "United Kingdom",
+    order: 4, // first milestone 2025, continuing into 2026
+    summary: "GSF learning resources and standards are referenced in UK public-sector sustainability strategies and policies.",
+    items: [
+      {
+        date: "2025",
+        completed: true,
+        description: `<strong>GSF training in Defra’s sustainability strategy.</strong> Defra’s Digital Sustainability Strategy 2025–2030 calls for relevant technical and product roles to complete the Green Software Foundation course. ${link("https://www.gov.uk/government/publications/defra-digital-sustainability-strategy-2025-to-2030/defra-digital-sustainability-strategy-2025-to-2030")}`,
+      },
+      {
+        date: "Oct 2025",
+        completed: true,
+        description: `<strong>Member of the Government Digital Sustainability Alliance.</strong> GSF is listed as a member of the Defra-led alliance. ${link("https://www.gov.uk/government/groups/government-digital-sustainability-alliance-gdsa")}`,
+      },
+      {
+        date: "Apr 2026",
+        completed: true,
+        description: `<strong>Sustainability in Defra service assessments.</strong> Defra introduced a fifteenth sustainability point for its service assessments. This is a Defra initiative, not a government-wide change to the GDS Service Standard. ${link("https://defradigital.blog.gov.uk/2026/04/21/making-digital-services-more-sustainable-introducing-a-15th-service-standard-point/")}`,
+      },
+      {
+        date: "May 2026",
+        completed: true,
+        description: `<strong>Local council cites SCI in AI policy.</strong> Fylde Council referenced the Green Software Foundation's Software Carbon Intensity specification in its official Artificial Intelligence Policy. ${link("https://new.fylde.gov.uk/artificial-intelligence-policies/")}`,
+      },
+      {
+        date: "Ongoing",
+        completed: true,
+        description: `<strong>SCI referenced in a G-Cloud supplier listing.</strong> A supplier on the UK government’s G-Cloud marketplace describes carbon emissions calculation based on SCI. This is a supplier offering, not a government procurement requirement. ${link("https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/187227853814780")}`,
+      },
+    ],
+  },
+  {
+    name: "United States",
+    order: 8, // first milestone Jun 2026
+    summary: "Sustainability guidance for public-sector AI procurement.",
+    items: [
+      {
+        date: "Jun 2026",
+        completed: true,
+        description: `<strong>Handbook on sustainable public-sector AI procurement.</strong> Data & Society and the GovAI Coalition developed guidance for public-sector AI buyers. The handbook is a resource for agencies, not a government procurement mandate. ${link("https://datasociety.net/wp-content/uploads/2026/06/AI-Procurement-Handbook-layout-R8-180626-1.pdf")}`,
+      },
+    ],
+  },
+];
+
+// Multi-milestone journeys render as full-width timelines; single-milestone
+// engagements render together as one card section at the end. Both keep the
+// engagement-start order.
+const sorted = [...governments].sort((a, b) => a.order - b.order);
+const journeys = sorted.filter((gov) => gov.items.length > 1);
+const singles = sorted.filter((gov) => gov.items.length === 1);
+
+const singleCards = singles.map((gov) => ({
+  label: gov.items[0].date,
+  title: gov.name,
+  bodyHtml: gov.items[0].description,
+}));
+
+// Backgrounds keep alternating through the journeys into the section below.
+const singlesBg = journeys.length % 2 === 0 ? "bg-white" : "bg-accent-lightest-2";
+---
+
+<Layout
+  title="Government — Green Software Foundation"
+  description="Explore how governments, public sector organisations and international institutions reference and apply Green Software Foundation standards and resources to advance digital sustainability."
+>
+  <Navbar
+    logoSrc="/assets/gsf-logo-full.svg"
+    logoAlt="Green Software Foundation"
+    logoHref="/"
+    topBar="none"
+    showSearch
+    navItems={navItems}
+  />
+
+  <Breadcrumb items={[
+    { label: "Home", href: "/" },
+    { label: "Government" },
+  ]} />
+
+  <Hero
+    heading="Governments"
+    headingAccent="& GSF standards"
+    body="Governments, public sector organisations and international institutions are referencing, exploring and applying Green Software Foundation standards and resources to advance digital sustainability.<br /><br />Explore developments across policy, regulatory and industry guidance, research, capacity building, environmental impact measurement and pilot programmes around the world."
+    ctaLeadIn="Government organisations are eligible for free General membership."
+    ctas={[{ text: "Enquire about government membership", variant: "primary", href: "/membership/enquire/" }]}
+    bgClass="bg-accent-lightest-2"
+    imageSrc="/assets/government-hero.svg"
+    imageAlt="A globe connected to a government building, a university, a policy document and a certification rosette"
+  />
+
+  {journeys.map((gov, i) => (
+    <Timeline
+      heading={`*${gov.name}*`}
+      body={gov.summary}
+      items={gov.items}
+      bgClass={i % 2 === 0 ? "bg-white" : "bg-accent-lightest-2"}
+    />
+  ))}
+
+  <CardGrid
+    cards={singleCards}
+    columns={3}
+    bgClass={singlesBg}
+  />
+
+  <Testimonial
+    quote="Open standards provide a common language for governments, industry and researchers to measure and advance digital sustainability. Our collective opportunity is to translate that shared understanding into practical action and measurable outcomes."
+    author="Navveen Balani"
+    title="Executive Director"
+    company="Green Software Foundation"
+  />
+
+  <CTABanner
+    heading="Government membership"
+    body="Government organisations are eligible for free General membership of the Green Software Foundation. GSF is a non-profit, vendor-neutral foundation under the Linux Foundation. Its standards are ratified by consensus, and SCI is published as ISO/IEC 21031:2024."
+    ctaText="Enquire about government membership"
+    ctaHref="/membership/enquire/"
+  />
+
+  <Footer />
+</Layout>

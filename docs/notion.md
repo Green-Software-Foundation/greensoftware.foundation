@@ -32,8 +32,9 @@ All dynamic site data is fetched from Notion via `scripts/fetch-notion-data.cjs`
 | Member logos | `public/assets/logos/` | Members DB `Logo` field |
 | Team/volunteer photos | `public/assets/team/` | Volunteers DB `Photo` field |
 | Project icons | `public/assets/project-icons/` | PWCIs DB icon/image fields |
+| Assembly page-body images | `public/assets/assembly-images/` | Assemblies DB page body `image` blocks |
 
-All three asset directories are gitignored — assets are fetched fresh from Notion at build time. This ensures that updates made in Notion (e.g. a new logo or updated project icon) are always picked up on the next build rather than being masked by stale files in Git.
+All asset directories are gitignored — assets are fetched fresh from Notion at build time. This ensures that updates made in Notion (e.g. a new logo or updated project icon) are always picked up on the next build rather than being masked by stale files in Git.
 
 ## How to Refresh Data
 
@@ -89,10 +90,27 @@ Person data for subscription-based people (name, title, LinkedIn, member org) is
 
 ### Subscriptions DB
 
-- `Role for Subscription` (select) — e.g. "Committee Chair", "Project Lead", "Organization Lead"
+- `Role for Subscription` (select) — e.g. "Committee Chair", "Project Chair", "Organization Lead"
 - `PWCIs` (relation) — links to the working group/project/committee
 - `Subscription Status` (select) — must be "Active"
 - Roll-up fields: `First Name`, `Surname`, `Title`, `LinkedIn`, `Member`, `Volunteer Status`
+
+#### Distinguishing leadership on a standards page (e.g. Chair vs Vice Chair)
+
+`fetchChairsAndLeads()` in `scripts/fetch-notion-data.cjs` maps `Role for Subscription` values to the `roleLabel` shown next to a project chair's name in `projects.json` (consumed by `TeamGrid` on standards pages):
+
+| Role for Subscription | roleLabel shown on site |
+|---|---|
+| `Working Group Chair` | Chair |
+| `Working Group Vice-Chair` | Vice-Chair |
+| `Project Chair` | Chair |
+| `Project Vice-Chair` | Vice-Chair |
+| `Committee Chair` | Chair |
+| `Committee Vice-Chair` | Vice-Chair |
+
+When a project has multiple "Project Chair" subscriptions and needs to distinguish a Chair from a Vice-Chair (as opposed to two equal chairs), set one person's `Role for Subscription` to `Project Vice-Chair` rather than leaving both as `Project Chair`.
+
+**Careful when picking a value in Notion's select field:** typing a value that isn't an exact match for an existing option silently creates a *new* option instead of reusing one. Always pick from the existing dropdown list rather than retyping the text. `Project Chair` and `Project Vice-Chair` are the canonical values — the bare `Chair`/`Vice Chair` options are not valid and are no longer matched by the fetch script.
 
 ### Volunteers DB
 
@@ -114,6 +132,7 @@ Person data for subscription-based people (name, title, LinkedIn, member org) is
 ### Assemblies DB
 
 - `Workshop` / `Name` (title) — assembly name
+- `slug` (text) — URL slug for the detail page (`/assemblies/<slug>/`). Optional: if empty, the slug is generated from the assembly name. Set it before renaming an assembly so the URL stays the same
 - `Status` (status) — controls visibility and form display (see [assemblies page doc](pages/assemblies.md))
 - `Purpose` (select), `Summary` (rich text), `Deliverable` (rich text)
 - `Lead`, `Facilitator` (rich text)
@@ -121,7 +140,7 @@ Person data for subscription-based people (name, title, LinkedIn, member org) is
 - `Start Date`, `End Date`, `Applications Open`, `Application Deadline` (date)
 - `Seats`, `Average Attendees` (number)
 - `Project` (relation), `Working Group` (relation) — links to PWCIs
-- Page body: content below a "Details" heading is extracted as rich HTML
+- Page body: content below a "Details" heading is extracted as rich HTML (paragraphs, headings, lists, to-dos, dividers, and images — images are downloaded to `public/assets/assembly-images/` since Notion's file URLs expire)
 
 ### Press Mentions DB
 

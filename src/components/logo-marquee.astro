@@ -55,7 +55,7 @@ const fadeFrom = fadeBgClass || (bgClass.includes("accent-lightest-2") ? "from-a
   style={`--marquee-duration: ${marqueeDuration}s`}
   role="region"
   aria-roledescription="carousel"
-  aria-label="Member organisations"
+  aria-label="Member organizations"
 >
   <div class="relative container overflow-hidden">
     <!-- Heading row with controls — pause button in DOM before scrolling content for keyboard order -->
@@ -94,7 +94,7 @@ const fadeFrom = fadeBgClass || (bgClass.includes("accent-lightest-2") ? "from-a
       <div class={`absolute top-0 right-0 bottom-0 z-10 w-20 bg-gradient-to-l ${fadeFrom} to-transparent`}></div>
 
       <!-- Primary logo set -->
-      <div class="flex shrink-0 animate-marquee items-center gap-12" role="group" aria-label="Member organisation logos">
+      <div class="flex shrink-0 animate-marquee items-center gap-12" role="group" aria-label="Member organization logos">
         {logos.map((logo) => (
           <a
             href={`//${logo.website.replace(/^https?:\/\//, '').replace(/^www\./, '')}`}

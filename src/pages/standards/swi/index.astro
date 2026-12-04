@@ -1,0 +1,255 @@
+---
+import Layout from "@/layouts/showcase.astro";
+import { navItems } from "@/lib/nav-items";
+
+import Navbar from "@/components/navbar.astro";
+import Hero from "@/components/hero.astro";
+import CTACard from "@/components/cta-card.astro";
+import FeatureGrid from "@/components/feature-grid.astro";
+import TextWithImage from "@/components/text-with-image.astro";
+import CardGrid from "@/components/card-grid.astro";
+import TeamGrid from "@/components/team-grid.astro";
+import CTABanner from "@/components/cta-banner.astro";
+import Breadcrumb from "@/components/breadcrumb.astro";
+import Footer from "@/components/footer.astro";
+
+import ArticleCarousel from "@/components/article-carousel.astro";
+
+import projects from "@/data/projects.json";
+import { getCollection } from "astro:content";
+import { articleUrl } from "@/lib/utils";
+const sweProject = projects.find(p => p.slug === "swe");
+const parentWg = projects.find(p => p.name === sweProject?.parent);
+
+// Chair before Vice Chair before other lead roles, regardless of Notion query order
+function leadRoleRank(roleLabel: string): number {
+  if (/chair/i.test(roleLabel) && !/vice/i.test(roleLabel)) return 0;
+  if (/vice.?chair/i.test(roleLabel)) return 1;
+  return 2;
+}
+
+const carouselArticles = (await getCollection("articles", (a) => a.data.published !== false))
+  .filter(a => (a.data.tags || []).map((t: string) => t.toLowerCase()).includes("swe"))
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .map(a => ({
+    title: a.data.title,
+    description: a.data.summary || a.data.teaserText || "",
+    imageSrc: a.data.mainImage?.src || "/assets/hero-illustration.svg",
+    href: articleUrl(a.id),
+    cta: "Read more →",
+  }));
+---
+
+<Layout
+  title="SWI — Software Water Intensity | Green Software Foundation"
+  description="A new specification to measure and reduce the water footprint of software. Building on the SCI approach, SWI gives software teams a consistent, comparable way to understand their water impact."
+>
+  <Navbar
+    logoSrc="/assets/gsf-logo-full.svg"
+    logoAlt="Green Software Foundation"
+    logoHref="/"
+    topBar="none"
+    showSearch
+    navItems={navItems}
+  />
+
+  <Breadcrumb items={[
+    { label: "Home", href: "/" },
+    { label: "Standards", href: "/standards/" },
+    { label: "SWI" },
+  ]} />
+
+  <!-- Hero -->
+  <Hero
+    badges={[
+      ...(parentWg ? [{ text: `A ${parentWg.name} Project` }] : []),
+      ...(sweProject?.lifecycle ? [{ text: sweProject.lifecycle, variant: "dark" as const }] : []),
+    ]}
+    heading="Measure the Water Footprint of"
+    headingAccent="Your Software"
+    body="Software feels weightless, but it isn't. Every API call, video stream, and AI query runs on physical infrastructure — and that infrastructure has a water footprint. The Software Water Intensity (SWI) specification will give software teams a consistent, comparable way to measure, report, and reduce that impact."
+    ctas={[
+      { text: "Get Involved", variant: "primary", href: "https://greensoftware.foundation/membership/enquire/" },
+      { text: "Learn About Our Standards", variant: "outline", href: "/standards/" },
+    ]}
+    imageSrc="/assets/SWE-hero.webp"
+    imageAlt="Data center server rack with water flowing from it, visualising software's water footprint"
+    imageClass="max-w-lg"
+    bgClass="bg-accent-lightest-2"
+    id="overview"
+  />
+
+  <!-- What is SWI? -->
+  <CTACard
+    heading="What is SWI?"
+    body="The Software Water Intensity (SWI) specification is a new standard being developed by the Green Software Foundation to measure the water footprint of software systems. Modeled on the proven SCI approach — a rate relative to the useful work performed — SWI will give developers and organizations a clear, comparable number that captures how much water their software consumes. Reducing an SWI score will only be possible through actions that genuinely reduce water consumption."
+    imageSrc="/assets/SWE-what.webp"
+    imageAlt="What is SWI illustration"
+  />
+
+  <!-- The Problem -->
+  <section class="py-8 md:py-10 bg-accent-lightest-2">
+    <div class="container">
+      <div class="mx-auto max-w-5xl text-center">
+        <h2 class="text-2xl font-semibold md:text-3xl lg:text-4xl">
+          Software's <span class="font-bold text-primary">Hidden Water Footprint</span>
+        </h2>
+        <p class="mt-6 text-lg leading-relaxed md:text-xl">
+          Data centers contribute to water consumption in multiple ways: directly through evaporative cooling systems that wick heat off servers by turning water to vapor, indirectly through the electricity they draw — since power generation itself often consumes water — and through the semiconductor fabrication process used to manufacture compute hardware. As AI workloads grow and data centers expand, sometimes into regions already facing water scarcity, software's water footprint has become a material environmental impact. Yet the software industry has had no consistent, shared way to measure it — until now.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Water Matters -->
+  <TextWithImage
+    heading="Why Water"
+    headingAccent="Matters Now"
+    headingStyle="light"
+    body="Think back to where carbon was just a few years ago. When the Green Software Foundation began work on the Software Carbon Intensity (SCI) specification, software's carbon footprint was barely on the radar — poorly understood, inconsistently measured, and rarely discussed in engineering teams. Today SCI is ratified as ISO/IEC 21031:2024 and used across the industry to make carbon comparable, reportable, and improvable. For software, water is at a similar stage — material in impact, but fragmented in measurement. Regulations and disclosure requirements around water are tightening across many regions. As data center operators begin publishing water data, the industry needs a standardized way to make sense of it. The teams that help shape SWI now will help decide what the standard looks like."
+    imageSrc="/assets/SWE-footprint.webp"
+    imageAlt="Why water matters illustration"
+    bgClass="bg-accent-lightest-2"
+  />
+
+  <!-- Three sources of water impact -->
+  <FeatureGrid
+    heading="Three Sources of *Water Impact*"
+    body="A software system's water footprint comes from three distinct sources, each requiring different measurement approaches."
+    columns={3}
+    variant="bordered"
+    features={[
+      {
+        icon: "/assets/standards/sci/shape-icon-1.svg",
+        title: "Direct Cooling",
+        description: "Many data centers use evaporative cooling systems that consume water directly — wicking heat off servers by turning water to vapor.",
+      },
+      {
+        icon: "/assets/standards/sci/shape-icon-2.svg",
+        title: "Electricity Generation",
+        description: "The electricity that powers data centers is itself often water-intensive to generate — from hydropower to thermal cooling at power stations.",
+      },
+      {
+        icon: "/assets/standards/sci/shape-icon-3.svg",
+        title: "Hardware Manufacture",
+        description: "Semiconductor fabrication — the process used to make compute hardware — can be highly water-intensive, representing an embodied water footprint.",
+      },
+    ]}
+    bgClass="bg-accent-lightest-2"
+  />
+
+  <!-- Our Approach -->
+  <section class="py-12 md:py-16 lg:py-20 bg-accent-lighter/30">
+    <div class="container">
+      <div class="mx-auto max-w-4xl text-center">
+        <h2 class="mb-6 text-2xl font-semibold md:text-3xl lg:text-4xl">
+          Our Approach
+        </h2>
+        <p class="text-lg md:text-xl">
+          SWI is being developed within the GSF Standards Working Group, building on the approach that made SCI successful. The specification will be modeled on the SCI family of standards — a high-level specification applying to all software, with domain-specific extensions to follow for areas like AI and hardware where water consumption behaves differently.
+        </p>
+
+        <div class="my-10 rounded-xl bg-white p-8 shadow-sm md:my-12">
+          <p class="text-2xl font-bold text-primary md:text-3xl">
+            Water consumption relative to useful work performed
+          </p>
+          <p class="mt-4 text-gray-darker md:text-lg">
+            Like SCI, SWI will adopt an interpretable, rate-based form — making water comparable across systems, regions, and workloads.
+          </p>
+        </div>
+
+        <p class="text-lg md:text-xl">
+          The substantive design decisions — such as how to account for electricity-related water and how to factor in regional water stress — are open questions for the working group to decide together. That's by design. The best standards are built collectively, with broad input, not settled in advance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission quote -->
+  <section class="py-8 md:py-12 lg:py-16">
+    <div class="container">
+      <div class="relative rounded-4xl border-3 border-accent-lighter px-12 py-12 backdrop-blur-sm md:px-20 md:py-16">
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 transform rounded-full bg-accent-lightest-2">
+          <img src="/assets/standards/sci/up.svg" class="h-12 w-16 md:h-14 md:w-24" />
+        </div>
+        <div class="text-center">
+          <p class="text-lg font-medium text-primary-dark italic md:text-xl">
+            "The scale at which AI and data centers are consuming water is unprecedented — and the industry has no consistent way to measure it. Developing the Software Water Intensity specification is a direct response to that gap. I am honored to lead this project and to work alongside exceptional researchers and industry practitioners who share the conviction that water-aware software is not only necessary, but achievable."
+          </p>
+        </div>
+        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 transform rounded-full bg-accent-lightest-2">
+          <img src="/assets/standards/sci/up.svg" class="h-12 w-16 md:h-14 md:w-24 rotate-180" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team (driven from projects.json once SWI is added) -->
+  {sweProject?.leads && sweProject.leads.length > 0 && (
+    <TeamGrid
+      heading="Project *Leadership*"
+      body={parentWg ? `Part of the ${parentWg.name}` : ""}
+      columns={sweProject.leads.length === 2 ? 2 : 3}
+      highlighted={[]}
+      members={[...sweProject.leads]
+        .sort((a, b) => leadRoleRank(a.roleLabel) - leadRoleRank(b.roleLabel))
+        .map(lead => ({
+          fullName: lead.fullName,
+          role: lead.roleLabel,
+        }))}
+      bgClass="bg-white"
+    />
+  )}
+
+  <!-- Get Involved -->
+  <CardGrid
+    heading="Get Involved"
+    body="The Software Standards Working Group meets every Thursday at 15:00 UTC. We welcome all GSF members to join the call, share their perspectives, and help shape our standards together."
+    columns={4}
+    cards={[
+      {
+        icon: "/assets/standards/sci/resource-discuss-icon.svg",
+        title: "Join the Standards Working Group",
+        description: "Collaborate with industry experts to shape the SWI specification (members only)",
+        ctaText: "Join the WG",
+        ctaHref: "https://directory.greensoftware.foundation/working-groups/software-wg/",
+        featured: true,
+      },
+      {
+        icon: "/assets/standards/soft/join-gsf-icon.svg",
+        title: "Become a GSF Member",
+        description: "Join the foundation to participate in standards development",
+        ctaText: "Get in touch",
+        ctaHref: "/membership/",
+      },
+      {
+        icon: "/assets/standards/sci/resource-guide-icon.svg",
+        title: "Explore Related Standards",
+        description: "See all the Software standards developed by the Working Group, including SCI, SCI for AI, SEI, and SWI",
+        ctaText: "View all Software standards",
+        ctaHref: "/standards/",
+      },
+    ]}
+    bgClass="bg-accent-lightest-2"
+  />
+
+  {carouselArticles.length >= 3 && (
+    <ArticleCarousel
+      heading="Related Articles"
+      body="News, insights, and updates about the Software Water Intensity standard."
+      articles={carouselArticles}
+      ctaText="View all articles →"
+      ctaHref="/articles/"
+    />
+  )}
+
+  <!-- CTA -->
+  <CTABanner
+    heading="Shape the standards that define sustainable software"
+    body="Our standards are developed by members working together. Join the Green Software Foundation to contribute to specifications, vote on decisions, and help set the direction for sustainable software worldwide."
+    ctaText="Get a seat at the table"
+    ctaHref="/membership/"
+  />
+
+  <Footer />
+</Layout>

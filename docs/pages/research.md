@@ -36,6 +36,7 @@ Research papers are Markdown files in `src/content/research/`. Unlike articles, 
 | `type` | enum | Yes | `"paper"`, `"response"`, or `"report"` — see type definitions below |
 | `summary` | string | No | Short summary for the listing card |
 | `subtitle` | string | No | Displayed below the title |
+| `mainImage` | string | No | Optional cover image for the research paper listing card |
 | `published` | boolean | No | Defaults to `true`. Set `false` to hide from listings |
 | `workingGroup` | string | No | Slug of the working group (e.g. `"policy-wg"`). Resolved to a display name from `projects.json` |
 | `authors` | array | No | Author objects with `name` field |
@@ -83,3 +84,7 @@ Same as articles — setting `published: false` hides from listings, shows a dra
 ## Also appears on
 
 Research papers are also shown on the [Policy & Research page](policy.md) in hardcoded cards (4 publications) — those are separate from this content collection and require a code change to update.
+
+## Cross-links from standards pages
+
+A standards page can link to a research entry as a supporting resource. For example, the [SILO standards page](standards.md#silo-hero-ctas--white-paper-and-companion-technical-note) links to `silo-companion-technical-note.md` (`/policy/research/silo-companion-technical-note/`) as a companion to the external SILO white paper, from its hero CTA row. There is no automatic cross-link in either direction beyond the `workingGroup` slug — the standards page must link to the research entry's URL explicitly.
