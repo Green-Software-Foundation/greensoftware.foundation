@@ -41,7 +41,7 @@ Known weak spot: Norway's link is the agency's website only (no public membershi
 
 ## Hero image
 
-`public/assets/government-hero.svg` — a copy of PR #127's `partnerships-hero.svg`, duplicated so this page works whether or not that PR has merged.
+`public/assets/government-hero.webp` — custom government illustration (globe labelled ISO/IEC 21031 linked to a government building, certification rosette, university and policy documents). Replaced the earlier placeholder `government-hero.svg` (a copy of `partnerships-hero.svg`) in Dec 2026. Also used in the homepage "Governments & GSF standards" banner.
 
 ## Tone
 
