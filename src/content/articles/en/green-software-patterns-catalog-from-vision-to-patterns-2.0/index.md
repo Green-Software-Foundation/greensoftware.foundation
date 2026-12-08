@@ -1,9 +1,9 @@
 ---
 title: 'Green Software Patterns Catalog: From Vision to Patterns 2.0'
-teaserText: The biggest update since the project launch introduces new ways to make the catalog more actionable and impactful for the community.
+teaserText: The biggest update since the project launch introduces new ways to make the catalog more actionable and impactful for the community, helping users reduce emissions across the software lifecycle.
 date: 2026-12-03
 published: true
-summary: Delivering on the community's vision, Patterns 2.0 introduces a fully restructured catalog, making it relevant to more roles and providing practical implementation guidance.
+summary: Delivering on the community's vision, Patterns 2.0 introduces a fully restructured catalog, making it relevant to more roles and providing practical implementation guidance for building greener software.
 mainImage: Articles-246-Software-Patterns-V2-2.png
 mainImageAlt: Illustration of the Green Software Patterns catalog branching into connections with people and roles, representing patterns for every role.
 featured: false
