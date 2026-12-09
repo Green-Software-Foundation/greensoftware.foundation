@@ -133,6 +133,10 @@ const sections = [
         date: "Nov 2025",
         title: "Government climate footprint model uses ISO/IEC 21031",
         description: "The Danish Agency for Digital Government’s guidance makes SCI (ISO/IEC 21031:2024) the method for allocating an IT solution’s share of the hardware it runs on, which drives its share of energy use and embodied emissions. (In Danish.)",
+        quote: {
+          text: "Hertil anvendes standarden Software Carbon Intensity (SCI) specification ISO 21031:2024",
+          translation: "For this, the SCI specification ISO 21031:2024 is used.",
+        },
         label: L.adoption,
         sources: src("https://digst.dk/media/jibl55tb/hent-vejledning-til-anvendelse-af-model-for-beregning-af-it-loesningers-klimaaftryk.pdf"),
       },
@@ -144,16 +148,6 @@ const sections = [
         sourcePending: true,
       },
     ],
-    reading: {
-      quote: {
-        name: "Danish Agency for Digital Government",
-        role: "Official guidance on calculating the climate footprint of IT solutions, November 2025",
-        text: "Hertil anvendes standarden Software Carbon Intensity (SCI) specification ISO 21031:2024",
-        translation: "For this, the SCI specification ISO 21031:2024 is used. (English translation)",
-        source: { href: "https://digst.dk/media/jibl55tb/hent-vejledning-til-anvendelse-af-model-for-beregning-af-it-loesningers-klimaaftryk.pdf", text: "Read the guidance (in Danish)" },
-      },
-      note: "Denmark’s official method for calculating the climate footprint of public IT solutions does not just mention SCI: it uses ISO/IEC 21031 to work out each solution’s share of the hardware it runs on, which drives its share of energy use and embodied emissions.",
-    },
   },
   {
     id: "united-kingdom",
@@ -465,9 +459,9 @@ const sections = [
 ];
 
 // Sections listed together here render side by side in one band, split by a
-// vertical line (stacked on mobile). Each keeps its own heading and cards.
+// gap, no divider (stacked on mobile). Each keeps its own heading and cards.
 const sideBySide = [
-  ["g7", "international-organisations"],
+  ["international-organisations", "g7"],
   ["south-korea", "france", "norway"],
 ];
 type Section = (typeof sections)[number];
@@ -533,8 +527,8 @@ const withState = (items: any[]) =>
                 id={section.id}
                 class:list={[
                   "grid grid-rows-subgrid row-span-2 max-md:col-span-full",
-                  j > 0 && "max-md:mt-12 max-md:border-t max-md:border-accent max-md:pt-12 md:border-l-2 md:border-accent md:pl-6",
-                  j < row.length - 1 && "md:pr-6",
+                  j > 0 && "max-md:mt-16 md:pl-8",
+                  j < row.length - 1 && "md:pr-8",
                 ]}
               >
                 <Timeline
