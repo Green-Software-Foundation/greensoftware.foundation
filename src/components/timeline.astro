@@ -17,6 +17,8 @@ interface TimelineItem {
   end?: string;
   /** Optional headline shown on its own line under the date */
   title?: string;
+  /** Optional short quote from the source, with an optional English translation */
+  quote?: { text: string; translation?: string };
   /** Optional reader-facing qualifier, shown in italics under the description */
   caveat?: string;
   /** Optional evidence label shown beside the sources */
@@ -169,6 +171,14 @@ const gridClass = gridColsMap[colSpan] || "md:grid-cols-5";
                 <p class="mb-1.5 font-extrabold leading-snug text-primary-darker">{item.title}</p>
               )}
               <p set:html={item.description} class:list={["text-sm", item.title && "text-primary-dark"]} />
+              {item.quote && (
+                <blockquote class="mt-2.5 border-l-3 border-accent pl-2.5 text-left">
+                  <p class="text-sm font-semibold italic text-primary-dark">“{item.quote.text}”</p>
+                  {item.quote.translation && (
+                    <p class="mt-0.5 text-xs italic text-gray-darker">{item.quote.translation} (English translation)</p>
+                  )}
+                </blockquote>
+              )}
               {item.caveat && (
                 <p class="mt-1.5 text-xs italic text-gray-darker">{item.caveat}</p>
               )}
