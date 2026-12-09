@@ -1,0 +1,108 @@
+---
+// A light, unboxed "further reading" strip under a section: an optional
+// pull-quote (or a one-line note) on the left, and columns of links on the
+// right. Place it inside a Timeline's slot. Used on /government/.
+
+interface ReadingLink {
+  /** Small line above the title (e.g. "GovInsider · Oct 2024") */
+  kicker?: string;
+  title: string;
+  href: string;
+  /** What the piece shows about GSF/SCI: the bold lead line. The title becomes the smaller link below it */
+  highlight?: string;
+  /** One-line note on why it is relevant */
+  note?: string;
+}
+
+interface Props {
+  quote?: {
+    name: string;
+    role?: string;
+    /** Optional lead line shown largest, above the name and role (e.g. the speaker's office and occasion) */
+    headline?: string;
+    text: string;
+    /** English translation, if the quote is in another language */
+    translation?: string;
+    source?: { href: string; text: string };
+  };
+  /** A short note shown when there is no quote */
+  note?: string;
+  /** Link columns, each with a small heading (e.g. "In the press") */
+  columns?: { heading?: string; links: ReadingLink[] }[];
+  /** Put the links in a horizontal row under the quote, instead of a column beside it */
+  stacked?: boolean;
+}
+
+const { quote, note, columns = [], stacked = false } = Astro.props;
+const split = !stacked && (quote || note) && columns.length > 0;
+---
+
+<div
+  class:list={[
+    "mx-auto mt-11 max-w-5xl border-t border-accent pt-6",
+    split && "grid gap-7 md:grid-cols-[1.15fr_1fr] md:gap-14",
+  ]}
+>
+  {(quote || note) && (
+    <div>
+      {quote && (
+        <figure>
+          <figcaption class="mb-1.5">
+            {quote.headline && (
+              <span class="block text-2xl font-extrabold leading-tight text-primary-darker">{quote.headline}</span>
+            )}
+            <span class:list={["flex flex-wrap items-baseline gap-x-2.5", quote.headline && "mt-1"]}>
+              <span class:list={[quote.headline ? "text-sm font-bold" : "text-xl font-extrabold"]}>{quote.name}</span>
+              {quote.role && <span class="text-sm text-gray-darker">{quote.role}</span>}
+            </span>
+          </figcaption>
+          <blockquote class="border-l-3 border-accent pl-3.5 text-lg font-semibold italic text-primary-dark">
+            “{quote.text}”
+          </blockquote>
+          {quote.translation && (
+            <p class="mt-1 pl-4 text-sm italic text-gray-darker">{quote.translation}</p>
+          )}
+          {quote.source && (
+            <p class="mt-1.5 pl-4 text-sm">
+              <a href={quote.source.href} class="font-semibold text-primary underline underline-offset-2">{quote.source.text}</a>
+            </p>
+          )}
+        </figure>
+      )}
+      {note && <p class:list={["text-sm text-primary-dark", quote && "mt-3"]}>{note}</p>}
+    </div>
+  )}
+  {columns.length > 0 && (
+    <div class:list={["grid gap-x-10 gap-y-2", split && "md:border-l md:border-accent md:pl-8", stacked && (quote || note) && "mt-6"]}>
+      {columns.map(col => (
+        <div>
+          {col.heading && <h3 class="mb-1 text-[11px] font-extrabold uppercase tracking-widest text-gray-darker">{col.heading}</h3>}
+          <ul class:list={[stacked && "grid gap-x-8 md:grid-cols-3"]}>
+            {col.links.map(link => (
+              <li class:list={["py-2", stacked ? "border-b border-dotted border-accent-light last:border-b-0 md:border-b-0" : "border-b border-dotted border-accent-light last:border-b-0"]}>
+                <a href={link.href} class="group block">
+                  {link.highlight ? (
+                    <>
+                      <span class="block font-extrabold leading-snug text-primary-darker">{link.highlight}</span>
+                      <span class="mt-1.5 block text-sm">
+                        <span class="font-semibold text-primary underline decoration-primary-light underline-offset-3 group-hover:decoration-primary">{link.title}</span>
+                        {link.kicker && <span class="text-gray-darker"> · {link.kicker}</span>}
+                      </span>
+                      {link.note && <span class="mt-0.5 block text-sm text-gray-darker">{link.note}</span>}
+                    </>
+                  ) : (
+                    <>
+                      {link.kicker && <span class="block text-[11px] font-bold text-gray-darker">{link.kicker}</span>}
+                      <span class="font-bold text-primary underline decoration-primary-light underline-offset-3 group-hover:decoration-primary">{link.title}</span>
+                      {link.note && <span class="mt-0.5 block text-sm text-gray-darker">{link.note}</span>}
+                    </>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+</div>
