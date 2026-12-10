@@ -1,0 +1,821 @@
+---
+/**
+ * Interactive world map for the homepage "International collaboration" section (used by
+ * CommunityReach when its `map` prop is set).
+ *
+ * - Layers (meetups, members, academic institutions, governments, plus a
+ *   "Partnerships" placeholder) each have their own colour and shape, and can
+ *   be switched on and off from the key.
+ * - Hover, focus or tap a marker for a pop-up; several organisations in one
+ *   city share a marker and are listed together.
+ * - Region chips zoom the map into Europe / Americas / Asia-Pacific.
+ *
+ * Data comes from buildReachMap() in src/lib/reach-map.ts.
+ */
+import Image from "@/components/image.astro";
+import { VIEW_TOP, VIEW_HEIGHT, type ReachMapData } from "@/lib/reach-map";
+import { MAP_WIDTH, MAP_HEIGHT } from "@/lib/meetup-groups";
+
+interface Props {
+  data: ReachMapData;
+  imageSrc: string;
+  imageAlt?: string;
+  /** Call to action shown at the bottom of the key (e.g. link to /community/) */
+  ctaText?: string;
+  ctaHref?: string;
+}
+
+const { data, imageSrc, imageAlt = "", ctaText, ctaHref } = Astro.props;
+const { layers, markers, regions, unplacedMembers, onlineGroups } = data;
+// World view: shift the artwork up so the visible band starts at VIEW_TOP
+const defaultTransform = "translate(0%, " + (-(VIEW_TOP / MAP_HEIGHT) * 100).toFixed(3) + "%) scale(1)";
+const totalEntries = markers.reduce((n, m) => n + m.entries.length, 0);
+const meetupMarkers = markers.filter(m => m.layer === "meetups");
+const meetupCount = meetupMarkers.reduce((n, m) => n + m.entries.length, 0);
+// Per-marker view data (class names, inline style and accessible label)
+const layerById = Object.fromEntries(layers.map(l => [l.id, l]));
+const markerViews = markers.map((m, i) => {
+  const n = m.entries.length;
+  const first = m.entries[0];
+  const label = n === 1
+    ? first.title + (first.subtitle ? " — " + first.subtitle : "")
+    : n + " " + layerById[m.layer].label.toLowerCase() + " in " + m.place;
+  const shape = layerById[m.layer].shape;
+  const cls = ["reach-marker", shape === "pin" ? "is-pin" : "is-dot", m.emphasis ? "is-emphasis" : "", n === 1 ? "" : "is-cluster"].filter(Boolean).join(" ");
+  const style = "left:" + m.left + "%;top:" + m.top + "%;--i:" + i + ";--c: var(--reach-" + m.layer + ")";
+  return { m, shape, n, label, cls, style };
+});
+---
+
+<div class="reach-map mt-8" data-reach-map data-hidden="">
+
+  <div class="grid items-start gap-6 lg:grid-cols-[13.5rem_1fr]">
+    <!-- Key / layer toggles -->
+    <div class="reach-key relative z-10 lg:self-center" role="group" aria-labelledby="reach-key-title">
+      <p id="reach-key-title" class="hidden text-xs font-extrabold uppercase tracking-wider text-accent lg:block">Show on map</p>
+      <ul class="flex flex-wrap justify-center gap-2 lg:mt-3 lg:flex-col lg:items-stretch">
+        {layers.map(layer => (
+          <li class:list={[layer.id === "meetups" && "reach-toggle-group"]}>
+            <button
+              type="button"
+              class:list={["reach-toggle", layer.parent && "is-sub"]}
+              data-layer-toggle={layer.id}
+              data-parent={layer.parent}
+              aria-pressed={layer.comingSoon ? "false" : "true"}
+              disabled={layer.comingSoon}
+              style={`--c: var(--reach-${layer.id})`}
+              title={layer.placeholder ? "Partnership locations are coming soon" : undefined}
+            >
+              {layer.parent && <span class="reach-sub-mark" aria-hidden="true">↳</span>}
+              <span class:list={["reach-swatch", `shape-${layer.shape}`]} aria-hidden="true">
+                {layer.shape === "pin" && (
+                  <svg viewBox="-1 -1 23 33"><path d="M18.94 16.3c1.16-1.68 1.84-3.71 1.84-5.91 0-5.74-4.65-10.39-10.39-10.39S0 4.65 0 10.39c0 2.19.68 4.23 1.84 5.91l8.55 14.51z" /></svg>
+                )}
+              </span>
+              <span class="flex-1 text-left leading-snug">{layer.label}</span>
+              {layer.comingSoon
+                ? <span class="reach-soon">Coming soon</span>
+                : <span class="reach-toggle-count">{layer.count}</span>}
+            </button>
+            {layer.id === "meetups" && (
+              <button type="button" class="reach-browse" data-browse aria-expanded="false" aria-controls="reach-meetup-list">
+                Find a group to join <span aria-hidden="true" data-browse-arrow>▾</span>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+      {ctaText && ctaHref && (
+        <a href={ctaHref} class="reach-cta">
+          <svg class="reach-cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2" /><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" /><circle cx="17" cy="9" r="2.6" /><path d="M16 13.6c2.9.1 5 2.1 5 5.4" />
+          </svg>
+          <span class="flex-1">{ctaText}</span>
+          <span class="reach-toggle-count reach-cta-arrow" aria-hidden="true">→</span>
+        </a>
+      )}
+      {unplacedMembers.length > 0 && (
+        <p class="mt-4 hidden text-xs leading-snug text-white/50 lg:block" title={unplacedMembers.join(", ")}>
+          {unplacedMembers.length} more members are not on the map yet (location to confirm).
+        </p>
+      )}
+    </div>
+
+    <!-- Map -->
+    <div class="reach-map-col relative lg:pt-6">
+      <!-- Region zoom -->
+      <div class="reach-regions" role="group" aria-label="Zoom to a region">
+        <button type="button" class="reach-chip" data-region="all" aria-pressed="true">
+          World <span class="reach-chip-count" data-region-count="all">{totalEntries}</span>
+        </button>
+        {regions.map(r => (
+          <button type="button" class="reach-chip" data-region={r.id} aria-pressed="false"
+            data-scale={r.scale} data-tx={r.tx} data-ty={r.ty}>
+            {r.label} <span class="reach-chip-count" data-region-count={r.id}>{r.count}</span>
+          </button>
+        ))}
+      </div>
+      <div class="reach-stage" data-stage style={`aspect-ratio: ${MAP_WIDTH} / ${VIEW_HEIGHT}`}>
+        <div class="reach-canvas" data-canvas data-default-transform={defaultTransform} style={`transform: ${defaultTransform}`}>
+          <Image src={imageSrc} alt={imageAlt} class="block h-auto w-full" width={MAP_WIDTH} height={MAP_HEIGHT} sizes="(min-width: 1024px) 75vw, 100vw" />
+          {markerViews.map(({ m, shape, n, label, cls, style }) => (
+              <button
+                type="button"
+                class={cls}
+                style={style}
+                data-marker={m.id}
+                data-layer={m.layer}
+                data-region={m.region}
+                data-count={n}
+                data-place={m.place}
+                data-nearby={m.nearby.join(" ")}
+                aria-label={label}
+              >
+                {shape === "pin" ? (
+                  <Fragment>
+                    <span class="reach-pulse" aria-hidden="true"></span>
+                    <svg class="reach-pin-icon" viewBox="-1 -1 23 33" aria-hidden="true">
+                      <path d="M18.94 16.3c1.16-1.68 1.84-3.71 1.84-5.91 0-5.74-4.65-10.39-10.39-10.39S0 4.65 0 10.39c0 2.19.68 4.23 1.84 5.91l8.55 14.51z" />
+                    </svg>
+                  </Fragment>
+                ) : (
+                  <span class:list={["reach-dot", `shape-${shape}`]} aria-hidden="true">
+                    {n !== 1 && <span class="reach-dot-count">{n}</span>}
+                  </span>
+                )}
+              </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Pop-up content, one hidden block per marker (copied into the pop-up by the script) -->
+      {markers.map(m => (
+        <div data-tip-for={m.id} hidden>
+          <p class:list={["reach-tip-section", m.layer === "engagement" && "is-outline"]} data-section-layer={m.layer} style={"--c: var(--reach-" + m.layer + ")"}>
+            {layerById[m.layer].label}{m.entries.length > 1 ? " · " + m.entries.length : ""}
+          </p>
+          <ul class="reach-tip-list">
+            {m.entries.map(e => (
+              <li>
+                <p class="reach-tip-name">{e.title}</p>
+                {e.subtitle && <p class="reach-tip-place">{e.subtitle}</p>}
+                {e.badges.length > 0 && (
+                  <p class="reach-tip-badges">
+                    {e.badges.map(b => <span class:list={["reach-badge", `tone-${b.tone}`]}>{b.label}</span>)}
+                  </p>
+                )}
+                {e.description && <p class="reach-tip-desc">{e.description}</p>}
+                {e.link && (
+                  <a class="reach-tip-link" href={e.link.href} target={e.link.external ? "_blank" : undefined} rel={e.link.external ? "noopener" : undefined}>{e.link.text}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div class="reach-tip" role="dialog" aria-label="Details" data-tip hidden></div>
+    </div>
+  </div>
+
+
+  <div id="reach-meetup-list" class="reach-list mx-auto mt-8 max-w-5xl scroll-mt-24" hidden>
+    <p class="text-center text-xs font-extrabold uppercase tracking-wider text-white/60">Join one of our {meetupCount + onlineGroups.length} meetup groups</p>
+    <div class="mt-5 grid gap-8 text-left sm:grid-cols-2 lg:grid-cols-4">
+      {regions.map(r => (
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-accent">{r.label}</h3>
+          <ul class="mt-3 space-y-1.5">
+            {meetupMarkers.filter(m => m.region === r.id).flatMap(m => m.entries)
+              .sort((a, b) => (a.subtitle ?? "").localeCompare(b.subtitle ?? ""))
+              .map(e => (
+                <li>
+                  <a href={e.link?.href} target="_blank" rel="noopener" class="text-sm text-white/80 transition-colors hover:text-accent">
+                    {e.subtitle?.split(", ")[0]} <span class="text-white/50">· {e.subtitle?.split(", ").pop()}</span>
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+      {onlineGroups.length > 0 && (
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-accent">Online</h3>
+          <ul class="mt-3 space-y-1.5">
+            {onlineGroups.map(g => (
+              <li><a href={g.url} target="_blank" rel="noopener" class="text-sm text-white/80 transition-colors hover:text-accent">{g.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+</div>
+
+<style>
+  .reach-map {
+    /* layer colours — the brand green for meetups; others proposed, pending design review */
+    --reach-meetups: var(--accent);
+    --reach-members: #ffffff;
+    --reach-academia: #7dd3fc;
+    --reach-government: #f5b942;
+    --reach-engagement: #f5b942;
+    --reach-steering: #ffffff;
+    --reach-partnerships: #f0937f;
+  }
+
+  /* ── Region chips ───────────────────────────────────────────── */
+  .reach-regions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  @media (min-width: 1024px) {
+    /* sit over the empty far north of the map */
+    .reach-regions { position: absolute; z-index: 5; top: 0.25rem; left: 0; right: 0; margin: 0; pointer-events: none; }
+    .reach-regions > * { pointer-events: auto; }
+    .reach-chip:not([aria-pressed="true"]) { background: rgb(0 55 52 / 0.75); backdrop-filter: blur(2px); }
+  }
+  @media (min-width: 1024px) {
+    /* nudge the map left so it sits more centrally on the page (its left edge is
+       empty ocean, which slides just under the key) */
+    .reach-map-col { --map-shift: 3.5rem; transform: translateX(calc(-1 * var(--map-shift))); }
+  }
+  @media (min-width: 1280px) {
+    /* wide screens: centre the chips under the heading (the whole section), not just
+       the map column: extend left over the key column (13.5rem) and grid gap (1.5rem),
+       and undo the map column's nudge */
+    .reach-regions { left: calc(-15rem + var(--map-shift)); right: calc(-1 * var(--map-shift)); }
+  }
+  .reach-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    padding: 0.4rem 0.95rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.8);
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .reach-chip:hover { border-color: var(--accent); color: #fff; }
+  .reach-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--primary-darker); }
+  .reach-chip-count, .reach-toggle-count {
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.12);
+    padding: 0 0.45rem;
+    font-size: 0.75rem;
+  }
+  .reach-chip[aria-pressed="true"] .reach-chip-count { background: rgb(0 0 0 / 0.12); }
+
+  /* ── Key ────────────────────────────────────────────────────── */
+  .reach-toggle {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.04);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s, border-color 0.2s;
+  }
+  .reach-toggle:hover:not(:disabled) { border-color: var(--c); }
+  .reach-toggle[aria-pressed="false"]:not(:disabled) { opacity: 0.5; }
+  .reach-toggle[aria-pressed="false"]:not(:disabled) .reach-swatch { background: transparent; box-shadow: inset 0 0 0 2px var(--c); }
+  .reach-toggle[aria-pressed="false"]:not(:disabled) .reach-swatch.shape-star { background: rgb(255 255 255 / 0.35); box-shadow: none; }
+  .reach-toggle[aria-pressed="false"]:not(:disabled) .reach-swatch.shape-pin svg { fill: transparent; }
+  .reach-toggle:disabled { cursor: default; opacity: 0.55; border-style: dashed; }
+  .reach-soon {
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.1);
+    padding: 0 0.45rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  @media (max-width: 1023px) {
+    .reach-toggle { width: auto; padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+  }
+
+  /* sub-layer (e.g. Academic institutions within Members) */
+  .reach-toggle.is-sub { margin-left: 1.1rem; width: calc(100% - 1.1rem); font-size: 0.8rem; padding-block: 0.4rem; }
+  .reach-sub-mark { flex: none; margin-right: -0.2rem; color: rgb(255 255 255 / 0.45); }
+  .reach-toggle.is-sub.parent-off { opacity: 0.3; pointer-events: none; }
+  @media (max-width: 1023px) {
+    .reach-toggle.is-sub { margin-left: 0; width: auto; }
+  }
+
+  /* swatches (key) and dots (map) share shapes */
+  .reach-swatch {
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--c);
+  }
+  .reach-swatch.shape-pin { background: none; width: 0.75rem; height: 1.05rem; }
+  .reach-swatch.shape-pin svg { width: 100%; height: 100%; fill: var(--c); stroke: var(--primary-darker); }
+  .shape-circle { border-radius: 9999px; }
+  /* steering members: a white star (they also carry the ★ Steering badge in pop-ups) */
+  .shape-star { clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+  .reach-swatch.shape-star { width: 0.95rem; height: 0.95rem; }
+  .reach-dot.shape-star { width: max(13px, 0.95cqw) !important; height: max(13px, 0.95cqw) !important; box-shadow: none; filter: drop-shadow(0 0 1px var(--primary-darker)) drop-shadow(0 1px 2px rgb(0 0 0 / 0.5)); }
+  .shape-square { border-radius: 2px; }
+  .shape-diamond { border-radius: 2px; transform: rotate(45deg) scale(0.85); }
+  /* government engagement: same amber as government members, but hollow (they are not members) */
+  .shape-square-outline { border-radius: 2px; background: var(--primary-darker) !important; box-shadow: inset 0 0 0 2.5px var(--c) !important; }
+  .reach-dot.shape-square-outline { box-shadow: inset 0 0 0 2px var(--c), 0 0 0 1.5px var(--primary-darker), 0 2px 4px rgb(0 0 0 / 0.4) !important; }
+  .reach-dot.shape-square-outline .reach-dot-count { color: var(--c); }
+
+  /* ── Map stage (fixed frame) and canvas (zoomable) ──────────── */
+  .reach-stage {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+  }
+  /* soft top and bottom edges, so the map never ends in a hard line */
+  .reach-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 93%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 93%, transparent);
+  }
+  .reach-stage.is-zoomed {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    mask-composite: intersect;
+  }
+  .reach-canvas {
+    --zoom: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    transform-origin: 0 0;
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* hidden layers */
+  .reach-map[data-hidden~="meetups"] [data-layer="meetups"],
+  .reach-map[data-hidden~="members"] [data-layer="members"],
+  .reach-map[data-hidden~="members"] [data-layer="academia"],
+  .reach-map[data-hidden~="members"] [data-layer="government"],
+  .reach-map[data-hidden~="members"] [data-layer="steering"],
+  .reach-map[data-hidden~="steering"] [data-layer="steering"],
+  .reach-map[data-hidden~="engagement"] [data-layer="engagement"],
+  .reach-map[data-hidden~="academia"] [data-layer="academia"],
+  .reach-map[data-hidden~="government"] [data-layer="government"] { display: none; }
+
+  /* ── Markers ────────────────────────────────────────────────── */
+  .reach-marker {
+    position: absolute;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: opacity 0.35s, transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .reach-marker:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  .reach-marker:hover, .reach-marker[aria-expanded="true"] { z-index: 3; }
+  .reach-marker.is-dimmed { opacity: 0.15; }
+
+  /* Each layer sits at a fixed on-screen offset from the city (meetup pins rise
+     above it; other layers sit beside and below), so markers in the same city
+     don't cover each other at any zoom. */
+  .reach-marker { --dx: 0px; --dy: 0px; }
+  .reach-marker[data-layer="members"] { --dx: 9px; --dy: 5px; }
+  .reach-marker[data-layer="steering"] { --dx: 11px; --dy: -6px; }
+  .reach-marker[data-layer="academia"] { --dx: -9px; --dy: 5px; }
+  .reach-marker[data-layer="government"] { --dx: 7px; --dy: 15px; }
+  .reach-marker[data-layer="engagement"] { --dx: -7px; --dy: 15px; }
+
+  /* meetup pins: anchored at the tip */
+  .reach-marker.is-pin {
+    width: max(13px, 1.5cqw);
+    height: max(19px, 2.2cqw);
+    transform-origin: 50% 100%;
+    transform: translate(calc(-50% + var(--dx)), calc(-100% + var(--dy))) scale(calc(1 / var(--zoom)));
+  }
+  .reach-pin-icon {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 72%;
+    translate: -50% 0;
+    fill: var(--c);
+    stroke: var(--primary-darker);
+    stroke-width: 1;
+    transform-origin: 50% 100%;
+    transition: transform 0.2s, fill 0.2s;
+    filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
+  }
+  .reach-marker.is-pin:hover .reach-pin-icon,
+  .reach-marker.is-pin:focus-visible .reach-pin-icon,
+  .reach-marker.is-pin[aria-expanded="true"] .reach-pin-icon { transform: scale(1.35); fill: #fff; }
+
+  .reach-pulse {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 60%;
+    aspect-ratio: 2 / 1;
+    border-radius: 50%;
+    translate: -50% 50%;
+    background: var(--c);
+    opacity: 0;
+    animation: reach-pulse 3.2s ease-out infinite;
+    animation-delay: calc(var(--i) * -0.37s);
+  }
+  .reach-marker.is-dimmed .reach-pulse { animation: none; }
+  @keyframes reach-pulse {
+    0% { transform: scale(0.4); opacity: 0.55; }
+    70%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+
+  /* dots (members, academia, government): centred on the location */
+  .reach-marker.is-dot {
+    width: max(12px, 1.1cqw);
+    height: max(12px, 1.1cqw);
+    display: grid;
+    place-items: center;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(calc(1 / var(--zoom)));
+  }
+  .reach-dot {
+    display: grid;
+    place-items: center;
+    width: max(6px, 0.6cqw);
+    height: max(6px, 0.6cqw);
+    background: var(--c);
+    box-shadow: 0 0 0 1.5px var(--primary-darker), 0 2px 4px rgb(0 0 0 / 0.4);
+    transition: transform 0.2s;
+  }
+  .reach-marker.is-emphasis .reach-dot { width: max(8px, 0.8cqw); height: max(8px, 0.8cqw); }
+  .reach-marker.is-cluster .reach-dot { width: max(11px, 1cqw); height: max(11px, 1cqw); }
+  .reach-dot-count {
+    font-size: max(7px, 0.6cqw);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--primary-darker);
+  }
+  .reach-dot.shape-diamond .reach-dot-count { transform: rotate(-45deg); }
+  .reach-marker.is-dot:hover .reach-dot,
+  .reach-marker.is-dot:focus-visible .reach-dot,
+  .reach-marker.is-dot[aria-expanded="true"] .reach-dot { transform: scale(1.4); }
+  .reach-marker.is-dot:hover .reach-dot.shape-diamond,
+  .reach-marker.is-dot[aria-expanded="true"] .reach-dot.shape-diamond { transform: rotate(45deg) scale(1.2); }
+
+  /* drop-in when the map first scrolls into view (classes added by JS only) */
+  .reach-map.is-waiting .reach-pin-icon, .reach-map.is-waiting .reach-dot { opacity: 0; }
+  .reach-map.is-dropping .reach-pin-icon, .reach-map.is-dropping .reach-dot {
+    animation: reach-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: calc(var(--i) * 18ms);
+  }
+  @keyframes reach-pop {
+    from { opacity: 0; scale: 0.3; }
+    to { opacity: 1; scale: 1; }
+  }
+
+  /* ── Pop-up ─────────────────────────────────────────────────── */
+  .reach-tip {
+    position: absolute;
+    z-index: 10;
+    width: min(19rem, calc(100vw - 2rem));
+    translate: -50% calc(-100% - 12px);
+    border-radius: 0.6rem;
+    background: #fff;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+  }
+  .reach-tip.is-below { translate: -50% 12px; }
+  .reach-tip::after {
+    content: "";
+    position: absolute;
+    left: var(--arrow-x, 50%);
+    top: 100%;
+    translate: -50% 0;
+    border: 7px solid transparent;
+    border-top-color: #fff;
+  }
+  .reach-tip.is-below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: #fff; }
+  .reach-tip :global(.reach-tip-heading) {
+    margin-bottom: 0.5rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-darker);
+  }
+  .reach-tip :global(.reach-tip-body) { max-height: 18rem; overflow-y: auto; }
+  .reach-tip :global(.reach-tip-section) {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgb(0 0 0 / 0.55);
+  }
+  .reach-tip :global(.reach-tip-section::before) {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 9999px;
+    background: var(--c);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  }
+  /* white layers (members, steering) need a dark edge to show on the white pop-up */
+  .reach-tip :global([data-section-layer="members"]::before) { box-shadow: 0 0 0 1.5px var(--primary-darker); }
+  .reach-tip :global([data-section-layer="steering"]::before) {
+    width: 0.75rem; height: 0.75rem; border-radius: 0; background: var(--primary-darker);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+  .reach-tip :global(.reach-tip-section.is-outline::before) { border-radius: 2px; background: #fff; box-shadow: inset 0 0 0 2px var(--c); }
+  .reach-tip :global([data-tip-for] + [data-tip-for]) { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 2px solid rgb(0 0 0 / 0.08); }
+  /* several things at one place: keep each entry short */
+  .reach-tip.is-multi :global(.reach-tip-desc),
+  .reach-tip.is-multi :global(.reach-tip-place) { display: none; }
+  .reach-tip :global(.reach-tip-list > li + li) { margin-top: 0.65rem; padding-top: 0.65rem; border-top: 1px solid rgb(0 0 0 / 0.08); }
+  .reach-tip :global(.reach-tip-name) { font-weight: 800; font-size: 0.9rem; line-height: 1.25; color: var(--primary-darker); }
+  .reach-tip :global(.reach-tip-place) { margin-top: 0.15rem; font-size: 0.8rem; color: rgb(0 0 0 / 0.6); }
+  .reach-tip :global(.reach-tip-desc) { margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.4; color: rgb(0 0 0 / 0.75); }
+  .reach-tip :global(.reach-tip-badges) { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .reach-tip :global(.reach-badge) {
+    border-radius: 9999px;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    background: rgb(0 0 0 / 0.06);
+    color: rgb(0 0 0 / 0.7);
+  }
+  .reach-tip :global(.reach-badge.tone-accent) { background: var(--accent-lighter); color: var(--accent-darker); }
+  .reach-tip :global(.reach-badge.tone-gold) { background: #fdf0d2; color: #8a5a00; }
+  .reach-tip :global(.reach-tip-link) {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-darker);
+  }
+  .reach-tip :global(.reach-tip-link:hover) { text-decoration: underline; }
+
+  .reach-chip:focus-visible, .reach-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* call to action at the bottom of the key */
+  .reach-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.04);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+    transition: border-color 0.2s;
+  }
+  /* sits in the same column as the key's swatches, so the text lines up */
+  .reach-cta-icon { flex: none; width: 0.85rem; height: 0.85rem; color: var(--accent); }
+  /* arrow in the same bubble as the counts on the other key items */
+  .reach-cta-arrow { flex: none; color: var(--accent); font-weight: 800; transition: transform 0.2s; }
+  .reach-cta:hover .reach-cta-arrow { transform: translateX(2px); }
+  .reach-cta:hover { border-color: var(--accent); }
+  .reach-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 1023px) {
+    .reach-cta { margin-inline: auto; width: fit-content; font-size: 0.8rem; }
+  }
+
+  /* meetup groups: toggle and "Browse all" share one box in the key */
+  .reach-toggle-group {
+    border-radius: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.04);
+  }
+  .reach-toggle-group .reach-toggle { border: 0; background: none; }
+  .reach-browse {
+    display: block;
+    width: 100%;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    padding: 0.4rem 0.75rem 0.45rem 2.1rem;
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .reach-browse:hover { text-decoration: underline; }
+  .reach-browse:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0.4rem; }
+  @media (max-width: 1023px) {
+    .reach-toggle-group { display: flex; align-items: stretch; }
+    .reach-browse { width: auto; border-top: 0; border-left: 1px solid rgb(255 255 255 / 0.08); padding: 0.35rem 0.7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reach-canvas, .reach-marker { transition: none; }
+    .reach-pulse { animation: none; }
+    .reach-map.is-waiting .reach-pin-icon, .reach-map.is-waiting .reach-dot { opacity: 1; }
+    .reach-map.is-dropping .reach-pin-icon, .reach-map.is-dropping .reach-dot { animation: none; }
+  }
+</style>
+
+<script>
+  const canHover = window.matchMedia("(hover: hover)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-reach-map]").forEach((root) => {
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+    const canvas = root.querySelector<HTMLElement>("[data-canvas]")!;
+    const tip = root.querySelector<HTMLElement>("[data-tip]")!;
+    const markers = [...root.querySelectorAll<HTMLButtonElement>("[data-marker]")];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>(".reach-chip")];
+    const toggles = [...root.querySelectorAll<HTMLButtonElement>("[data-layer-toggle]:not(:disabled)")];
+
+    let openMarker: HTMLButtonElement | null = null; // kept open by click/tap
+    let hideTimer: number | undefined;
+    let region = "all";
+
+    // ── Pop-up ──────────────────────────────────────────────────
+    function showTip(marker: HTMLButtonElement) {
+      window.clearTimeout(hideTimer);
+      // this marker plus any visible markers of other layers in the same city
+      const hidden = hiddenLayers();
+      const ids = [marker.dataset.marker!, ...(marker.dataset.nearby ?? "").split(" ").filter(Boolean)].filter((id) => {
+        const el = markers.find((m) => m.dataset.marker === id);
+        return el && !isHidden(el.dataset.layer!, hidden);
+      });
+      const blocks = ids
+        .map((id) => root.querySelector<HTMLElement>(`[data-tip-for="${id}"]`))
+        .filter((b): b is HTMLElement => !!b)
+        .map((b) => { const c = b.cloneNode(true) as HTMLElement; c.hidden = false; return c; });
+      if (!blocks.length) return;
+      const total = ids.reduce((n, id) => n + Number(markers.find((m) => m.dataset.marker === id)?.dataset.count ?? 0), 0);
+      const body = document.createElement("div");
+      body.className = "reach-tip-body";
+      body.append(...blocks);
+      const parts: HTMLElement[] = [];
+      if (total > 1) {
+        const h = document.createElement("p");
+        h.className = "reach-tip-heading";
+        h.textContent = `${marker.dataset.place} · ${total} on the map`;
+        parts.push(h);
+      }
+      tip.replaceChildren(...parts, body);
+      tip.classList.toggle("is-multi", total > 1);
+      tip.querySelectorAll<HTMLAnchorElement>('a[target="_blank"]').forEach((a) =>
+        a.setAttribute("aria-label", `${a.textContent?.replace("→", "").trim()} (opens in a new tab)`),
+      );
+      tip.hidden = false;
+
+      const wrap = tip.offsetParent!.getBoundingClientRect();
+      const m = marker.getBoundingClientRect();
+      const half = tip.offsetWidth / 2;
+      const anchorX = m.left + m.width / 2 - wrap.left;
+      const x = Math.max(half, Math.min(wrap.width - half, anchorX));
+      const below = m.top - wrap.top < tip.offsetHeight + 16;
+      tip.classList.toggle("is-below", below);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${below ? m.bottom - wrap.top : m.top - wrap.top}px`;
+      tip.style.setProperty("--arrow-x", `${half + (anchorX - x)}px`);
+      markers.forEach((el) => el.setAttribute("aria-expanded", String(el === marker)));
+    }
+    function hideTip() {
+      tip.hidden = true;
+      openMarker = null;
+      markers.forEach((el) => el.setAttribute("aria-expanded", "false"));
+    }
+    const scheduleHide = () => {
+      if (openMarker) return;
+      hideTimer = window.setTimeout(hideTip, 200);
+    };
+
+    markers.forEach((marker) => {
+      marker.setAttribute("aria-expanded", "false");
+      if (canHover) {
+        marker.addEventListener("mouseenter", () => !openMarker && showTip(marker));
+        marker.addEventListener("mouseleave", scheduleHide);
+      }
+      marker.addEventListener("focus", () => showTip(marker));
+      marker.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (openMarker === marker) return hideTip();
+        openMarker = marker;
+        showTip(marker);
+      });
+    });
+    tip.addEventListener("mouseenter", () => window.clearTimeout(hideTimer));
+    tip.addEventListener("mouseleave", scheduleHide);
+    tip.addEventListener("click", (e) => e.stopPropagation());
+    document.addEventListener("click", () => openMarker && hideTip());
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !tip.hidden) {
+        const m = markers.find((el) => el.getAttribute("aria-expanded") === "true");
+        hideTip();
+        m?.focus({ preventScroll: true });
+      }
+    });
+    root.addEventListener("focusout", (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (!openMarker && (!next || (!tip.contains(next) && !markers.includes(next as HTMLButtonElement)))) hideTip();
+    });
+    window.addEventListener("resize", hideTip);
+
+    // ── Layers + region (dim markers outside the region, update counts) ──
+    const hiddenLayers = () => new Set(root.dataset.hidden!.split(" ").filter(Boolean));
+    // sub-layers (Academic institutions, Governments) are hidden with their parent (Members)
+    const parentOf: Record<string, string> = Object.fromEntries(
+      [...root.querySelectorAll<HTMLElement>("[data-layer-toggle][data-parent]")].map((t) => [t.dataset.layerToggle!, t.dataset.parent!]),
+    );
+    const isHidden = (layer: string, hidden = hiddenLayers()) =>
+      hidden.has(layer) || (!!parentOf[layer] && hidden.has(parentOf[layer]));
+    function refresh() {
+      const hidden = hiddenLayers();
+      markers.forEach((m) => {
+        const off = region !== "all" && m.dataset.region !== region;
+        m.classList.toggle("is-dimmed", off);
+        m.tabIndex = off || isHidden(m.dataset.layer!, hidden) ? -1 : 0;
+      });
+      root.querySelectorAll<HTMLElement>("[data-region-count]").forEach((el) => {
+        const r = el.dataset.regionCount;
+        el.textContent = String(
+          markers
+            .filter((m) => !isHidden(m.dataset.layer!, hidden) && (r === "all" || m.dataset.region === r))
+            .reduce((n, m) => n + Number(m.dataset.count), 0),
+        );
+      });
+    }
+
+    toggles.forEach((t) => {
+      t.addEventListener("click", () => {
+        const on = t.getAttribute("aria-pressed") !== "true";
+        t.setAttribute("aria-pressed", String(on));
+        const hidden = hiddenLayers();
+        on ? hidden.delete(t.dataset.layerToggle!) : hidden.add(t.dataset.layerToggle!);
+        root.dataset.hidden = [...hidden].join(" ");
+        // a sub-layer can't be shown while its parent (Members) is off
+        toggles.filter((s) => s.dataset.parent).forEach((s) =>
+          s.classList.toggle("parent-off", hidden.has(s.dataset.parent!)),
+        );
+        hideTip();
+        refresh();
+      });
+    });
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        region = chip.dataset.region!;
+        hideTip();
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        const all = region === "all";
+        const scale = all ? 1 : Number(chip.dataset.scale);
+        canvas.style.setProperty("--zoom", String(scale));
+        canvas.style.transform = all ? canvas.dataset.defaultTransform! : `translate(${chip.dataset.tx}%, ${chip.dataset.ty}%) scale(${scale})`;
+        stage.classList.toggle("is-zoomed", !all);
+        refresh();
+      });
+    });
+
+    // ── "Browse all groups" (in the key) opens the full list under the map ──
+    const browse = root.querySelector<HTMLButtonElement>("[data-browse]");
+    const list = root.querySelector<HTMLElement>("#reach-meetup-list");
+    browse?.addEventListener("click", () => {
+      if (!list) return;
+      const open = list.hidden;
+      list.hidden = !open;
+      browse.setAttribute("aria-expanded", String(open));
+      const arrow = browse.querySelector("[data-browse-arrow]");
+      if (arrow) arrow.textContent = open ? "▴" : "▾";
+      if (open) list.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+
+    // ── Pop markers in when the map first scrolls into view ─────
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      root.classList.add("is-waiting");
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          root.classList.replace("is-waiting", "is-dropping");
+          // the pop-in animation holds the transform; release it so hover effects work
+          window.setTimeout(() => root.classList.remove("is-dropping"), markers.length * 18 + 600);
+          io.disconnect();
+        }
+      }, { threshold: 0.3 });
+      io.observe(stage);
+    }
+  });
+</script>
