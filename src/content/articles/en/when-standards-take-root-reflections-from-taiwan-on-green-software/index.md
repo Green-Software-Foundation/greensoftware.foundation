@@ -1,6 +1,6 @@
 ---
 title: 'When Standards Take Root: Reflections from Taiwan on Green Software'
-teaserText: How nine organizations are turning Software Carbon Intensity (SCI) from an open standard into real-world engineering practice.
+teaserText: How nine organizations are turning SCI from an open standard into real-world engineering practice.
 date: 2026-12-10
 published: true
 summary: Drawing on SCI use cases presented in Taiwan, Navveen Balani explores how software carbon measurement can inform better engineering decisions.
