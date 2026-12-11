@@ -1,0 +1,65 @@
+---
+// A row of linked tiles, one per standards body that catalogues a standard
+// (e.g. where ISO/IEC 21031:2024 is listed). Used on /government/.
+
+interface StandardsBody {
+  /** Short name, shown large (e.g. "ISO") */
+  abbr: string;
+  /** Full name of the body */
+  name: string;
+  /** Country or "International" */
+  where: string;
+  /** Link to the catalogue entry */
+  href: string;
+}
+
+interface Props {
+  /** Section heading. Wrap words in *asterisks* for accent colour */
+  heading: string;
+  /** Optional subheading under the heading */
+  subheading?: string;
+  /** Optional short explanation under the subheading */
+  body?: string;
+  bodies: StandardsBody[];
+  /** Background class */
+  bgClass?: string;
+}
+
+const { heading, subheading, body, bodies = [], bgClass = "bg-white" } = Astro.props;
+
+const headingParts = heading.split(/(\*[^*]+\*)/g).filter(Boolean).map(part =>
+  part.startsWith("*") && part.endsWith("*")
+    ? { text: part.slice(1, -1), accent: true }
+    : { text: part, accent: false }
+);
+---
+
+<section class={`py-12 md:py-16 ${bgClass}`}>
+  <div class="container">
+    <h2 class="text-center text-2xl font-extrabold md:text-3xl">
+      {headingParts.map(part =>
+        part.accent ? <span class="font-bold text-primary">{part.text}</span> : part.text
+      )}
+    </h2>
+    {subheading && (
+      <p class="mt-2 text-center text-lg font-semibold text-primary">{subheading}</p>
+    )}
+    {body && (
+      <p class="mx-auto mt-3 max-w-3xl text-center">{body}</p>
+    )}
+    <ul class="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
+      {bodies.map(org => (
+        <li>
+          <a
+            href={org.href}
+            class="flex h-full flex-col items-center gap-1 rounded-2xl border border-accent-light bg-accent-lightest-2 px-2.5 py-4 text-center transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg"
+          >
+            <span class="text-2xl font-extrabold text-primary">{org.abbr}</span>
+            <span class="mb-2 text-xs leading-snug">{org.name}</span>
+            <span class="mt-auto inline-block rounded-full bg-primary px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-white">{org.where}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
