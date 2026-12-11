@@ -1,5 +1,97 @@
 # Development Log — GSF Website
 
+## 2026-12-10 - Homepage Map: Nudged Left
+
+- The map felt pushed to the right (it sits right of the key). On desktop the map column is now shifted 3.5rem left (`--map-shift` in `reach-map.astro`). At 1440 wide the Europe pins now centre at ~778px, just right of the "Americas" chip (759px), down from ~834px. The map's empty left edge (ocean) slides just under the key, which now sits above it (`z-10`). The region chips stay centred under the heading (their offset accounts for the shift), and pop-ups still line up with their markers.
+
+## 2026-12-10 - Homepage Map: Sharp When Zoomed
+
+- Zooming into a region (up to 6× for Europe) made the map look pixelated, because the artwork was a 1920px raster (`world-map-base.webp`) being scaled up. It's now a vector: `public/assets/world-map-base.svg`, the continents path from the designer's `world-map.svg` without the pins, optimised with SVGO (floatPrecision 1): 328KB raw, ~109KB gzipped, a little smaller over the wire than the 121KB WebP. Coastlines stay crisp at every zoom (checked side by side). The WebP is deleted.
+
+## 2026-12-10 - Homepage Map: Whole Globe, Smaller Stats, Heading Restored
+
+- The map shows nearly the whole globe again (`VIEW_TOP` 20, `VIEW_HEIGHT` 1055), including the far north, with the top and bottom edges still fading out. On desktop the map sits a little lower, under the region chips.
+- With the map on, the five stat boxes are ~12% smaller (less padding, slightly smaller value and label text, smaller gap), to make room for the map.
+- Region chips are now centred under the heading on screens 1280px and wider (they were centred over the map column, which sits right of the key). Below 1280px they stay centred over the map so they don't overlap the key.
+- The key on the left is now vertically centred beside the map on desktop (`lg:self-center`): at 1440 wide it sits ~53px lower, with equal space above and below, starting just under the region chips.
+- Key link renamed "Become part of our global community" → "Individuals: join our global community". Its arrow now sits in a bubble on the right, lined up with the count bubbles of the other key items.
+- Heading back to "International *collaboration*" (white "International", green "collaboration"). It was "GSF international collaboration" briefly.
+
+## 2026-12-10 - Homepage Map: Eased Back the Squash
+
+- The previous squash went too far: the map ended in hard lines against the heading and cut off the tip of South America. The frame now shows more of the artwork (`VIEW_TOP` 150, `VIEW_HEIGHT` 920, down to the tip of Argentina), and its top and bottom edges fade out instead of cutting square. The region chips still sit over the faded top.
+- Restored the earlier spacing: key items and sub-items back to their previous padding and gaps, and more room around the map and above the stats. The section is ~975px tall at 1440 wide (it was ~1,250px originally and 871px squashed).
+- "Become part of our global community": white text with a green arrow and a small green "people" icon in the swatch column, so the text lines up with the other key labels.
+- Fix: the map image now has explicit width/height. With the edge fade, the lazy-loaded image had no size and never loaded.
+
+## 2026-12-10 - Homepage Map: Section Fits One Screen
+
+- The whole "GSF international collaboration" section now fits on a 1440×900 screen (871px tall, down from ~1,250px):
+  - The map frame crops the empty far north and south of the artwork (`VIEW_TOP` 240, `VIEW_HEIGHT` 780 map px). The default view and the region zoom maths account for the crop.
+  - The region chips (World / Europe / Americas / Asia-Pacific) overlay the top of the map on desktop, where there are no markers. On mobile they stay above the map.
+  - Tighter section padding, key items and gap above the stats when the map is on.
+- "Become part of our global community" is now styled like the other key items (outline box, green text) instead of a filled button.
+- LinkedIn followers 12,000 → 13,800+ (13,839, provided by GSF).
+
+## 2026-12-10 - Homepage: Community Button in the Map Key, Meetup Stat Updated
+
+- The section's community button moved from under the stats to the bottom of the map's key, renamed "Become part of our global community" (still links to `/community/`). `CommunityReach` passes `ctaText` / `ctaHref` to `ReachMap` when the map is on; without a map the button renders under the stats as before.
+- Stats check: "Global meetup community members" 12,000 → 13,700+ (13,714 on meetup.com/pro/gsf, checked 2026-12-09). Couldn't verify from public sources (need GSF dashboards): 145,000+ course completions, 12,000 LinkedIn followers, 450,000 podcast downloads, 7,800+ newsletter subscribers. `/about/` and `/community/` still show the old meetup figure, and `/community/` also says "37 groups across 17 countries" where Meetup now shows 35 groups in 18 countries.
+
+## 2026-12-10 - Homepage Map: Steering Members and GSF Partnerships in the Key
+
+- New "Steering members" sub-item, first under Members: the 5 Steering members (Accenture, Google, NTT DATA, Siemens, UBS) as white stars, set just above-right of their city so they don't cover meetup pins. The other members keep white circles. Pop-ups group them under "Steering members".
+- "Partnerships — coming soon" (greyed out) → "GSF partnerships" in full colour with a count of 15. ⚠️ Placeholder: there are no partnership markers yet, and the count is hardcoded in `src/lib/reach-map.ts` until the data is plugged in.
+- Pop-up section dots for the white layers (Members, Steering) now have a dark edge so they show on the white pop-up.
+
+## 2026-12-10 - Homepage Map: Heading, Subheading and Join Wording
+
+- Heading → "GSF *international collaboration*".
+- Subheading rewritten to cover hardware and AI and echo the hero's "silicon to screen": "Practitioners, organizations, and governments around the world working together to make software, hardware, and AI more sustainable, from silicon to screen" (US spelling, as elsewhere on the homepage).
+- Key link "Browse all 35 groups" → "Find a group to join", and the list heading → "Join one of our 35 meetup groups", to encourage people to take part rather than just browse.
+
+## 2026-12-10 - Homepage Map: "International collaboration", Browse Link in the Key
+
+- Section heading "Our Reach" → "International collaboration". The old heading read as showing off; the new one puts the emphasis on working together. Body text unchanged.
+- "Browse all 35 groups" moved from under the map into the Meetup groups box in the key. It opens the full list of groups under the map and scrolls to it. The list is no longer a `<details>`.
+- Sub-layer labels in the key ("↳ Academic institutions", "↳ Government members") now wrap in line with their first word: the ↳ is its own column instead of part of the text.
+
+## 2026-12-10 - Homepage Map: Member Counts, Shared Pop-ups, Spacing
+
+- Key: Members now shows the full member count (78, every organisation), with Academic institutions indented under it as a subset. Switching Members off hides both, and Academic is greyed out while Members is off.
+- Removed the "34 meetup cities in 18 countries…" line under the map.
+- Places with several layers (e.g. Tokyo: a meetup group and two members) were confusing: the marker showed "2" next to a pin, but three things were there. Hovering any marker now opens one pop-up for everything at that place, grouped by layer with colour-coded headings ("Tokyo · 3 on the map"). Descriptions are hidden in multi-item pop-ups to keep them short.
+- Each layer now sits at a fixed on-screen offset from the city (meetup pins above, members right, academic left, governments below) instead of a map-pixel nudge, so markers in one city stay apart at any zoom.
+- Region zoom frames have more headroom at the top so pins near the edge (Tokyo, Oslo, Ottawa) aren't clipped.
+- Renamed the sub-layer to "Government members".
+- Placed the last 10 members by researching their head offices (best guesses for the proposal, each with an `hqNote` giving the source and confidence in `map-members-placeholder.ts`): ClimateAction.tech (Minehead, registered office), Cloud Sustainability Watch (San Francisco, low), Digital Emissions (Boston, low), Envite (Stuttgart, high), GrUSP (Verona, low), Interfima (Bigonville, Luxembourg), Sustainable AI Group (Montreal, low), The Explorers (Paris, low), Trust.ai (Porto, the TRUST-AI project coordinator INESC TEC), Virtasant (Austin). All 78 members are now on the map.
+- Governments is now a subset of Members as well (6 government bodies that are members, e.g. GovTech Singapore, the Norwegian Environment Agency). The 8 countries and bodies from `/government/` aren't members, so they moved to their own top-level layer, "Government engagement" (hollow amber squares), still linking to their section on `/government/`. Switching Members off hides Academic institutions and Governments too.
+
+## 2026-12-09 - Homepage Map: Layers for Members, Academia and Governments
+
+- The "Our Reach" map now has a key (left on desktop, chips on mobile) to switch layers on and off, each with its own colour and shape: Meetup groups (green pins), Members (white circles), Academic institutions (blue diamonds), Governments (amber squares), and Partnerships (shown as "Coming soon", no data yet).
+- Pop-ups: members show name, Steering/General, Founding member, member since and description, and link to their row on `/governance/` (Organization Leads), or to the member directory when they have no lead there. Governments link to their section on `/government/`. Organisations of one layer in the same city or metro area share a marker with a count, and the pop-up lists them all.
+- Region chips now zoom to fixed frames (Europe up to 6×) and their counts follow the visible layers.
+- ⚠️ Member data is a **temporary placeholder**: `src/lib/map-members-placeholder.ts`, from the public member directory (names, level, "Since" dates, descriptions) plus best guesses for head office, organisation type and founding status (founding = joined before the May 2021 launch). 10 members with unknown locations aren't plotted. To do before going live: add HQ and founding fields to the Notion Members DB and build these layers from `members.json`.
+- New: `src/components/reach-map.astro` (the map was moved out of `community-reach.astro`, whose prop is now `map`), `src/lib/reach-map.ts` (builds markers), `src/lib/map-governments.ts`.
+- Anchors: `Timeline` takes an optional `id`, and `CardGrid` cards take an optional `id`. `/government/` sections get `#gov-<slug>`, and `/governance/` Organization Lead rows get `#org-<slug>` with a highlight when linked (`orgAnchor()` in `src/lib/utils.ts`).
+- Astro gotcha found on the way: a link with `{...spread}` attributes inside a `<template>` element breaks the compiler ("Expected ')' but found 'class'"). The pop-up content now uses hidden `<div>`s instead.
+- `docs/pages/homepage.md`, `government.md` and `governance.md` updated.
+
+## 2026-12-09 - Homepage: Interactive Meetup Map
+
+- The "Our Reach" world map was a flat image with the pins drawn in. It is now interactive:
+  - Pins are drawn from data (`src/lib/meetup-groups.ts`), one per city, for all 34 in-person groups on the GSF Meetup Pro network (plus the online Global group, listed but not pinned). Adding a meetup is now one line of data, not a new export from the designer.
+  - Hover, focus or tap a pin for the group name, city and a "Join on Meetup →" link. Click/tap keeps it open; Escape or clicking elsewhere closes it.
+  - Region chips (All / Europe / Americas / Asia-Pacific, with counts) zoom the map to that region and dim the other pins. Pins keep the same on-screen size while zoomed, and the frame edges fade softly.
+  - Pins drop in when the map scrolls into view and pulse gently. Both are off for `prefers-reduced-motion`.
+  - Under the map: a cities/countries line calculated from the data, and a "Browse all 35 meetup groups" list grouped by region (useful on small screens, where European pins crowd together).
+- `src/components/community-reach.astro`: new optional `mapGroups` prop. Without it the component renders exactly as before (static image).
+- New asset `public/assets/world-map-base.webp`: the designer's map with the pins removed (same 1920×1080 frame and colours). The original `world-map.webp` / `world-map.svg` are unchanged and still used on `/community/`.
+- Pin placement: the artwork is a Mercator projection. `projectToMap()` was fitted against the original pins (San Francisco, Houston, Tokyo, Melbourne, Gurgaon, Izmir), accurate to a few pixels. Re-fit it if the artwork changes.
+- No new libraries: plain SVG/CSS and a small inline script.
+- `docs/pages/homepage.md` updated.
+
 ## 2026-11-25 - Education: Licensing Email, "Keep learning" Articles, Nav Cleanup
 
 - `/education/` In-House Licensing card: button "Email Jamie to discuss →" (`mailto:jamie@greensoftware.foundation` with subject "In-house licensing enquiry"). All four organisation cards now have a button.

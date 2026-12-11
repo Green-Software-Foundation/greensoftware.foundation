@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/showcase.astro";
 import { navItems } from "@/lib/nav-items";
+import { orgAnchor } from "@/lib/utils";
 
 // Parameterised components
 import Navbar from "@/components/navbar.astro";
@@ -166,11 +167,13 @@ const orgLeadsList = orgLeadsRaw.map(p => ({
             {orgLeadsList
               .filter(p => p.company)
               .sort((a, b) => a.company.localeCompare(b.company))
-              .map((lead, i) => {
+              .map((lead, i, all) => {
                 const linkedin = lead.socialMedia?.find((s: any) => s.platform === "Linkedin");
                 const companyLogo = logoMap.get(lead.company.toLowerCase());
+                // Anchor on the first row for each organisation, e.g. /governance/#org-ntt-data (linked from the homepage map)
+                const isFirstForOrg = all.findIndex(l => l.company === lead.company) === i;
                 return (
-                  <tr class={i % 2 === 0 ? "bg-white" : "bg-accent-lightest-2/50"}>
+                  <tr id={isFirstForOrg ? orgAnchor(lead.company) : undefined} class:list={["org-lead-row scroll-mt-28", i % 2 === 0 ? "bg-white" : "bg-accent-lightest-2/50"]}>
                     <td class="px-4 py-3">
                       {companyLogo ? (
                         <Image src={companyLogo} alt={lead.company} class="h-6 w-auto max-w-[60px] object-contain" sizes="60px" widths={[60, 120]} height={24} loading="lazy" />
@@ -249,3 +252,11 @@ const orgLeadsList = orgLeadsRaw.map(p => ({
 
   <Footer />
 </Layout>
+
+<style>
+  /* Highlight the organisation linked from the homepage map (/governance/#org-…) */
+  .org-lead-row:target {
+    background: var(--accent-light);
+    box-shadow: inset 4px 0 0 var(--accent-dark);
+  }
+</style>

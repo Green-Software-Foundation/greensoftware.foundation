@@ -16,6 +16,7 @@ import FeatureGrid from "@/components/feature-grid.astro";
 import CardGrid from "@/components/card-grid.astro";
 import StatsGrid from "@/components/stats-grid.astro";
 import CommunityReach from "@/components/community-reach.astro";
+import { buildReachMap } from "@/lib/reach-map";
 import ArticleCarousel from "@/components/article-carousel.astro";
 import ResourceCards from "@/components/resource-cards.astro";
 import CTABanner from "@/components/cta-banner.astro";
@@ -223,18 +224,21 @@ const featuredArticles = allArticles
 
   <!-- Section 10: Community & Reach -->
   <CommunityReach
-    heading="Our *Reach*"
-    body="A global community of practitioners, leaders, and organizations driving sustainable software forward"
-    imageSrc="/assets/world-map.webp"
-    imageAlt="Global meetup locations"
+    heading="International *collaboration*"
+    body="Practitioners, organizations, and governments around the world working together to make software, hardware, and AI more sustainable, from silicon to screen"
+    imageSrc="/assets/world-map-base.svg"
+    imageAlt="World map of Green Software Foundation meetup locations"
+    map={buildReachMap()}
     stats={[
       { value: "145,000+", label: "Green Software Practitioner course completions", ctaText: "Take the course", ctaHref: "https://learn.greensoftware.foundation" },
-      { value: "12,000", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
-      { value: "12,000", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
+      // 13,839 per GSF (LinkedIn page), 2026-12-10
+      { value: "13,800+", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
+      // 13,714 on meetup.com/pro/gsf, checked 2026-12-09
+      { value: "13,700+", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
       { value: "450,000", label: "Podcast downloads", ctaText: "Listen now", ctaHref: "https://podcast.greensoftware.foundation" },
       { value: "7,800+", label: "Newsletter subscribers", ctaText: "Subscribe", ctaHref: "/newsletter/" },
     ]}
-    ctaText="Learn more about our community"
+    ctaText="Individuals: join our global community"
     ctaHref="/community/"
   />
 
