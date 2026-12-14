@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useAnimation } from "framer-motion";
+import { motion, useAnimation, useInView, useReducedMotion } from "framer-motion";
 
 type TimelineSegment = { start: string | Date; end: string | Date };
 
@@ -16,6 +16,8 @@ type TimelineTrackProps = {
   filledClassName?: string;
   /** Height of the track in pixels. */
   height?: number;
+  /** Wait until the track scrolls into view, then fill it dot by dot. */
+  revealOnScroll?: boolean;
 };
 
 export default function TimelineTrack({
@@ -25,12 +27,15 @@ export default function TimelineTrack({
   emptyClassName = "bg-accent-lighter",
   filledClassName = "bg-primary",
   height = 12,
+  revealOnScroll = false,
 }: TimelineTrackProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState<number>(0);
   const [dotXs, setDotXs] = useState<number[]>([]);
   const [leftOffset, setLeftOffset] = useState<number>(0);
   const controls = useAnimation();
+  const inView = useInView(containerRef, { once: true, amount: 0.5 });
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const node = containerRef.current;
@@ -117,18 +122,32 @@ export default function TimelineTrack({
       };
     }
 
-    if (count <= 1) return { targetWidth: 0, baseLeft: 0 };
+    // A single milestone fills the whole track when revealed.
+    if (count <= 1) return { targetWidth: revealOnScroll ? containerWidth : 0, baseLeft: 0 };
     const clampedIndex = Math.max(0, Math.min(activeIndex, count - 1));
     const segmentWidth = containerWidth / (count - 1);
     return { targetWidth: clampedIndex * segmentWidth, baseLeft: 0 };
-  }, [count, activeIndex, containerWidth, segments, dotXs]);
+  }, [count, activeIndex, containerWidth, segments, dotXs, revealOnScroll]);
 
   useEffect(() => {
+    if (revealOnScroll) {
+      if (!inView) return;
+      if (reduceMotion) {
+        controls.set({ width: targetWidth as number });
+        return;
+      }
+      // Steady sweep, roughly half a second per milestone.
+      controls.start({
+        width: targetWidth as number,
+        transition: { duration: Math.min(3, 0.5 * Math.max(1, count)), ease: "easeInOut" },
+      });
+      return;
+    }
     controls.start({
       width: targetWidth as number,
       transition: { type: "spring", stiffness: 120, damping: 20 },
     });
-  }, [targetWidth, controls]);
+  }, [targetWidth, controls, revealOnScroll, inView, reduceMotion, count]);
 
   return (
     <div
@@ -142,7 +161,7 @@ export default function TimelineTrack({
       />
       <motion.div
         className={`${filledClassName} absolute top-1/2 -translate-y-1/2 rounded-full`}
-        style={{ height, width: 0, left: baseLeft || leftOffset }}
+        style={{ height, width: 0, left: revealOnScroll && count <= 1 ? 0 : baseLeft || leftOffset }}
         animate={controls}
       />
     </div>
