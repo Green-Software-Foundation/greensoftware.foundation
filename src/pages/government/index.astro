@@ -112,10 +112,12 @@ const sections = [
       {
         date: "Apr 2025",
         title: "Climate footprint model applied to national citizen services",
-        description: "The agency’s report applies its climate footprint model, which incorporates SCI (ISO/IEC 21031:2024), to the citizen portal borger.dk and the national Digital Post system. (In Danish.)",
-        hold: "Date and SCI scope not yet verified: the PDF filename contains 09022026, and digst.dk could not be reached to check publication versus revision date.",
+        description: "The agency’s report introduced its model for calculating the climate footprint of IT solutions and applied it to the citizen portal borger.dk and the national Digital Post system. The model’s calculation of emissions from data centre infrastructure energy use builds on SCI (ISO/IEC 21031:2024). (In Danish.)",
         evidence: E.adoption,
-        sources: src("https://digst.dk/media/jx3jfsg1/rapport-beregning-af-it-loesningers-klimaaftryk-et-groennere-borgerdk-og-digital-post-09022026.pdf"),
+        sources: [
+          { href: "https://digst.dk/nyheder/nyhedsarkiv/2025/april/ny-model-udregner-it-loesningers-klimaaftryk/", text: "Announcement" },
+          { href: "https://digst.dk/media/jx3jfsg1/rapport-beregning-af-it-loesningers-klimaaftryk-et-groennere-borgerdk-og-digital-post-09022026.pdf", text: "Report" },
+        ],
       },
       {
         date: "Nov 2025",
@@ -145,9 +147,9 @@ const sections = [
       {
         date: "Current guidance",
         title: "Defra recommends SCI to its service teams",
-        description: "Defra’s technical guidance on sustainability metrics recommends that its service teams use SCI (ISO/IEC 21031:2024), starting with cloud, SaaS and managed services, and includes carbon per user transaction among its metrics.",
+        description: "Defra’s digital sustainability guidance for its service teams recommends SCI (ISO/IEC 21031:2024), from GSF, for measuring the carbon of a whole service, and suggests reporting carbon per user transaction.",
         evidence: E.adoption,
-        sources: src("https://digital.defra.gov.uk/sustainability/metrics"),
+        sources: src("https://digital.defra.gov.uk/digital-sustainability/measure/rate-of-emissions"),
       },
       {
         date: "2025",
@@ -166,11 +168,11 @@ const sections = [
       {
         date: "Apr 2026",
         title: "Sustainability in Defra service assessments",
-        description: "Defra introduced a fifteenth, sustainability point for its own service assessments. Defra services receive a red, amber or green sustainability rating at assessment, based on the Greener Service Principles and Defra’s metrics guidance.",
+        description: "Defra introduced a fifteenth, sustainability point for its own service assessments. Defra services receive a red, amber or green sustainability rating at assessment, judged against the new point.",
         evidence: E.context,
         sources: [
           { href: "https://defradigital.blog.gov.uk/2026/04/21/making-digital-services-more-sustainable-introducing-a-15th-service-standard-point/" },
-          { href: "https://digital.defra.gov.uk/sustainability/process", text: "Assessment process" },
+          { href: "https://digital.defra.gov.uk/digital-sustainability/service-standard/process", text: "Assessment process" },
         ],
       },
       {
@@ -197,9 +199,16 @@ const sections = [
     columns: 3,
     items: [
       {
+        date: "Oct 2025",
+        title: "Ministry of Digital Affairs proposes a green digital services blueprint",
+        description: "At an expert forum, the Ministry of Digital Affairs proposed a green digital services blueprint, including national green software standards, a voluntary green software label linked to green procurement, and planning for a label grading system. (In Chinese.)",
+        evidence: E.context,
+        sources: src("https://moda.gov.tw/press/press-releases/17580"),
+      },
+      {
         date: "Nov 2025",
-        title: "Green software assessment handbook",
-        description: "The Ministry of Digital Affairs’ reference handbook on green software assessment references SCI. (In Chinese.)",
+        title: "Draft green software handbook builds on SCI",
+        description: "The Ministry of Digital Affairs’ draft Green Software Reference Handbook devotes a section to SCI (ISO/IEC 21031:2024), describing it as the main measurement standard followed internationally, and proposes that a voluntary green software label base its measurement on SCI. Its chapter on green software principles draws on GSF material. (In Chinese.)",
         evidence: E.adoption,
         sources: src("https://greenweb.moda.gov.tw/green-software-handbook-20251121-v1.pdf"),
       },
@@ -209,14 +218,6 @@ const sections = [
         description: "At its 25 November 2025 showcase, the Ministry of Digital Affairs presented a proposed framework and implementation strategy for a voluntary green software label, referencing ISO/IEC 21031:2024. (In Chinese.)",
         evidence: E.sciRef,
         sources: src("https://greenweb.moda.gov.tw/news/71"),
-      },
-      {
-        date: "Apr 2026",
-        title: "Ministry of Digital Affairs sets out plans for a green software label",
-        description: "At iThome’s Digital Sustainability Summit, Chuang Ying-chih, head of the Ministry of Digital Affairs’ international affairs department, said the ministry is studying a voluntary green software label with a grading scheme, aligned with international standards, and that future system design “must look at carbon emissions, not just performance”. (In Chinese.)",
-        evidence: E.context,
-        hold: "Media-sourced (iThome). Replace with an official MODA source for the same milestone before publishing.",
-        sources: src("https://www.ithome.com.tw/news/174994"),
       },
       {
         date: "Jul 2026",
@@ -324,14 +325,14 @@ const sections = [
         title: "Auditor training references GSF",
         description: "The Federal Environment Agency’s training for Blue Angel software auditors references GSF among initiatives beyond the ecolabel. (In German.)",
         evidence: E.gsfRef,
-        sources: src("https://umweltbundesamt.de/sites/default/files/medien/4788/dokumente/auditorenschulung_240305.pdf"),
+        sources: src("https://web.archive.org/web/20250823075926/https://www.umweltbundesamt.de/sites/default/files/medien/4788/dokumente/auditorenschulung_240305.pdf", "Archived copy"),
       },
       {
         date: "Jun 2024",
         title: "Ecolabel criteria document references GSF",
         description: "The Blue Angel criteria document for software products references GSF among initiatives raising awareness of software’s environmental impact.",
         evidence: E.gsfRef,
-        sources: src("https://produktinfo.blauer-engel.de/uploads/criteriafile/en/171/DE-UZ%20215-202406-en-Criteria-V4.pdf"),
+        sources: src("https://produktinfo.blauer-engel.de/uploads/criteriafile/en/171/DE-UZ%20215-202001-en-Criteria-V6.pdf", "Current criteria"),
       },
       {
         date: "2025",
