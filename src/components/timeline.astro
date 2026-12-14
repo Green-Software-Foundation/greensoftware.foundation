@@ -27,6 +27,8 @@ interface TimelineItem {
   sources?: { href: string; text?: string }[];
   /** Source not public yet: shows a "Source link to add" note in dev builds only */
   sourcePending?: boolean;
+  /** Maintainer note shown in dev builds only (e.g. why a card is held from production) */
+  devNote?: string;
 }
 
 type EvidenceKind = "adoption" | "reference" | "context" | "member" | "initiative" | "commentary";
@@ -182,7 +184,7 @@ const gridClass = gridColsMap[colSpan] || "md:grid-cols-5";
               {item.caveat && (
                 <p class="mt-1.5 text-xs italic text-gray-darker">{item.caveat}</p>
               )}
-              {(item.label || item.sources || (item.sourcePending && isDev)) && (
+              {(item.label || item.sources || (item.sourcePending && isDev) || (item.devNote && isDev)) && (
                 <div class="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 border-t border-dashed border-accent-light pt-2.5">
                   {item.label && (
                     <span class:list={["inline-block rounded-full border-[1.5px] px-2 py-px text-[10px] font-extrabold uppercase tracking-wider", labelClass[item.label.kind]]}>
@@ -197,6 +199,9 @@ const gridClass = gridColsMap[colSpan] || "md:grid-cols-5";
                   ))}
                   {item.sourcePending && isDev && (
                     <span class="text-xs font-semibold italic text-amber-700">Source link to add (dev only)</span>
+                  )}
+                  {item.devNote && isDev && (
+                    <span class="basis-full text-xs font-semibold italic text-amber-700">{item.devNote} (dev only)</span>
                   )}
                 </div>
               )}

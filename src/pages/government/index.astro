@@ -15,23 +15,21 @@ import Footer from "@/components/footer.astro";
 // Government page: government references, initiatives and engagement with GSF.
 // One Timeline section per government body (or group), in the order below.
 // Each card has a date, a headline, a sourced description, an optional
-// reader-facing caveat, an evidence label and its source links.
+// reader-facing caveat and its source links.
 // Claims are written at the strength of the source. All content is hardcoded.
 // See docs/pages/government.md.
 
-type Kind = "adoption" | "reference" | "context" | "member" | "initiative" | "commentary";
+// Evidence classification, kept for maintainers only: it is never rendered
+// (Timeline ignores `evidence`). The wording of each card carries the distinction.
+const E = {
+  adoption: "adoption", gsfRef: "gsf-reference", sciRef: "sci-reference", bothRef: "gsf-sci-reference",
+  context: "context", member: "member", initiative: "initiative", industry: "industry-guidance",
+} as const;
 
-// Evidence labels. Reference labels say what is referenced.
-const L = {
-  adoption: { text: "Adoption", kind: "adoption" as Kind },
-  gsfRef: { text: "GSF reference", kind: "reference" as Kind },
-  sciRef: { text: "SCI reference", kind: "reference" as Kind },
-  bothRef: { text: "GSF & SCI reference", kind: "reference" as Kind },
-  context: { text: "Context", kind: "context" as Kind },
-  member: { text: "GSF member", kind: "member" as Kind },
-  initiative: { text: "GSF initiative", kind: "initiative" as Kind },
-  commentary: { text: "Commentary", kind: "commentary" as Kind },
-};
+// Cards with `hold` set render in `npm run dev` (with the reason) and are left
+// out of production builds until the item is verified or approved. See the
+// "Held from production" list in docs/pages/government.md.
+const isDev = import.meta.env.DEV;
 
 const src = (href: string, text?: string) => [{ href, text }];
 
@@ -40,7 +38,7 @@ const standardsBodies = [
   { abbr: "IEC", name: "International Electrotechnical Commission", where: "International", href: "https://webstore.iec.ch/publication/93436" },
   { abbr: "SCC", name: "Standards Council of Canada", where: "Canada", href: "https://scc-ccn.ca/standardsdb/standards/2053951" },
   { abbr: "AFNOR", name: "Association française de normalisation", where: "France", href: "https://www.boutique.afnor.org/en-gb/standard/iso-iec-210312024/information-technology-software-carbon-intensity-sci-specification/xs143399/416408" },
-  { abbr: "DIN", name: "Deutsches Institut für Normung", where: "Germany", href: "https://www.din.de/de/mitwirken/normenausschuesse/nia/veroeffentlichungen/wdc-beuth:din21:379230876/toc-3535811/download" },
+  { abbr: "DIN", name: "Deutsches Institut für Normung", where: "Germany", href: "https://www.dinmedia.de/en/standard/iso-iec-21031/379230876" },
   { abbr: "ASN", name: "Association Sénégalaise de Normalisation", where: "Senegal", href: "https://asn.sn/en/node/53796" },
 ];
 
@@ -48,52 +46,49 @@ const sections = [
   {
     id: "singapore",
     name: "Singapore",
-    intro: "The first government to join GSF: co-developed a software carbon intensity methodology with GSF, published guidelines built on SCI, ran green software trials and hosted the GSF Global Summit.",
+    intro: "Singapore became the first government to join GSF in 2023. Its subsequent initiatives include collaboration on software carbon intensity measurement, sustainable software development guidelines, green software trials and hosting the Singapore edition of the GSF Global Summit.",
     columns: 3,
     items: [
       {
         date: "2023",
         title: "First government to join GSF",
-        description: "A 2024 ministerial speech confirmed Singapore was the first government to join GSF, to help agree how software’s environmental impact is measured, and welcomed SCI’s adoption as an ISO standard.",
-        label: L.bothRef,
+        description: "In a 2024 speech, Senior Minister of State Janil Puthucheary said Singapore was the first government to join GSF in 2023, to help reach consensus on how to measure software’s environmental impact, and welcomed SCI’s adoption as an ISO standard.",
+        evidence: E.bothRef,
         sources: src("https://www.mddi.gov.sg/newsroom/opening-by-sms-janil-puthucheary-at-atxsummit-digital-sustainability-forum/"),
       },
       {
         date: "Sep 2023",
         title: "Developer guidelines include a full SCI chapter",
-        description: "IMDA and Microsoft’s Sustainable Software Development Guidelines devote a chapter (pages 22 to 25) to SCI and acknowledge GSF as a contributor.",
-        label: L.adoption,
+        description: "IMDA and Microsoft’s Sustainable Software Development Guidelines include a chapter on SCI and acknowledge GSF as a contributor.",
+        evidence: E.adoption,
         sources: src("https://www.imda.gov.sg/assets/7f25a6d4-8851-4396-b5b0-2fdfa7824c13.pdf"),
       },
       {
         date: "Oct 2024",
         title: "GSF Global Summit Singapore edition",
-        description: "IMDA hosted the Singapore edition of the GSF Global Summit. IMDA describes GSF as a global partner on best practice and industry standards.",
-        label: L.gsfRef,
-        sources: [
-          { href: "https://www.imda.gov.sg/activities/activities-catalogue/gsf-global-summit-2024-sg-edition" },
-          { href: "https://www.imda.gov.sg/resources/blog/blog-articles/2024/10/powering-singapore-sustainable-digital-future", text: "IMDA blog" },
-        ],
+        description: "IMDA hosted the Singapore edition of the GSF Global Summit.",
+        evidence: E.gsfRef,
+        sources: src("https://www.imda.gov.sg/activities/activities-catalogue/gsf-global-summit-2024-sg-edition"),
       },
       {
         date: "2024–25",
         title: "Green software trials",
         description: "IMDA explored techniques to reduce software energy use and carbon emissions through green computing trials.",
-        label: L.context,
+        evidence: E.context,
         sources: src("https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/green-computing"),
       },
       {
         date: "Jan 2026",
-        title: "Minister confirms methodology co-developed with GSF",
-        description: "Senior Minister of State Tan Kiat How said Singapore developed a methodology to calculate the carbon intensity of software systems in partnership with GSF, to help enterprises make better procurement decisions.",
-        label: L.gsfRef,
+        title: "Methodology developed in partnership with GSF",
+        description: "Senior Minister of State Tan Kiat How said that Singapore, in partnership with GSF, developed a methodology to calculate the carbon intensity of software systems, to help enterprises make more informed procurement decisions.",
+        evidence: E.gsfRef,
         sources: src("https://www.mddi.gov.sg/newsroom/opening-address-by-sms-tan-kiat-how-for-scs-sustainable-tech-forum-2026/"),
       },
       {
         date: "Jan 2026",
-        title: "Enterprise guide recommends SCI",
-        description: "IMDA’s Practical Green Software Guide recommends SCI for software-level measurement and credits Singapore’s GSF membership for its contribution to SCI.",
-        label: L.adoption,
+        title: "Enterprise guide points to SCI",
+        description: "IMDA’s Practical Green Software Guide for enterprises points to SCI for deeper software-level measurement, and notes Singapore’s role as the first government organisation to join GSF and contribute to SCI.",
+        evidence: E.adoption,
         sources: src("https://www.imda.gov.sg/-/media/imda/files/infocomm-media-landscape/emerging-technologies-and-research/green-computing/imda-practical-green-software-guide-for-enterprises.pdf"),
       },
     ],
@@ -102,87 +97,77 @@ const sections = [
         headline: "Senior Minister of State, Singapore: opening address",
         name: "Tan Kiat How",
         role: "SCS Sustainable Tech Forum, 22 January 2026",
-        text: "in partnership with the Green Software Foundation, we developed a methodology",
+        text: "Last year, in partnership with the Green Software Foundation, we developed a methodology to calculate the carbon intensity for software systems, helping end user enterprises make more informed procurement decisions.",
         source: { href: "https://www.mddi.gov.sg/newsroom/opening-address-by-sms-tan-kiat-how-for-scs-sustainable-tech-forum-2026/", text: "Read the speech" },
       },
       stacked: true,
-      columns: [
-        {
-          links: [
-            { kicker: "Eco-Business, Feb 2026", title: "Every click has a cost", href: "https://www.eco-business.com/ms/news/every-click-has-a-cost-singapores-push-to-make-digital-use-more-sustainable/", highlight: "Singapore’s Green Software Trials adopted SCI as a common measurement method" },
-            { kicker: "GovInsider, Oct 2024", title: "How Singapore taps on sandboxes to drive green AI development", href: "https://govinsider.asia/intl-en/article/how-singapore-taps-on-sandboxes-to-drive-green-ai-development", highlight: "IMDA and GovTech named among the first government agencies to join GSF" },
-            { kicker: "GovInsider, Jan 2024", title: "Singapore wants to become a green computing hub", href: "https://govinsider.asia/intl-en/article/singapore-wants-to-become-a-green-computing-hub-heres-how-its-getting-started", highlight: "IMDA working with GSF on a carbon efficiency rating for software" },
-          ],
-        },
-      ],
+      columns: [],
     },
   },
   {
     id: "denmark",
     name: "Denmark",
-    intro: "The <strong>Danish Agency for Digital Government</strong>’s official model for calculating the climate footprint of IT solutions uses ISO/IEC 21031, and <strong>DR</strong>, Denmark’s national broadcaster, has joined the Green Software Foundation.",
+    intro: "The <strong>Danish Agency for Digital Government</strong> incorporates SCI (ISO/IEC 21031:2024) into its methodology for calculating the climate footprint of IT solutions. Denmark’s public service broadcaster, <strong>DR</strong>, is also a member of GSF.",
     items: [
       {
         date: "Apr 2025",
-        title: "Model built on SCI applied to national citizen services",
-        description: "The agency’s report introduced its climate footprint model, which it says builds on the SCI specification (ISO/IEC 21031:2024), by measuring the footprint of the citizen portal borger.dk and the national Digital Post system. (In Danish.)",
-        label: L.adoption,
+        title: "Climate footprint model applied to national citizen services",
+        description: "The agency’s report applies its climate footprint model, which incorporates SCI (ISO/IEC 21031:2024), to the citizen portal borger.dk and the national Digital Post system. (In Danish.)",
+        hold: "Date and SCI scope not yet verified: the PDF filename contains 09022026, and digst.dk could not be reached to check publication versus revision date.",
+        evidence: E.adoption,
         sources: src("https://digst.dk/media/jx3jfsg1/rapport-beregning-af-it-loesningers-klimaaftryk-et-groennere-borgerdk-og-digital-post-09022026.pdf"),
       },
       {
         date: "Nov 2025",
-        title: "Government climate footprint model uses ISO/IEC 21031",
-        description: "The Danish Agency for Digital Government’s guidance makes SCI (ISO/IEC 21031:2024) the method for allocating an IT solution’s share of the hardware it runs on, which drives its share of energy use and embodied emissions. (In Danish.)",
+        title: "Climate footprint methodology incorporates SCI",
+        description: "The Danish Agency for Digital Government’s guidance uses SCI (ISO/IEC 21031:2024) to determine an IT solution’s share of time and resources on the IT equipment it runs on, which sets its share of energy use and embodied emissions. (In Danish.)",
         quote: {
           text: "Hertil anvendes standarden Software Carbon Intensity (SCI) specification ISO 21031:2024",
-          translation: "For this, the SCI specification ISO 21031:2024 is used.",
+          translation: "For this, the standard Software Carbon Intensity (SCI) specification ISO 21031:2024 is used.",
         },
-        label: L.adoption,
+        evidence: E.adoption,
         sources: src("https://digst.dk/media/jibl55tb/hent-vejledning-til-anvendelse-af-model-for-beregning-af-it-loesningers-klimaaftryk.pdf"),
       },
       {
         date: "Dec 2026",
         title: "Denmark’s national broadcaster joins GSF",
         description: "DR (Danmarks Radio), Denmark’s public service broadcaster, has joined the Green Software Foundation as a member.",
-        label: L.member,
-        sourcePending: true,
+        evidence: E.member,
       },
     ],
   },
   {
     id: "united-kingdom",
     name: "United Kingdom",
-    intro: "<strong>Defra</strong> names SCI as its recommended methodology for digital sustainability metrics, and GSF training and standards are referenced across UK public-sector strategy and policy.",
+    intro: "<strong>Defra</strong> recommends SCI in its digital sustainability metrics guidance, while GSF training and standards are referenced in UK public-sector strategies, policies and initiatives.",
     columns: 3,
     items: [
       {
         date: "Current guidance",
-        title: "Defra names SCI as its recommended methodology",
-        description: "Defra’s sustainability metrics guidance for service teams names SCI (ISO/IEC 21031) as the recommended methodology, starting with cloud, SaaS and managed services, and includes carbon per user transaction among its metrics.",
-        caveat: "Defra guidance, not a government-wide requirement.",
-        label: L.adoption,
+        title: "Defra recommends SCI to its service teams",
+        description: "Defra’s technical guidance on sustainability metrics recommends that its service teams use SCI (ISO/IEC 21031:2024), starting with cloud, SaaS and managed services, and includes carbon per user transaction among its metrics.",
+        evidence: E.adoption,
         sources: src("https://digital.defra.gov.uk/sustainability/metrics"),
       },
       {
         date: "2025",
         title: "GSF training in Defra’s sustainability strategy",
         description: "Defra’s Digital Sustainability Strategy 2025–2030 calls for relevant technical and product roles to complete the Green Software Foundation course.",
-        label: L.gsfRef,
+        evidence: E.gsfRef,
         sources: src("https://www.gov.uk/government/publications/defra-digital-sustainability-strategy-2025-to-2030/defra-digital-sustainability-strategy-2025-to-2030"),
       },
       {
         date: "Oct 2025",
         title: "Member of the Government Digital Sustainability Alliance",
-        description: "GSF is listed as a member of the Defra-led alliance.",
-        label: L.gsfRef,
+        description: "GSF is listed as a member of the Defra-led Government Digital Sustainability Alliance.",
+        evidence: E.gsfRef,
         sources: src("https://www.gov.uk/government/groups/government-digital-sustainability-alliance-gdsa"),
       },
       {
         date: "Apr 2026",
         title: "Sustainability in Defra service assessments",
-        description: "Defra introduced a fifteenth sustainability point for its service assessments. Services now receive a red, amber or green sustainability rating at assessment, based on the Greener Service Principles and Defra’s metrics guidance.",
-        caveat: "A Defra initiative, not a government-wide change to the GDS Service Standard.",
-        label: L.context,
+        description: "Defra introduced a fifteenth, sustainability point for its own service assessments. Defra services receive a red, amber or green sustainability rating at assessment, based on the Greener Service Principles and Defra’s metrics guidance.",
+        evidence: E.context,
         sources: [
           { href: "https://defradigital.blog.gov.uk/2026/04/21/making-digital-services-more-sustainable-introducing-a-15th-service-standard-point/" },
           { href: "https://digital.defra.gov.uk/sustainability/process", text: "Assessment process" },
@@ -191,16 +176,16 @@ const sections = [
       {
         date: "May 2026",
         title: "Local council cites SCI in AI policy",
-        description: "Fylde Council referenced the Green Software Foundation’s Software Carbon Intensity specification in its official Artificial Intelligence Policy.",
-        label: L.sciRef,
+        description: "Fylde Council’s Artificial Intelligence Policy references the Green Software Foundation’s Software Carbon Intensity specification.",
+        evidence: E.sciRef,
         sources: src("https://new.fylde.gov.uk/artificial-intelligence-policies/"),
       },
       {
         date: "Ongoing",
         title: "SCI referenced in a G-Cloud supplier listing",
-        description: "A supplier on the UK government’s G-Cloud marketplace describes carbon emissions calculation based on SCI.",
-        caveat: "A supplier offering, not a government procurement requirement.",
-        label: L.context,
+        description: "A supplier on the UK government’s G-Cloud marketplace references SCI in its carbon measurement offering.",
+        caveat: "A supplier listing, not a government procurement requirement.",
+        evidence: E.context,
         sources: src("https://www.applytosupply.digitalmarketplace.service.gov.uk/g-cloud/services/187227853814780"),
       },
     ],
@@ -214,64 +199,65 @@ const sections = [
       {
         date: "Nov 2025",
         title: "Green software assessment handbook",
-        description: "The Ministry of Digital Affairs’ reference handbook discusses green software assessment and SCI. (In Chinese.)",
-        label: L.adoption,
+        description: "The Ministry of Digital Affairs’ reference handbook on green software assessment references SCI. (In Chinese.)",
+        evidence: E.adoption,
         sources: src("https://greenweb.moda.gov.tw/green-software-handbook-20251121-v1.pdf"),
       },
       {
         date: "Nov 2025",
         title: "Proposed voluntary green software label",
-        description: "The Ministry of Digital Affairs presented the proposed framework and implementation strategy for a voluntary green software label at its 25 November 2025 showcase. (In Chinese.)",
-        label: L.sciRef,
+        description: "At its 25 November 2025 showcase, the Ministry of Digital Affairs presented a proposed framework and implementation strategy for a voluntary green software label, referencing ISO/IEC 21031:2024. (In Chinese.)",
+        evidence: E.sciRef,
         sources: src("https://greenweb.moda.gov.tw/news/71"),
       },
       {
         date: "Apr 2026",
         title: "Ministry of Digital Affairs sets out plans for a green software label",
         description: "At iThome’s Digital Sustainability Summit, Chuang Ying-chih, head of the Ministry of Digital Affairs’ international affairs department, said the ministry is studying a voluntary green software label with a grading scheme, aligned with international standards, and that future system design “must look at carbon emissions, not just performance”. (In Chinese.)",
-        label: L.context,
+        evidence: E.context,
+        hold: "Media-sourced (iThome). Replace with an official MODA source for the same milestone before publishing.",
         sources: src("https://www.ithome.com.tw/news/174994"),
       },
       {
         date: "Jul 2026",
         title: "Voluntary green software pilot expanded",
-        description: "The Ministry of Digital Affairs approved the inclusion of all applicant companies and products in the pilot’s software carbon measurement support on 30 July 2026. (In Chinese.)",
-        label: L.adoption,
+        description: "On 30 July 2026 the Ministry of Digital Affairs approved all applicant companies and products for the pilot’s software carbon measurement support. (In Chinese.)",
+        evidence: E.adoption,
         sources: src("https://greenweb.moda.gov.tw/news/76"),
       },
       {
         date: "Nov 2026",
         title: "Government-led pilot and manifesto",
-        description: "The Ministry of Digital Affairs showcased the results of its first Voluntary Green Software Pilot Program on 17 November 2026, featuring nine companies and 18 software products. The programme supported software carbon measurement using SCI. The ministry, TISSA and TIER also released the Green Software Manifesto, witnessed by GSF. A voluntary labelling mechanism is planned.",
-        label: L.adoption,
+        description: "On 17 November 2026 the Ministry of Digital Affairs showcased the results of its first Green Software Pilot Program: nine companies and 18 software products, supported to measure software carbon emissions using SCI. The ministry, TISSA and TIER also released the Green Software Manifesto, witnessed by GSF. The ministry plans a voluntary labelling mechanism as a next step.",
+        evidence: E.adoption,
         sources: src("https://moda.gov.tw/en/press/press-releases/21474"),
       },
       {
         date: "Dec 2026",
-        title: "GSF and members begin work on an international green software label",
-        description: "Building on Taiwan’s voluntary green software pilot and the Green Software Manifesto, GSF is working with its members to start an international green software label.",
-        label: L.initiative,
-        sourcePending: true,
+        title: "GSF explores an international green software labelling framework",
+        description: "Drawing on experience from green software measurement initiatives, including Taiwan’s voluntary pilot programme, GSF is exploring opportunities with its members to develop an international green software labelling framework.",
+        evidence: E.initiative,
+        hold: "Awaiting GSF approval for public disclosure of the labelling work.",
       },
     ],
   },
   {
     id: "g7",
     name: "G7",
-    intro: "SCI for AI is included in the French <strong>G7</strong> Presidency’s overview of voluntary AI measurement initiatives.",
+    intro: "Software Carbon Intensity for AI (SCI for AI) is included in the French <strong>G7</strong> Presidency’s overview of voluntary AI measurement initiatives.",
     items: [
       {
         date: "May 2026",
         title: "G7 ministerial declaration addresses digital sustainability",
         description: "G7 digital and technology ministers meeting in Paris addressed the environmental impact of digital technologies.",
-        label: L.context,
+        evidence: E.context,
         sources: src("https://www.gov.uk/government/publications/g7-digital-and-technology-ministerial-declaration-29-may-2026/g7-digital-and-technology-ministerial-declaration-29-may-2026"),
       },
       {
-        date: "2026",
+        date: "May 2026",
         title: "SCI for AI included in the G7 Presidency’s measurement overview",
-        description: "The French G7 Presidency identifies GSF’s SCI for AI specification among voluntary initiatives for measuring, monitoring and reporting AI model energy and resource requirements.",
-        label: L.sciRef,
+        description: "The French G7 Presidency’s overview of voluntary initiatives for measuring, monitoring and reporting the energy and resource requirements of AI models includes GSF’s Software Carbon Intensity for AI (SCI for AI) specification.",
+        evidence: E.sciRef,
         sources: src("https://www.entreprises.gouv.fr/files/files/Actualites/2026/g7/overview-measurement-monitoring-energy-resource-ai-models.pdf"),
       },
     ],
@@ -279,13 +265,13 @@ const sections = [
   {
     id: "international-organisations",
     name: "World Bank",
-    intro: "<strong>World Bank</strong> GovTech cites GSF in its guidance on green digital government.",
+    intro: "The <strong>World Bank</strong>’s GovTech blog highlights GSF’s work on green software standards and best practices.",
     items: [
       {
         date: "Jun 2023",
-        title: "World Bank GovTech guidance cites GSF",
-        description: "A World Bank GovTech specialist cites GSF as the industry body developing green software standards and best practices, in guidance for governments on cutting IT energy use.",
-        label: L.gsfRef,
+        title: "World Bank GovTech article references GSF",
+        description: "A World Bank GovTech blog article on reducing public-sector IT energy consumption highlights GSF’s role in developing green software standards and best practices.",
+        evidence: E.gsfRef,
         sources: src("https://blogs.worldbank.org/en/governance/five-green-digital-solutions-reduce-govtech-energy-consumption"),
       },
     ],
@@ -299,65 +285,66 @@ const sections = [
         date: "Apr 2024",
         title: "GSF referenced in JRC guidance",
         description: "The Joint Research Centre’s best practice guidelines for data centre energy efficiency reference GSF.",
-        label: L.gsfRef,
+        evidence: E.gsfRef,
         sources: src("https://e3p.jrc.ec.europa.eu/sites/default/files/2024-04/JRC136986_2024_best_practice_guidelines.pdf"),
       },
       {
         date: "Apr 2025",
         title: "GSF participates in BEREC’s ecodesign workshop",
         description: "BEREC’s workshop summary records GSF’s presentation on software sustainability measurement, including SCI.",
-        label: L.bothRef,
+        evidence: E.bothRef,
         sources: src("https://www.berec.europa.eu/system/files/2025-10/BoR%20%2825%29%20130_BEREC%20Summary%20Report%20on%20external%20workshop%20on%20digital%20services%E2%80%99%20ecodesign%20for%20greener%20networks%20and%20ICTs.pdf"),
       },
       {
         date: "Ongoing",
         title: "SCI referenced in European research",
-        description: "The EXIGENCE project’s Green ICT Digest includes ISO/IEC 21031 in its overview of international standards.",
-        label: L.sciRef,
+        description: "The EU-funded EXIGENCE research project’s Green ICT Digest includes ISO/IEC 21031:2024 in its overview of international standards.",
+        evidence: E.sciRef,
         sources: src("https://projectexigence.eu/green-ict-digest/iso/"),
       },
       {
         date: "Dec 2026",
-        title: "Contribution to BEREC’s sustainable AI research",
-        description: "GSF provided expert input on SCI and SCI for AI for BEREC’s planned report on Sustainable AI for Greener Digital Infrastructures. The report is awaited.",
-        label: L.gsfRef,
-        sources: src("https://www.berec.europa.eu/en/working-groups/sustainability", "BEREC Sustainability Working Group"),
-        current: true,
+        title: "GSF standards referenced in BEREC’s draft sustainable AI report",
+        description: "BEREC’s draft report on Sustainable AI for Greener Digital Infrastructures, published for public consultation until 29 January 2027, references SCI (ISO/IEC 21031:2024) and SCI for AI. GSF contributed expert input to the report, which includes an interview with GSF.",
+        evidence: E.bothRef,
+        sources: [
+          { href: "https://www.berec.europa.eu/en/all-documents/berec/reports/draft-berec-report-on-sustainable-ai-for-greener-digital-infrastructures-understanding-the-environmental-implications-of-ai-in-the-telecoms-and-ict-sector", text: "Draft report" },
+          { href: "https://www.berec.europa.eu/en/public-consultations-calls-for-inputs/public-consultation-on-the-draft-berec-report-on-sustainable-ai-for-greener-digital-infrastructures-understanding-the-environmental-implications-of-ai-in-the-telecoms-and-ict-sector", text: "Consultation" },
+        ],
       },
     ],
   },
   {
     id: "germany",
     name: "Germany",
-    intro: "The criteria for <strong>Blue Angel</strong>, Germany’s federal ecolabel for software, name GSF, and<br /><strong>German Environment Agency</strong> publications and training reference GSF’s work.",
+    intro: "Germany’s <strong>Blue Angel</strong> software ecolabel criteria document and <strong>Federal Environment Agency</strong> publications reference the Green Software Foundation and its work on software sustainability.",
     items: [
       {
         date: "Mar 2024",
-        title: "Agency auditor training references GSF",
-        description: "The German Environment Agency’s training for Blue Angel software auditors presents GSF among the initiatives that go beyond the ecolabel. (In German.)",
-        label: L.gsfRef,
+        title: "Auditor training references GSF",
+        description: "The Federal Environment Agency’s training for Blue Angel software auditors references GSF among initiatives beyond the ecolabel. (In German.)",
+        evidence: E.gsfRef,
         sources: src("https://umweltbundesamt.de/sites/default/files/medien/4788/dokumente/auditorenschulung_240305.pdf"),
       },
       {
         date: "Jun 2024",
-        title: "Federal ecolabel criteria name GSF",
-        description: "The Blue Angel criteria for software, issued with the German Environment Agency, list GSF among the initiatives raising awareness of software’s environmental impact. The agency’s 2023 guide to public software procurement builds on these criteria.",
-        label: L.gsfRef,
+        title: "Ecolabel criteria document references GSF",
+        description: "The Blue Angel criteria document for software products references GSF among initiatives raising awareness of software’s environmental impact.",
+        evidence: E.gsfRef,
         sources: src("https://produktinfo.blauer-engel.de/uploads/criteriafile/en/171/DE-UZ%20215-202406-en-Criteria-V4.pdf"),
       },
       {
         date: "2025",
         title: "GSF referenced in Blue Angel background research",
-        description: "A report by Germany’s Federal Environment Agency references GSF in its discussion of software sustainability initiatives. (In German.)",
-        label: L.gsfRef,
+        description: "A Federal Environment Agency report references GSF in its discussion of software sustainability initiatives. (In German.)",
+        evidence: E.gsfRef,
         sources: src("https://www.umweltbundesamt.de/system/files/medien/11850/publikationen/157_2025_texte.pdf"),
       },
       {
         date: "Jun 2025",
         title: "Blue Angel software awards",
-        description: "The ministry announced ecolabel awards for Nextcloud Server and the Green Metrics Tool. (In German.)",
-        caveat: "This is a related software sustainability initiative, not an adoption of GSF standards.",
-        label: L.context,
+        description: "Germany’s federal environment ministry announced Blue Angel ecolabel awards for resource- and energy-efficient software, including Nextcloud Server and the Green Metrics Tool. (In German.)",
+        evidence: E.context,
         sources: src("https://www.bundesumweltministerium.de/pressemitteilung/blauer-engel-fuer-ressourcen-und-energieeffiziente-cloud-software-vergeben"),
       },
     ],
@@ -365,50 +352,48 @@ const sections = [
   {
     id: "netherlands",
     name: "Netherlands",
-    intro: "The <strong>Netherlands Enterprise Agency</strong> lists GSF as a resource on sustainable digitalisation, <strong>TNO</strong>, the national applied research organisation, cites SCI, and the <strong>Municipality of Amsterdam</strong> is a GSF member.",
+    intro: "The <strong>Netherlands Enterprise Agency</strong> identifies GSF as a resource for sustainable digitalisation, while the national applied research organisation <strong>TNO</strong> references SCI in its research. The <strong>Municipality of Amsterdam</strong> is also a GSF member.",
     items: [
       {
         date: "Jun 2025",
-        title: "National research organisation cites SCI",
-        description: "TNO, the Dutch statutory applied research organisation, describes AWS and Accenture using SCI for consistent measurement of software emissions in its Green IT Value Case.",
-        label: L.sciRef,
+        title: "National research organisation references SCI",
+        description: "TNO’s Green IT Value Case references SCI, citing AWS and Accenture as examples of organisations using it for consistent measurement of software emissions.",
+        evidence: E.sciRef,
         sources: src("https://www.tno.nl/en/newsroom/insights/2025/06/green-value-case-concrete-steps-towards/"),
       },
       {
         date: "Ongoing",
-        title: "Government agency lists GSF as a resource",
+        title: "Government agency identifies GSF as a resource",
         description: "The Netherlands Enterprise Agency’s sustainable digitalisation portal lists GSF among international organisations working to reduce software’s footprint, alongside ITU Green Digital Action. (In Dutch.)",
-        label: L.gsfRef,
+        evidence: E.gsfRef,
         sources: src("https://www.rvo.nl/onderwerpen/duurzame-digitalisering/duurzame-digitalisering-de-praktijk"),
       },
       {
         date: "Dec 2026",
         title: "Municipality of Amsterdam joins GSF",
-        description: "The City of Amsterdam has joined the Green Software Foundation as a member.",
-        label: L.member,
-        sourcePending: true,
+        description: "The Municipality of Amsterdam has joined the Green Software Foundation as a member.",
+        evidence: E.member,
       },
     ],
   },
   {
     id: "united-states",
     name: "United States",
-    intro: "GSF endorsed the <strong>AI Environmental Impacts Act</strong>, federal legislation on measuring AI’s environmental impact, and GSF standards appear in the <strong>GovAI Coalition</strong>’s public-sector AI procurement guidance.",
+    intro: "GSF has contributed to discussions on AI environmental impact measurement in the United States, including proposed federal legislation, and GSF resources appear in a public-sector AI procurement handbook from <strong>Data &amp; Society</strong> and the <strong>GovAI Coalition</strong>.",
     items: [
       {
         date: "Feb 2024",
-        title: "GSF named as endorser of the AI Environmental Impacts Act",
-        description: "The Senate press release introducing the bill, which would have NIST develop standards for measuring AI’s environmental impacts, lists GSF among its endorsing organisations.",
-        caveat: "The bill was introduced, not enacted.",
-        label: L.gsfRef,
+        title: "GSF supports proposed AI environmental impact legislation",
+        description: "GSF was listed among the supporting organisations when the AI Environmental Impacts Act of 2024 was introduced. The proposed legislation called for the development of standards for measuring AI’s environmental impacts.",
+        caveat: "The bill was introduced in the 118th Congress and was not enacted.",
+        evidence: E.gsfRef,
         sources: src("https://www.markey.senate.gov/news/press-releases/markey-heinrich-eshoo-beyer-introduce-legislation-to-investigate-measure-environmental-impacts-of-artificial-intelligence"),
       },
       {
         date: "Jun 2026",
-        title: "Handbook on sustainable public-sector AI procurement",
-        description: "Data & Society and the GovAI Coalition developed guidance for public-sector AI buyers.",
-        caveat: "The handbook is a resource for agencies, not a government procurement mandate.",
-        label: L.gsfRef,
+        title: "Public-sector AI procurement handbook references SCI for AI",
+        description: "Data & Society and the GovAI Coalition’s handbook for public-sector AI buyers lists GSF’s Software Carbon Intensity (SCI) for AI score as a way to assess the carbon emissions of a model’s training and operation, and features GSF in a resource spotlight.",
+        evidence: E.gsfRef,
         sources: src("https://datasociety.net/wp-content/uploads/2026/06/AI-Procurement-Handbook-layout-R8-180626-1.pdf"),
       },
     ],
@@ -416,14 +401,14 @@ const sections = [
   {
     id: "south-korea",
     name: "South Korea",
-    intro: "Korea’s government-funded <strong>Software Policy and Research Institute (SPRi)</strong> recommends considering SCI information in public software projects.",
+    intro: "South Korea’s <strong>Software Policy and Research Institute (SPRi)</strong> recommends considering the use of SCI information in public software projects.",
     items: [
       {
         date: "Jul 2024",
         title: "Policy institute recommends considering SCI in public software projects",
-        description: "The Software Policy and Research Institute (SPRi) explains SCI and its ISO adoption, and on page 25 recommends that Korea consider asking large software firms and public software project participants to provide SCI information. (In Korean.)",
-        caveat: "A policy recommendation, not an adopted requirement.",
-        label: L.sciRef,
+        description: "SPRi’s policy research report explains SCI (ISO/IEC 21031:2024) and, on page 24, suggests that Korea could consider requiring major software companies and participants in public software projects to provide SCI information. (In Korean.)",
+        caveat: "A policy research recommendation, not an adopted requirement.",
+        evidence: E.sciRef,
         sources: src("https://www.spri.kr/download/23508"),
       },
     ],
@@ -436,8 +421,8 @@ const sections = [
       {
         date: "May 2026",
         title: "SCI referenced in financial sector guidance",
-        description: "The French Asset Management Association (AFG), a professional body working closely with French and European financial regulators, recommends that asset management firms request a Software Carbon Intensity (SCI) score or an environmental impact report from software suppliers. (In French.)",
-        label: L.commentary,
+        description: "The French Asset Management Association (AFG), a professional association representing the asset management industry, recommends that firms request a Software Carbon Intensity (SCI) score or an environmental impact report from software suppliers. (In French.)",
+        evidence: E.industry,
         sources: src("https://www.afg.asso.fr/app/uploads/2026/05/Fiche-7-Choisir-des-logiciels-sobres-et-optimises_mai2026.pdf", "View AFG guidance"),
       },
     ],
@@ -451,8 +436,8 @@ const sections = [
         date: "Nov 2026",
         title: "The Norwegian Environment Agency joins GSF as a General member",
         description: "The agency operates under Norway’s Ministry of Climate and Environment, with responsibilities spanning greenhouse gas emissions reduction, nature management and pollution prevention.",
-        label: L.member,
-        sources: src("https://www.environmentagency.no/", "About the agency"),
+        evidence: E.member,
+        sources: src("https://www.environmentagency.no/norwegian-environment-agency/about-us/", "About the agency"),
       },
     ],
   },
@@ -472,9 +457,12 @@ for (const section of sections) {
   else if (section.id === pair[0]) rows.push(pair.map(id => sections.find(s => s.id === id)!));
 }
 
-// Every item is a documented event unless marked current.
+// Every item is a documented event unless marked current. Held items are
+// dropped from production builds; in dev they show with their reason.
 const withState = (items: any[]) =>
-  items.map(item => ({ completed: !item.current, ...item }));
+  items
+    .filter(item => isDev || !item.hold)
+    .map(item => ({ completed: !item.current && !item.hold, ...item, devNote: item.hold && `Held from production: ${item.hold}` }));
 ---
 
 <Layout
@@ -507,9 +495,8 @@ const withState = (items: any[]) =>
   />
 
   <StandardsBodies
-    heading="Where *ISO/IEC 21031:2024* is catalogued"
-    subheading="SCI, Software Carbon Intensity"
-    body="SCI is published by ISO and IEC as the international standard ISO/IEC 21031:2024. Being catalogued means a standards body lists it in its official catalogue, so governments and organisations in that country can find, cite and reference it in policy and procurement, like any other recognised standard."
+    heading="SCI: An *international standard*"
+    body="The Software Carbon Intensity (SCI) specification is published as ISO/IEC 21031:2024, providing a consistent methodology for measuring the carbon intensity of software systems. The standard is listed in international and national standards catalogues, providing a common reference for governments, industry and other organisations."
     bodies={standardsBodies}
   />
 
@@ -571,7 +558,7 @@ const withState = (items: any[]) =>
 
   <CTABanner
     heading="Government membership"
-    body="Government organisations are eligible for free General membership of the Green Software Foundation. GSF is a non-profit, vendor-neutral foundation under the Linux Foundation. Its standards are ratified by consensus, and SCI is published as ISO/IEC 21031:2024."
+    body="Government organisations are eligible for free General membership of the Green Software Foundation. As a non-profit, vendor-neutral foundation hosted by the Linux Foundation, GSF brings together governments, industry and researchers to advance open standards, share knowledge and support the practical implementation of sustainable software and AI. Explore how your organisation can participate."
     ctaText="Enquire about government membership"
     ctaHref="/membership/enquire/"
   />
