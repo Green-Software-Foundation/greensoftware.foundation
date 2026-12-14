@@ -1,6 +1,7 @@
 ---
 import Layout from "@/layouts/showcase.astro";
 import { navItems } from "@/lib/nav-items";
+import { governmentAnchor } from "@/lib/map-governments";
 
 import Navbar from "@/components/navbar.astro";
 import Breadcrumb from "@/components/breadcrumb.astro";
@@ -226,6 +227,7 @@ const journeys = sorted.filter((gov) => gov.items.length > 1);
 const singles = sorted.filter((gov) => gov.items.length === 1);
 
 const singleCards = singles.map((gov) => ({
+  id: governmentAnchor(gov.name),
   label: gov.items[0].date,
   title: gov.name,
   bodyHtml: gov.items[0].description,
@@ -266,6 +268,7 @@ const singlesBg = journeys.length % 2 === 0 ? "bg-white" : "bg-accent-lightest-2
 
   {journeys.map((gov, i) => (
     <Timeline
+      id={governmentAnchor(gov.name)}
       heading={`*${gov.name}*`}
       body={gov.summary}
       items={gov.items}

@@ -46,6 +46,8 @@ Sorted with Executive Director first, then alphabetical. Displayed in a 3-column
 
 Displayed as a table sorted by company name. Shows: Organisation, Lead name, Title, LinkedIn link. Only leads with a `company` value are shown.
 
+**Anchors:** the first row for each organisation has the id `org-<slug>` (from `orgAnchor()` in `src/lib/utils.ts`, e.g. `/governance/#org-ntt-data`). The homepage "International collaboration" map links member pop-ups here, and the linked row is highlighted (`:target` style at the bottom of `governance.astro`).
+
 **Notion pipeline:** Queries Subscriptions where `Role for Subscription` = "Organization Lead" and Status = Active. Resolves company via the Member relation.
 
 ## Static Elements

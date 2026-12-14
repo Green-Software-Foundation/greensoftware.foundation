@@ -26,6 +26,8 @@ interface Props {
   items: TimelineItem[];
   /** Background class */
   bgClass?: string;
+  /** Optional anchor id for the section (e.g. so other pages can link to it) */
+  id?: string;
 }
 
 const {
@@ -33,6 +35,7 @@ const {
   body,
   items = [],
   bgClass = "bg-white",
+  id,
 } = Astro.props;
 
 const headingParts = heading.split(/(\*[^*]+\*)/g).filter(Boolean).map(part => {
@@ -66,7 +69,7 @@ const colSpan = items.length <= 7 ? items.length : 7;
 const gridClass = gridColsMap[colSpan] || "md:grid-cols-5";
 ---
 
-<section class={`py-12 md:py-18 lg:py-20 ${bgClass}`}>
+<section id={id} class={`scroll-mt-20 py-12 md:py-18 lg:py-20 ${bgClass}`}>
   <div class="container">
     <div class="mx-auto max-w-3xl">
       {heading && (

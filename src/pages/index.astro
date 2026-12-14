@@ -16,6 +16,7 @@ import FeatureGrid from "@/components/feature-grid.astro";
 import CardGrid from "@/components/card-grid.astro";
 import StatsGrid from "@/components/stats-grid.astro";
 import CommunityReach from "@/components/community-reach.astro";
+import { buildReachMap } from "@/lib/reach-map";
 import ArticleCarousel from "@/components/article-carousel.astro";
 import ResourceCards from "@/components/resource-cards.astro";
 import CTABanner from "@/components/cta-banner.astro";
@@ -118,6 +119,38 @@ const featuredArticles = allArticles
     }}
   />
 
+  <!-- Government engagement — CTACard banner linking to /government/ -->
+  <CTACard
+    heading="Governments & *GSF standards*"
+    body="Governments, public sector organizations and international institutions are referencing, exploring and applying GSF standards to advance digital sustainability — across policy and industry guidance, research, capacity building, measurement and pilot programs around the world"
+    ctaText="Explore government activity"
+    ctaHref="/government/"
+    imageSrc="/assets/government-hero.webp"
+    imageAlt="A globe labelled ISO/IEC 21031 connected to a government building, a certification rosette, a university and policy documents"
+    reversed
+    flushTop
+  />
+
+  <!-- Section 10: Community & Reach -->
+  <CommunityReach
+    heading="International *collaboration*"
+    body="Practitioners, organizations, and governments around the world working together to make software, hardware, and AI more sustainable, from silicon to screen"
+    imageSrc="/assets/world-map-base.svg"
+    imageAlt="World map of Green Software Foundation meetup locations"
+    map={buildReachMap()}
+    stats={[
+      { value: "145,000+", label: "Green Software Practitioner course completions", ctaText: "Take the course", ctaHref: "https://learn.greensoftware.foundation" },
+      // 13,839 per GSF (LinkedIn page), 2026-12-10
+      { value: "13,800+", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
+      // 13,714 on meetup.com/pro/gsf, checked 2026-12-09
+      { value: "13,700+", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
+      { value: "450,000", label: "Podcast downloads", ctaText: "Listen now", ctaHref: "https://podcast.greensoftware.foundation" },
+      { value: "7,800+", label: "Newsletter subscribers", ctaText: "Subscribe", ctaHref: "/newsletter/" },
+    ]}
+  />
+
+  <!-- Lower page: tighter spacing between same-coloured sections (see style below) -->
+  <div class="home-tight">
   <!-- Section 4: Organizational Upskilling -->
   <TabbedSection
     badge="ORGANIZATIONAL UPSKILLING"
@@ -149,17 +182,6 @@ const featuredArticles = allArticles
       { value: "solution", heading: "Solution", description: "The Software Carbon Intensity standard (SCI), an ISO-certified metric that lets teams set targets engineers can actually act on. Not an aggregate total. A rate teams can own and reduce" },
       { value: "impact", heading: "Impact", description: "Became ISO 21031:2024 in under three years. Seven independent implementations published across banking, consulting, and infrastructure" },
     ]}
-  />
-
-  <!-- Government engagement — CTACard banner linking to /government/ -->
-  <CTACard
-    heading="Governments & *GSF standards*"
-    body="Governments, public sector organizations and international institutions are referencing, exploring and applying GSF standards to advance digital sustainability — across policy and industry guidance, research, capacity building, measurement and pilot programs around the world"
-    ctaText="Explore government activity"
-    ctaHref="/government/"
-    imageSrc="/assets/government-hero.webp"
-    imageAlt="A globe labelled ISO/IEC 21031 connected to a government building, a certification rosette, a university and policy documents"
-    reversed
   />
 
   <!-- Section 6: Pilots to Implementation -->
@@ -221,23 +243,6 @@ const featuredArticles = allArticles
     imageAlt="Discussion illustration"
   />
 
-  <!-- Section 10: Community & Reach -->
-  <CommunityReach
-    heading="Our *Reach*"
-    body="A global community of practitioners, leaders, and organizations driving sustainable software forward"
-    imageSrc="/assets/world-map.webp"
-    imageAlt="Global meetup locations"
-    stats={[
-      { value: "145,000+", label: "Green Software Practitioner course completions", ctaText: "Take the course", ctaHref: "https://learn.greensoftware.foundation" },
-      { value: "12,000", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
-      { value: "12,000", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
-      { value: "450,000", label: "Podcast downloads", ctaText: "Listen now", ctaHref: "https://podcast.greensoftware.foundation" },
-      { value: "7,800+", label: "Newsletter subscribers", ctaText: "Subscribe", ctaHref: "/newsletter/" },
-    ]}
-    ctaText="Learn more about our community"
-    ctaHref="/community/"
-  />
-
   <!-- Section 11: What We Do -->
   <FeatureGrid
     heading="What we *do*"
@@ -282,5 +287,33 @@ const featuredArticles = allArticles
     ctaHref="/membership/"
   />
 
+  </div>
+
   <Footer />
 </Layout>
+
+<style is:global>
+  /* Lower homepage: when two sections share the cream background, the second one
+     drops its top padding, so the gap between them is one section padding rather
+     than two (the same treatment as the government banner, via CTACard flushTop). */
+  .home-tight > section.bg-accent-lightest-2 + section.bg-accent-lightest-2 {
+    padding-top: 0;
+  }
+  /* ~10% less air: section padding 80→72px (desktop), 64→56 (tablet), 48→40 (mobile),
+     and the dark story cards' inner padding 64→56 / 48→44 / 32→28 */
+  .home-tight > section { padding-bottom: 2.5rem; }
+  .home-tight > section:first-child { padding-top: 2.5rem; }
+  .home-tight .rounded-2xl.bg-primary-dark { padding-block: 1.75rem; }
+  @media (min-width: 768px) {
+    .home-tight > section { padding-bottom: 3.5rem; }
+    .home-tight > section:first-child { padding-top: 3.5rem; }
+    .home-tight .rounded-2xl.bg-primary-dark { padding-block: 2.75rem; }
+  }
+  @media (min-width: 1024px) {
+    .home-tight > section { padding-bottom: 4.5rem; }
+    .home-tight > section:first-child { padding-top: 4.5rem; }
+    .home-tight .rounded-2xl.bg-primary-dark { padding-block: 3.5rem; }
+  }
+  /* the final dark call-to-action banner keeps its own padding */
+  .home-tight > section:last-child:not(.bg-accent-lightest-2) { padding-block: revert-layer; }
+</style>

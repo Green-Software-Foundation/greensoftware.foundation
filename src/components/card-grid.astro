@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import Image from "@/components/image.astro";
 
 interface CardItem {
+  /** Optional anchor id for the card (e.g. so other pages can link to it) */
+  id?: string;
   icon?: string;
   /** Card image shown at the top */
   imageSrc?: string;
@@ -91,8 +93,8 @@ const hasAccentSyntax = headingParts.some(p => p.accent);
     )}
     <div class={`relative z-10 grid gap-4 lg:gap-6 ${columnClasses[columns]}`}>
       {cards.map((card) => (
-        <div data-tags={card.tags ? card.tags.join(" ") : undefined} class:list={[
-          "flex flex-col rounded-xl shadow-sm overflow-hidden",
+        <div id={card.id} data-tags={card.tags ? card.tags.join(" ") : undefined} class:list={[
+          "flex flex-col rounded-xl shadow-sm overflow-hidden scroll-mt-28",
           card.featured ? "bg-primary-darker text-white" : "border bg-white",
         ]}>
           {card.imageSrc && (

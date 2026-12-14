@@ -31,6 +31,10 @@ Deliberately **not** included: endorsement or superlative language, GSF-owned li
 
 Everything is **static**. Content lives in the `governments` array in the page frontmatter and renders through `Timeline`, `CardGrid` and `CTABanner`. Nothing comes from Notion or content collections. A small `link()` helper builds the source links inside descriptions (both components render them with `set:html`).
 
+## Anchors (linked from the homepage map)
+
+Each government's section has an anchor `#gov-<slug>` (e.g. `/government/#gov-united-kingdom`), made by `governmentAnchor()` in `src/lib/map-governments.ts`: on the Timeline `<section>` for journeys and on the card for single-milestone bodies. The homepage "International collaboration" map links to these. If you add or rename a government, update `src/lib/map-governments.ts` too (the name must match, and add the pin's city and coordinates).
+
 ## Adding a milestone or a government body
 
 Keep milestones chronological, with a date label the source can defend (a year, "2024–25" or "Ongoing" — do not invent dates). Mark documented events `completed: true`; mark an announced upcoming item `current: true` (pulsing dot). Prefer a **primary government or official third-party source**; write the claim at the strength of the source, and if the link does not itself document the claim (a GSF-confirmed fact), record that caveat in this doc — not in the public milestone text. Add a reader-facing qualifier wherever a reference could be misread as adoption or a mandate. A new body gets an `order` value ranking its first engagement date against the others (renumber as needed). One milestone → it appears in the cards; two or more → it becomes a timeline. The Timeline grid caps at 7 columns, so split or merge milestones if a journey exceeds 7.
