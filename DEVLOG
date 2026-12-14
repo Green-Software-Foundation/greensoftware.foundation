@@ -1,5 +1,14 @@
 # Development Log — GSF Website
 
+## 2026-12-14 - Homepage: Less Negative Space Below the Map
+
+- The lower homepage felt long and airy. Its cream sections each had 80px of padding top and bottom, so neighbouring sections were 160px apart. Now (homepage only, via a `home-tight` wrapper and a page-level style in `index.astro`):
+  - Same-coloured neighbours drop the second section's top padding, the same idea as `flushTop` on the government banner.
+  - Section padding 80→72px desktop, 64→56 tablet, 48→40 mobile.
+  - Dark story card inner padding 64→56 / 48→44 / 32→28.
+  - The final dark "Discuss your challenges" banner is unchanged.
+- About 800px less on desktop, ~11% of the lower page. Checked that the style only ships with the homepage, not other pages using the same components.
+
 ## 2026-12-14 - Homepage: Government Banner and Map Moved Up
 
 - Even spacing around the government banner: it follows a section with the same cream background, so both sections' padding added up and the gap above was twice the gap below. `CTACard` has a new optional `flushTop` prop (drops the top padding); the homepage uses it on the government card. Gaps are now equal: 80px desktop, 64px tablet, 48px mobile.

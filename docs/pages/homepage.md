@@ -24,6 +24,8 @@ The primary entry point to the site. Leads with the "silicon to screen" definiti
 | 13 | ArticleCarousel | — | Featured content (conditional) |
 | 14 | CTABanner | — | Final CTA |
 
+**Spacing below the map:** the sections after "International collaboration" (the five stories down to the final banner) are wrapped in `<div class="home-tight">`, styled at the bottom of `index.astro` (homepage only). Same-coloured neighbours don't double their padding (the second section has no top padding), section padding is 72/56/40px (desktop/tablet/mobile) instead of 80/64/48, and the dark story cards' inner padding is 56/44/28px instead of 64/48/32. The final dark banner keeps its own padding. Roughly 10–11% shorter than before.
+
 Section numbering in the comments is historical and has gaps — sections added later are labelled by name rather than renumbering the whole file.
 
 ## Dynamic Elements

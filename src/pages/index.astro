@@ -149,6 +149,8 @@ const featuredArticles = allArticles
     ]}
   />
 
+  <!-- Lower page: tighter spacing between same-coloured sections (see style below) -->
+  <div class="home-tight">
   <!-- Section 4: Organizational Upskilling -->
   <TabbedSection
     badge="ORGANIZATIONAL UPSKILLING"
@@ -285,5 +287,33 @@ const featuredArticles = allArticles
     ctaHref="/membership/"
   />
 
+  </div>
+
   <Footer />
 </Layout>
+
+<style is:global>
+  /* Lower homepage: when two sections share the cream background, the second one
+     drops its top padding, so the gap between them is one section padding rather
+     than two (the same treatment as the government banner, via CTACard flushTop). */
+  .home-tight > section.bg-accent-lightest-2 + section.bg-accent-lightest-2 {
+    padding-top: 0;
+  }
+  /* ~10% less air: section padding 80→72px (desktop), 64→56 (tablet), 48→40 (mobile),
+     and the dark story cards' inner padding 64→56 / 48→44 / 32→28 */
+  .home-tight > section { padding-bottom: 2.5rem; }
+  .home-tight > section:first-child { padding-top: 2.5rem; }
+  .home-tight .rounded-2xl.bg-primary-dark { padding-block: 1.75rem; }
+  @media (min-width: 768px) {
+    .home-tight > section { padding-bottom: 3.5rem; }
+    .home-tight > section:first-child { padding-top: 3.5rem; }
+    .home-tight .rounded-2xl.bg-primary-dark { padding-block: 2.75rem; }
+  }
+  @media (min-width: 1024px) {
+    .home-tight > section { padding-bottom: 4.5rem; }
+    .home-tight > section:first-child { padding-top: 4.5rem; }
+    .home-tight .rounded-2xl.bg-primary-dark { padding-block: 3.5rem; }
+  }
+  /* the final dark call-to-action banner keeps its own padding */
+  .home-tight > section:last-child:not(.bg-accent-lightest-2) { padding-block: revert-layer; }
+</style>
