@@ -18,7 +18,7 @@ The primary entry point to the site. Leads with the "silicon to screen" definiti
 | — | CTACard | cream | "Governments & GSF standards" — government banner in the same rounded-box style as "Discuss your challenges with us" (light variant, green box), but `reversed`; placed straight after "You're not the first to face these challenges", linking to `/government/`. Uses `flushTop` (no top padding) so the gap above the card equals the gap below (80px desktop, 64px tablet, 48px mobile) |
 | 10 | CommunityReach | dark teal | "International *collaboration*" (was "Our Reach"): interactive map + stats, placed straight after the government banner. With the map on, the stat boxes are ~12% smaller |
 | 4–8 | TabbedSection ×5 | cream | Member challenge stories |
-| 9 | CTACard | — | "Discuss your challenges with us" |
+| 9 | CTACard | — | "Discuss your challenges with us". Illustration `challenges-discuss.webp` (501×232, wide and short) with `imageClass="h-auto w-full max-w-md"`, so the card is only as tall as the illustration (~207px at 448px wide) or the text, whichever is taller |
 | 11 | FeatureGrid | — | "What we do" — four functions |
 | 12 | ResourceCards | — | "Where to go next" — four routes by role (`columns={4}`) |
 | 13 | ArticleCarousel | — | Featured content (conditional) |
@@ -93,6 +93,7 @@ Note the page uses American spelling (`organizations`, `standardized`, `minimize
 |--------|-------|
 | Change the "silicon to screen" tagline or definition | Edit the `Hero` props in `index.astro` — this is the page `<h1>`, so treat as a design/SEO change |
 | Change the membership message or CTA | Edit the `TextWithImage` props in `index.astro` |
+| Replace a homepage illustration | Membership message: `challenges-sustainability.webp`. Stories: `education-GSP.webp`, `SCI-ISO.webp`, `SOFT-pillars.webp`, `SCI-AI.webp`, `assemblies1-harmony-dark-bg.webp`. "Discuss your challenges": `challenges-discuss.webp`. All in `public/assets/`, set via `imageSrc` in `index.astro`. WebP goes through the Netlify Image CDN (transparency kept) |
 | Replace the "silicon to screen" illustration | Replace `public/assets/silicon-to-screen.webp`. An SVG is preferable if the designer can supply one — `npm run build` runs `optimise-svgs`, and the current raster is only 411px wide against a 448px display slot, so it is soft on high-DPI screens |
 | Add/remove a challenge story | Add or remove a `TabbedSection` block; the linked story lives in `src/content/stories/` |
 | Change which orgs appear on a story | Edit the `resolveOrgs([...])` array for that section |

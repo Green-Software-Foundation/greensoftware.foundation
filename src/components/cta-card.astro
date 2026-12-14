@@ -28,6 +28,12 @@ interface Props {
    * gap above the card matches the gap below (otherwise both paddings add up).
    */
   flushTop?: boolean;
+  /**
+   * Classes for the illustration (default "object-cover"). Use to cap the image
+   * size, e.g. "w-full max-w-md h-auto" for a wide, short illustration, so the
+   * card is only as tall as the illustration or the text, whichever is taller.
+   */
+  imageClass?: string;
 }
 
 const {
@@ -42,6 +48,7 @@ const {
   variant = "light",
   reversed = false,
   flushTop = false,
+  imageClass = "object-cover",
 } = Astro.props;
 
 const isDark = variant === "dark";
@@ -65,7 +72,7 @@ const hasAccentSyntax = headingParts.some(p => p.accent);
     >
       {imageSrc && (
         <div class:list={["hidden lg:flex lg:justify-center", reversed && "lg:order-2"]}>
-          <Image src={imageSrc} alt={imageAlt} class="object-cover" sizes="(min-width: 1024px) 50vw, 0px" />
+          <Image src={imageSrc} alt={imageAlt} class={imageClass} sizes="(min-width: 1024px) 50vw, 0px" />
         </div>
       )}
       <div class:list={[reversed && "lg:order-1"]}>

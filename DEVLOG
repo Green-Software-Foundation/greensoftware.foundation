@@ -1,5 +1,19 @@
 # Development Log — GSF Website
 
+## 2026-12-14 - Homepage: New Illustrations
+
+- Seven homepage SVG illustrations replaced with WebP artwork from the designer (transparent backgrounds):
+  - Membership message ("solving together"): `hero-illustration-new.svg` → `challenges-sustainability.webp` (501×321)
+  - Organizational Upskilling: `why-feat-1-new.svg` → `education-GSP.webp`
+  - Measurement & Targets: `why-feat-2-new.svg` → `SCI-ISO.webp` (1081×1064, slightly off square)
+  - Pilots to Implementation: `why-feat-3-new.svg` → `SOFT-pillars.webp`
+  - SCI for AI: `why-wdpc-feat-1-new.svg` → `SCI-AI.webp`
+  - Consensus at Speed: `why-wdpc-feat-3-new.svg` → `assemblies1-harmony-dark-bg.webp`
+  - "Discuss your challenges with us": `ready-new.svg` → `challenges-discuss.webp` (501×232)
+- The seven old `*-new.svg` files were only used on the homepage and are deleted. The older `why-feat-*.svg` / `why-wdpc-feat-*.svg` (no `-new`) are still used elsewhere and kept.
+- "Discuss your challenges" card is shorter: the old illustration was square (500×500), the new one is wide and short. `CTACard` has a new optional `imageClass` prop (default `object-cover`, so other cards are unchanged); the homepage passes `h-auto w-full max-w-md`, capping the image at 448px wide (~207px tall). The card is now as tall as the illustration or the text, whichever is taller.
+- Alt text for the two new illustrations now describes them (was "Hero illustration" / "Discussion illustration").
+
 ## 2026-12-14 - Homepage: Less Negative Space Below the Map
 
 - The lower homepage felt long and airy. Its cream sections each had 80px of padding top and bottom, so neighbouring sections were 160px apart. Now (homepage only, via a `home-tight` wrapper and a page-level style in `index.astro`):
