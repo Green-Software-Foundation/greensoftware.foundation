@@ -27,6 +27,9 @@ interface Props {
 
 const { data, imageSrc, imageAlt = "", ctaText, ctaHref } = Astro.props;
 const { layers, markers, regions, unplacedMembers, onlineGroups } = data;
+// sub-layer → parent, e.g. { academia: "members" } (sub-layers hide with their parent)
+const parents = Object.fromEntries(layers.filter(l => l.parent).map(l => [l.id, l.parent]));
+const steeringCount = layers.find(l => l.id === "steering")?.count ?? 0;
 // World view: shift the artwork up so the visible band starts at VIEW_TOP
 const defaultTransform = "translate(0%, " + (-(VIEW_TOP / MAP_HEIGHT) * 100).toFixed(3) + "%) scale(1)";
 const totalEntries = markers.reduce((n, m) => n + m.entries.length, 0);
@@ -47,15 +50,15 @@ const markerViews = markers.map((m, i) => {
 });
 ---
 
-<div class="reach-map mt-8" data-reach-map data-hidden="">
+<div class="reach-map mt-8" data-reach-map data-hidden="" data-parents={JSON.stringify(parents)}>
 
   <div class="grid items-start gap-6 lg:grid-cols-[13.5rem_1fr]">
     <!-- Key / layer toggles -->
     <div class="reach-key relative z-10 lg:self-center" role="group" aria-labelledby="reach-key-title">
       <p id="reach-key-title" class="hidden text-xs font-extrabold uppercase tracking-wider text-accent lg:block">Show on map</p>
       <ul class="flex flex-wrap justify-center gap-2 lg:mt-3 lg:flex-col lg:items-stretch">
-        {layers.map(layer => (
-          <li class:list={[layer.id === "meetups" && "reach-toggle-group"]}>
+        {layers.filter(layer => layer.inKey !== false).map(layer => (
+          <li class:list={[(layer.id === "meetups" || layer.id === "members") && "reach-toggle-group"]}>
             <button
               type="button"
               class:list={["reach-toggle", layer.parent && "is-sub"]}
@@ -77,6 +80,12 @@ const markerViews = markers.map((m, i) => {
                 ? <span class="reach-soon">Coming soon</span>
                 : <span class="reach-toggle-count">{layer.count}</span>}
             </button>
+            {layer.id === "members" && steeringCount > 0 && (
+              <p class="reach-key-note">
+                <span class="reach-swatch shape-star" style="--c: var(--reach-steering)" aria-hidden="true"></span>
+                Steering members ({steeringCount})
+              </p>
+            )}
             {layer.id === "meetups" && (
               <button type="button" class="reach-browse" data-browse aria-expanded="false" aria-controls="reach-meetup-list">
                 Find a group to join <span aria-hidden="true" data-browse-arrow>▾</span>
@@ -609,6 +618,17 @@ const markerViews = markers.map((m, i) => {
     background: rgb(255 255 255 / 0.04);
   }
   .reach-toggle-group .reach-toggle { border: 0; background: none; }
+  .reach-key-note {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+    padding: 0.4rem 0.75rem 0.45rem 2.1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.75);
+  }
+  .reach-key-note .reach-swatch { width: 0.75rem; height: 0.75rem; }
   .reach-browse {
     display: block;
     width: 100%;
@@ -739,9 +759,7 @@ const markerViews = markers.map((m, i) => {
     // ── Layers + region (dim markers outside the region, update counts) ──
     const hiddenLayers = () => new Set(root.dataset.hidden!.split(" ").filter(Boolean));
     // sub-layers (Academic institutions, Governments) are hidden with their parent (Members)
-    const parentOf: Record<string, string> = Object.fromEntries(
-      [...root.querySelectorAll<HTMLElement>("[data-layer-toggle][data-parent]")].map((t) => [t.dataset.layerToggle!, t.dataset.parent!]),
-    );
+    const parentOf: Record<string, string> = JSON.parse(root.dataset.parents || "{}");
     const isHidden = (layer: string, hidden = hiddenLayers()) =>
       hidden.has(layer) || (!!parentOf[layer] && hidden.has(parentOf[layer]));
     function refresh() {

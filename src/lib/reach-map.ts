@@ -26,6 +26,8 @@ export interface MapLayer {
   placeholder?: boolean;
   /** Sub-layer of another layer (e.g. academic institutions are members) */
   parent?: LayerId;
+  /** false = no item in the key (its markers follow the parent's toggle) */
+  inKey?: boolean;
 }
 
 export interface MapBadge {
@@ -222,15 +224,16 @@ export function buildReachMap(): ReachMapData {
   ];
 
   const layers: MapLayer[] = [
-    { id: "meetups", label: "Meetup groups", shape: "pin", count: inPerson.length },
-    // Members = every member organisation; steering members, academic institutions and government bodies are subsets of them
+    // Members = every member organisation; academic institutions and government bodies are subsets of them.
+    // Steering members are part of Members (no key item of their own) but drawn as stars on the map.
     { id: "members", label: "Members", shape: "circle", count: mapMembersPlaceholder.length },
-    { id: "steering", label: "Steering members", shape: "star", count: mapMembersPlaceholder.filter((m) => m.level === "Steering").length, parent: "members" },
+    { id: "steering", label: "Steering members", shape: "star", count: mapMembersPlaceholder.filter((m) => m.level === "Steering").length, parent: "members", inKey: false },
     { id: "academia", label: "Academic institutions", shape: "diamond", count: mapMembersPlaceholder.filter((m) => m.type === "academia").length, parent: "members" },
     { id: "government", label: "Government members", shape: "square", count: mapMembersPlaceholder.filter((m) => m.type === "government").length, parent: "members" },
     { id: "engagement", label: "Government engagement", shape: "square-outline", count: engagementPoints.length },
-    // ⚠️ Placeholder: 15 partnerships to be plugged in later (no markers yet; toggle does nothing visible)
-    { id: "partnerships", label: "GSF partnerships", shape: "circle", count: 15, placeholder: true },
+    { id: "meetups", label: "Meetup groups", shape: "pin", count: inPerson.length },
+    // GSF partnerships: hidden until the data is built. To show it as a placeholder again:
+    // { id: "partnerships", label: "GSF partnerships", shape: "circle", count: 15, placeholder: true },
   ];
 
   // Markers of different layers in the same city share one pop-up, so hovering

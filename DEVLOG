@@ -1,5 +1,17 @@
 # Development Log — GSF Website
 
+## 2026-12-14 - Homepage: Government Banner and Map Moved Up
+
+- Even spacing around the government banner: it follows a section with the same cream background, so both sections' padding added up and the gap above was twice the gap below. `CTACard` has a new optional `flushTop` prop (drops the top padding); the homepage uses it on the government card. Gaps are now equal: 80px desktop, 64px tablet, 48px mobile.
+- New order: … "You're not the first to face these challenges" → "Governments & GSF standards" banner → "International collaboration" map and stats → the five member challenge stories → "Discuss your challenges with us" → "What we do" … The government banner used to sit after the SCI story, and the map after "Discuss your challenges with us". `docs/pages/homepage.md` section table updated.
+
+## 2026-12-14 - Homepage Map: Simpler Key
+
+- Steering members no longer have their own key item. They're part of Members (still drawn as white stars on the map), with a "★ Steering members (5)" line in the Members box explaining the star. Switching Members off hides them too. Layers can now be left out of the key (`inKey: false`), and sub-layer → parent links come from the data (`data-parents`), not the key buttons.
+- Removed the "Individuals: join our global community" link from the key (no `ctaText` on the homepage's CommunityReach).
+- GSF partnerships hidden from the key until it's built (commented-out entry in `buildReachMap()`).
+- Meetup groups (with "Find a group to join") moved to the bottom of the key.
+
 ## 2026-12-10 - Homepage Map: Nudged Left
 
 - The map felt pushed to the right (it sits right of the key). On desktop the map column is now shifted 3.5rem left (`--map-shift` in `reach-map.astro`). At 1440 wide the Europe pins now centre at ~778px, just right of the "Americas" chip (759px), down from ~834px. The map's empty left edge (ocean) slides just under the key, which now sits above it (`z-10`). The region chips stay centred under the heading (their offset accounts for the shift), and pop-ups still line up with their markers.

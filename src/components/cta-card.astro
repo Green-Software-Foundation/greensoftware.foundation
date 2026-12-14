@@ -23,6 +23,11 @@ interface Props {
   variant?: "light" | "dark";
   /** Swap sides on desktop: content left, image right (keeps section alternation) */
   reversed?: boolean;
+  /**
+   * Drop the top padding when the section above has the same background, so the
+   * gap above the card matches the gap below (otherwise both paddings add up).
+   */
+  flushTop?: boolean;
 }
 
 const {
@@ -36,6 +41,7 @@ const {
   bgClass = "bg-accent-lightest-2",
   variant = "light",
   reversed = false,
+  flushTop = false,
 } = Astro.props;
 
 const isDark = variant === "dark";
@@ -49,7 +55,7 @@ const headingParts = heading.split(/(\*[^*]+\*)/g).filter(Boolean).map(part => {
 const hasAccentSyntax = headingParts.some(p => p.accent);
 ---
 
-<section class={`py-12 md:py-18 lg:py-20 ${bgClass}`}>
+<section class={`${flushTop ? "pb-12 md:pb-16 lg:pb-20" : "py-12 md:py-18 lg:py-20"} ${bgClass}`}>
   <div class="container">
     <div
       class:list={[

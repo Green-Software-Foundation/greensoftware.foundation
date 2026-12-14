@@ -119,6 +119,36 @@ const featuredArticles = allArticles
     }}
   />
 
+  <!-- Government engagement — CTACard banner linking to /government/ -->
+  <CTACard
+    heading="Governments & *GSF standards*"
+    body="Governments, public sector organizations and international institutions are referencing, exploring and applying GSF standards to advance digital sustainability — across policy and industry guidance, research, capacity building, measurement and pilot programs around the world"
+    ctaText="Explore government activity"
+    ctaHref="/government/"
+    imageSrc="/assets/government-hero.webp"
+    imageAlt="A globe labelled ISO/IEC 21031 connected to a government building, a certification rosette, a university and policy documents"
+    reversed
+    flushTop
+  />
+
+  <!-- Section 10: Community & Reach -->
+  <CommunityReach
+    heading="International *collaboration*"
+    body="Practitioners, organizations, and governments around the world working together to make software, hardware, and AI more sustainable, from silicon to screen"
+    imageSrc="/assets/world-map-base.svg"
+    imageAlt="World map of Green Software Foundation meetup locations"
+    map={buildReachMap()}
+    stats={[
+      { value: "145,000+", label: "Green Software Practitioner course completions", ctaText: "Take the course", ctaHref: "https://learn.greensoftware.foundation" },
+      // 13,839 per GSF (LinkedIn page), 2026-12-10
+      { value: "13,800+", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
+      // 13,714 on meetup.com/pro/gsf, checked 2026-12-09
+      { value: "13,700+", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
+      { value: "450,000", label: "Podcast downloads", ctaText: "Listen now", ctaHref: "https://podcast.greensoftware.foundation" },
+      { value: "7,800+", label: "Newsletter subscribers", ctaText: "Subscribe", ctaHref: "/newsletter/" },
+    ]}
+  />
+
   <!-- Section 4: Organizational Upskilling -->
   <TabbedSection
     badge="ORGANIZATIONAL UPSKILLING"
@@ -150,17 +180,6 @@ const featuredArticles = allArticles
       { value: "solution", heading: "Solution", description: "The Software Carbon Intensity standard (SCI), an ISO-certified metric that lets teams set targets engineers can actually act on. Not an aggregate total. A rate teams can own and reduce" },
       { value: "impact", heading: "Impact", description: "Became ISO 21031:2024 in under three years. Seven independent implementations published across banking, consulting, and infrastructure" },
     ]}
-  />
-
-  <!-- Government engagement — CTACard banner linking to /government/ -->
-  <CTACard
-    heading="Governments & *GSF standards*"
-    body="Governments, public sector organizations and international institutions are referencing, exploring and applying GSF standards to advance digital sustainability — across policy and industry guidance, research, capacity building, measurement and pilot programs around the world"
-    ctaText="Explore government activity"
-    ctaHref="/government/"
-    imageSrc="/assets/government-hero.webp"
-    imageAlt="A globe labelled ISO/IEC 21031 connected to a government building, a certification rosette, a university and policy documents"
-    reversed
   />
 
   <!-- Section 6: Pilots to Implementation -->
@@ -220,26 +239,6 @@ const featuredArticles = allArticles
     ctaHref="/membership/"
     imageSrc="/assets/ready-new.svg"
     imageAlt="Discussion illustration"
-  />
-
-  <!-- Section 10: Community & Reach -->
-  <CommunityReach
-    heading="International *collaboration*"
-    body="Practitioners, organizations, and governments around the world working together to make software, hardware, and AI more sustainable, from silicon to screen"
-    imageSrc="/assets/world-map-base.svg"
-    imageAlt="World map of Green Software Foundation meetup locations"
-    map={buildReachMap()}
-    stats={[
-      { value: "145,000+", label: "Green Software Practitioner course completions", ctaText: "Take the course", ctaHref: "https://learn.greensoftware.foundation" },
-      // 13,839 per GSF (LinkedIn page), 2026-12-10
-      { value: "13,800+", label: "LinkedIn followers", ctaText: "Follow us", ctaHref: "https://www.linkedin.com/company/green-software-foundation/" },
-      // 13,714 on meetup.com/pro/gsf, checked 2026-12-09
-      { value: "13,700+", label: "Global meetup community members", ctaText: "Find a meetup", ctaHref: "https://www.meetup.com/pro/gsf/" },
-      { value: "450,000", label: "Podcast downloads", ctaText: "Listen now", ctaHref: "https://podcast.greensoftware.foundation" },
-      { value: "7,800+", label: "Newsletter subscribers", ctaText: "Subscribe", ctaHref: "/newsletter/" },
-    ]}
-    ctaText="Individuals: join our global community"
-    ctaHref="/community/"
   />
 
   <!-- Section 11: What We Do -->
