@@ -40,13 +40,11 @@ This is where SCI, standardized as ISO/IEC 21031:2024, provides a common measure
 
 By measuring software carbon emissions per functional unit, including operational and embodied emissions within the measurement boundary, SCI connects the resources software uses to the work it delivers. That work could be a completed transaction, an API request, or a document processed.
 
-In one use case, Systex Corporation, through Concord System Management Corp., brought software carbon measurement into digital mobility with the Penghu GO ferry ticketing system. This made the environmental impact of the software supporting transportation services visible, helping the company look beyond the emissions traditionally associated with vehicle use.
-
 Measurement is an important first step, but it’s only useful if it helps us make better engineering decisions. In Taiwan, I saw organizations making it part of their engineering practice.
 
 ## **When Performance and Carbon Tell the Same Story**
 
-MAKAR, a company that builds immersive 3D experiences, offered another example.
+MAKAR, a company that builds immersive 3D experiences, offered one example. 
 
 As 3D models became larger and more complex, loading times were affecting the user experience. To address that, the engineering team introduced parallel model loading and improved cache retention. Rather than evaluating success only through performance improvements, such as speed and user experience, they also examined the environmental impact.
 
@@ -108,13 +106,15 @@ MODA's first Voluntary Green Software Pilot Program encourages companies to meas
 
 The showcase brought together government, research institutions, industry associations, and technology companies. Participants from established software providers to startups shared experiences and discussed implementation challenges—a reminder that tools, education, and guidance can help an organization of any size begin measuring and improving its software.
 
-Openfind Information Technology’s example showed how software carbon measurement can create business value. The company quantified and disclosed emissions associated with its MailCloud email services. As highlighted by MODA, this supported customers’ sustainable procurement requirements and helped the company secure additional orders.
+Openfind Information Technology’s example showed how software carbon measurement can create business value. The company quantified and disclosed emissions associated with its MailCloud email services. As MODA highlighted, this supported customers’ sustainable procurement requirements and helped the company secure additional orders.
 
-What’s more, discussions pointed to extending adoption to enterprise customers and industries such as healthcare and financial services.
+The potential for SCI extends beyond traditional software services. Systex Corporation, through Concord System Management Corp., applied SCI to the Penghu GO ferry ticketing system, bringing visibility to the environmental impact of the digital services supporting transportation.
+
+Discussions also pointed to extending adoption to enterprise customers and industries such as healthcare and financial services.
 
 Software providers influence how products are designed and optimized, enterprise customers how they are configured, deployed, and used, and infrastructure providers the environmental characteristics of the systems products run on. Understanding software's environmental impact increasingly requires collaboration across all three domains, and vendor-neutral standards and an open ecosystem are crucial to advancing it.
 
-At the GSF, we help create shared foundations for measuring consistently, understanding impacts, and identifying opportunities for improvement. Real-world implementation helps us make standards and tools clearer and more accessible.
+At the GSF, we help create shared foundations for consistent measurement practices to help identify opportunities for improvement. Real-world implementation informs the development of our standards and tools, making them more accessible and easier to apply. 
 
 ## **Beyond the First Score**
 
