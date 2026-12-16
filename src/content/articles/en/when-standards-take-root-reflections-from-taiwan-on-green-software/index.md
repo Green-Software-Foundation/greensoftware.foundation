@@ -22,7 +22,7 @@ publishedOriginUrl: ''
 lang: en
 ---
 
-In November, I visited Taipei for the 2026 Green Software Achievement Showcase, organized by Taiwan's Ministry of Digital Affairs (MODA). During the event, [nine companies presented how they had applied Software Carbon Intensity (SCI) to 18 software products.](https://moda.gov.tw/en/press/press-releases/21474)
+In November, I visited Taipei for the 2026 Green Software Results Showcase, organized by Taiwan's Ministry of Digital Affairs (MODA). During the event, [nine companies presented how they had applied Software Carbon Intensity (SCI) to 18 software products.](https://moda.gov.tw/en/press/press-releases/21474)
 
 Most of the SCI implementations presented were developed without the Green Software Foundation’s (GSF) direct involvement or prior awareness. For me, that is one of the most encouraging signs of an open standard taking root. But what interested me most was what happened after the score was calculated.
 
@@ -140,4 +140,4 @@ Across the GSF community, our goal is to make software environmental measurement
 
 If your organization is exploring how to apply SCI, integrate environmental metrics into software engineering, or improve the efficiency of software and AI systems, I’d welcome the conversation. Find out how to get involved in the GSF’s work at [greensoftware.foundation/membership](https://greensoftware.foundation/membership).
 
-_These notes reflect my observations and reflections from the Taiwan Green Software Achievement Showcase. The examples and reported outcomes are drawn from presentations by participating organizations and, where indicated, the official MODA press release. The reported measurements and outcomes have not been independently verified by the GSF for this article. These reflections are intended to encourage discussion and do not represent a formal Green Software Foundation position._
+_These notes reflect my observations and reflections from the Taiwan Green Software Results Showcase. The examples and reported outcomes are drawn from presentations by participating organizations and, where indicated, the official MODA press release. The reported measurements and outcomes have not been independently verified by the GSF for this article. These reflections are intended to encourage discussion and do not represent a formal Green Software Foundation position._
