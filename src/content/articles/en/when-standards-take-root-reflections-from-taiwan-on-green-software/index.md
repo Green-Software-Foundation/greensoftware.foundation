@@ -102,7 +102,7 @@ However, improving an SCI score doesn’t automatically reduce absolute emission
 
 ## **Why Ecosystem Collaboration Matters**
 
-<figure><img src="1795144828573.jpg" alt="Navveen Balani, Executive Director of the Green Software Foundation, with the TIER team in front of the Green Software Manifesto backdrop at the 2026 Green Software Results Showcase in Taipei."><figcaption>2026 Green Software Results Showcase, Taipei. Photo: Taiwan Institute of Economic Research (TIER)</figcaption></figure>
+<figure><img src="1795144828573.jpg" alt="Navveen Balani, Executive Director of the Green Software Foundation, with the TIER team in front of the Green Software Manifesto backdrop at the 2026 Green Software Results Showcase in Taipei"><figcaption>2026 Green Software Results Showcase, Taipei. Photo: Taiwan Institute of Economic Research (TIER)</figcaption></figure>
 
 MODA's first Voluntary Green Software Pilot Program encourages companies to measure emissions and integrate environmental considerations into software development. At the showcase, [MODA, the Taiwan Institute of Economic Research (TIER), and the Taiwan Innovative Software and Services Association (TISSA) jointly released the Green Software Manifesto](https://moda.gov.tw/en/press/press-releases/21474), a moment I was honored to witness on behalf of GSF. MODA plans to promote a voluntary green software labeling scheme next.
 
