@@ -120,7 +120,7 @@ At the GSF, we help create shared foundations for consistent measurement practic
 
 ## **Beyond the First Score**
 
-I left Taiwan encouraged by the enthusiasm and willingness of organizations to consider how environmental performance could become part of their development practices.
+I left Taiwan encouraged by the enthusiasm and willingness of the organizations to consider how environmental performance could become part of their development practices.
 
 Now, the opportunity is to move from calculating SCI to engineering with SCI.
 
