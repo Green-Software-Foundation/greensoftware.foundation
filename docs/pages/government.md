@@ -35,7 +35,7 @@ Page flow:
 
 1. **Hero**: government membership CTA (unchanged).
 2. **`StandardsBodies`**: "SCI: An international standard", two short paragraphs (SCI is published as ISO/IEC 21031:2024; it is listed in international and national standards catalogues as a common reference), then six tiles (ISO, IEC, SCC, AFNOR, DIN, ASN) linking to each catalogue entry. DIN links to its DIN Media catalogue page (replacing a table-of-contents download). Listing is not national adoption, regulatory endorsement or procurement eligibility, and the section makes no such claim.
-3. **Timelines**: Singapore (6) · Denmark (3) · United Kingdom (6) · Taiwan (6) · World Bank and G7 (World Bank heading shortened from "International organisations" so it fits one line; rendered side by side in one band, World Bank first, with a gap and no divider, stacked on mobile; see `sideBySide`) · European Union (4) · Germany (4) · Netherlands (3) · United States (2) · South Korea, France and Norway (one card each, side by side in one band with no dividers, like World Bank and G7; this replaced an earlier "Additional countries" section on review, because the three are unrelated and are not one timeline). Section intros bold the key institutions with `<strong>` (passed as `bodyHtml`). Singapore’s intro names no institution, so it has no bold.
+3. **Timelines**: Singapore (6) · Denmark (2) · United Kingdom (6) · Taiwan (6) · World Bank and G7 (World Bank heading shortened from "International organisations" so it fits one line; rendered side by side in one band, World Bank first, with a gap and no divider, stacked on mobile; see `sideBySide`) · European Union (4) · Germany (4) · Netherlands (3) · United States (2) · South Korea, France and Norway (one card each, side by side in one band with no dividers, like World Bank and G7; this replaced an earlier "Additional countries" section on review, because the three are unrelated and are not one timeline). Section intros bold the key institutions with `<strong>` (passed as `bodyHtml`). Singapore’s intro names no institution, so it has no bold.
 4. **`FurtherReading`** strip (in the Timeline's slot) under Singapore only: the full sentence from Tan Kiat How's 22 Jan 2026 opening address (checked verbatim against the MDDI transcript). The Eco-Business and two GovInsider press links were removed in the editorial review (media coverage). Denmark's official Danish quote and English translation sit inside its Nov 2025 card (item `quote`).
 5. **`Testimonial`** and closing **`CTABanner`** (unchanged).
 
@@ -43,7 +43,7 @@ Page flow:
 
 - **Taiwan, Dec 2026 ("GSF explores an international green software labelling framework"):** needs GSF approval for public disclosure. Do not imply a joint government commitment, an agreed label or a launch.
 
-**Memberships.** DR (Dec 2026) and the Municipality of Amsterdam (Dec 2026) were confirmed as GSF members, with approval to publish, by GSF on 14 Dec 2026. Neither has a public announcement or directory entry yet, so the cards have no source link; add one when available. Norway's General membership was confirmed by GSF's membership announcement to the Steering Committee on 24 Nov 2026 (the card was already live before the redesign). The card links the agency's "About the agency" page, which describes the agency but does not itself prove membership; add a public membership listing when one exists.
+**Memberships.** The Municipality of Amsterdam (Dec 2026) was confirmed as a GSF member, with approval to publish, by GSF on 14 Dec 2026. It has no public announcement or directory entry yet, so the card has no source link; add one when available. DR (Danmarks Radio) was also confirmed on 14 Dec 2026, but its card and the intro sentence mentioning it were removed from the page at GSF's request (Dec 2026); do not re-add without approval. Norway's General membership was confirmed by GSF's membership announcement to the Steering Committee on 24 Nov 2026 (the card was already live before the redesign). The card links the agency's "About the agency" page, which describes the agency but does not itself prove membership; add a public membership listing when one exists.
 
 **Earlier link audit (3–4 Dec 2026):** the original links were opened and content-checked (PDFs extracted; pages behind bot checks verified via Wayback snapshots). The ec.europa.eu WAF may reject automated clients; imda.gov.sg and edb.gov.sg return HTTP 202 to bots but load in browsers.
 
@@ -92,3 +92,9 @@ Add the card to its section's `items`, with a `title`, an internal `evidence` va
 ## Tone
 
 **This page does not sell and does not overclaim.** State what the source documents, who did it and where the source is. A reference is a reference — not adoption, not endorsement; qualifiers make that explicit where needed. Calls to action are low-key, enquiry-style; say "become members" rather than "join".
+
+## Spelling and date style
+
+The page uses **US English** (Dec 2026): "organization", "program", "labeling", "data center", "digitalization", "catalogs", and the CTA reads "Inquire about government membership". Dates in running text are written month first ("July 30, 2026"). Leave proper names and quoted text as published (e.g. the Joint Research Centre). The `international-organisations` section id and the `/membership/enquire/` URL keep their original spelling so existing links don't break.
+
+The Denmark section covers only the Danish Agency for Digital Government; DR is not mentioned on the page (see Memberships).
