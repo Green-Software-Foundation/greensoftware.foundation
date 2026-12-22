@@ -49,7 +49,7 @@ Most page content is hardcoded in each page's Astro file:
 - "Built for Every Role" TabbedSection
 - Mandatory Metadata Parameters section (conformance level tables for Level 1 and Level 2, with links to the specification on GitHub)
 - Resource cards
-- "Get Involved" CardGrid
+- "Get Involved" CardGrid, including any "View the Project" links to the GSF Directory. These use the Directory's own slug, which can differ from the page URL: SWI is at `/projects/swe/`, SEI is at `/projects/sei/`
 - Timeline milestones
 - CTA banners
 

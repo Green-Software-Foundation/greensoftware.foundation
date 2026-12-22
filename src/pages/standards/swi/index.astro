@@ -208,12 +208,19 @@ const carouselArticles = (await getCollection("articles", (a) => a.data.publishe
     columns={4}
     cards={[
       {
+        icon: "/assets/standards/sci/resource-spec-icon.svg",
+        title: "View the Project",
+        description: "Learn about the SWI specification and connect with the project team",
+        ctaText: "Visit Directory",
+        ctaHref: "https://directory.greensoftware.foundation/projects/swe/",
+        featured: true,
+      },
+      {
         icon: "/assets/standards/sci/resource-discuss-icon.svg",
         title: "Join the Standards Working Group",
         description: "Collaborate with industry experts to shape the SWI specification (members only)",
         ctaText: "Join the WG",
         ctaHref: "https://directory.greensoftware.foundation/working-groups/software-wg/",
-        featured: true,
       },
       {
         icon: "/assets/standards/soft/join-gsf-icon.svg",

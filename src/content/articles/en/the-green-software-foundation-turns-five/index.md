@@ -61,7 +61,7 @@ Explore the milestones that shaped GSF into the global consortium of nearly 70 o
 
 - Four specifications ratified: [Sustainable Organizational Framework for Technology (SOFT)](https://greensoftware.foundation/articles/celebrating-the-ratification-of-sustainable-organizational-framework-for-technolo/) under the leadership of Pindy Bhullar (UBS), Impact Framework, [Policy Radar](https://greensoftware.foundation/articles/celebrating-the-ratification-of-the-policy-radar/) led by Chris Adams (Green Web Foundation), and [SCI for AI](https://greensoftware.foundation/articles/sci-ai-specification-ratified-standard-for-measuring-ai-emissions-across-the/) led by Navveen Balani and Henry Richardson. 
 - [Gadhu Sundaram (NTT DATA) elected as Chairperson](https://greensoftware.foundation/articles/new-leadership-appointment-gadhu-sundaram-elected-as-the-gsf-chairperson/). 
-- We started work on the [Software Energy Efficiency (SEE) specification](https://directory.greensoftware.foundation/projects/see/). 
+- We started work on the [Software Energy Efficiency (SEE) specification](https://directory.greensoftware.foundation/projects/sei/). 
 - The GSF Meetup Network [reached 10,000 members](https://greensoftware.foundation/articles/gsf-meetup-network-reaches-10-000-members)
 - [SSIA merged into the GSF](https://greensoftware.foundation/articles/sustainable-and-scalable-infrastructure-alliance-joins-the-green-software-foundat), and[ we launched the Hardware Standards Working Group](https://directory.greensoftware.foundation/working-groups/hardware-wg/). 
 - Launched the [Green Software Movement Platform](http://green-foundation-software.mn.co), a home for our learning and community content. 
